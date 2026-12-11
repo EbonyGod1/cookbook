@@ -108,6 +108,14 @@
 
       <!-- Right Action Controls -->
       <div class="flex items-center gap-2">
+        <!-- How To Use Quick Button -->
+        <button onclick="openRecipe('how-to-use-guide')" class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-slate-200 border border-slate-700/80 hover:border-sky-500/50 hover:text-sky-300 transition-all" title="How to use this cookbook & its features">
+          <svg class="w-4 h-4 text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9.879 7.519c1.171-1.025 3.071-1.025 4.242 0 1.172 1.025 1.172 2.687 0 3.712-.203.179-.43.326-.67.442-.745.361-1.45.999-1.45 1.827v.75M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9 5.25h.008v.008H12v-.008z" />
+          </svg>
+          <span class="hidden sm:inline">How to Use</span>
+        </button>
+
         <!-- Shopping List Drawer Button -->
         <button onclick="openShoppingDrawer()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-slate-200 border border-slate-700/80 hover:border-emerald-500/50 hover:text-emerald-300 transition-all" title="Open Meal-Prep Shopping List">
           <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -222,10 +230,11 @@
           </div>
           <!-- Category Filter Pills -->
           <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 md:pb-0">
-            <button onclick="setCategory('all')" data-cat="all" class="cat-pill px-3.5 py-2 rounded-xl text-xs font-semibold bg-amber-500 text-slate-950 whitespace-nowrap transition-all">All (18)</button>
-            <button onclick="setCategory('guide')" data-cat="guide" class="cat-pill px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 whitespace-nowrap transition-all">Science &amp; Guides</button>
+            <button onclick="setCategory('all')" data-cat="all" class="cat-pill px-3.5 py-2 rounded-xl text-xs font-semibold bg-amber-500 text-slate-950 whitespace-nowrap transition-all">All (20)</button>
+            <button onclick="setCategory('guide')" data-cat="guide" class="cat-pill px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 whitespace-nowrap transition-all">Science &amp; Guides (3)</button>
             <button onclick="setCategory('marinade')" data-cat="marinade" class="cat-pill px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 whitespace-nowrap transition-all">Poultry Marinades (6)</button>
             <button onclick="setCategory('pressure')" data-cat="pressure" class="cat-pill px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 whitespace-nowrap transition-all">Pressure Cooker (10)</button>
+            <button onclick="setCategory('stovetop')" data-cat="stovetop" class="cat-pill px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 whitespace-nowrap transition-all">Stovetop (1)</button>
           </div>
         </div>
       </div>
@@ -312,9 +321,53 @@
 
   <script>
     // =========================================================================
-    // MASTER CULINARY COOKBOOK DATA (ALL 18 REFERENCE CARDS)
+    // MASTER CULINARY COOKBOOK DATA (ALL 20 REFERENCE CARDS)
     // =========================================================================
     const COOKBOOK_DATA = [
+      // -----------------------------------------------------------------------
+      // GUIDE 0: HOW TO USE THIS COOKBOOK & KITCHEN APP
+      // -----------------------------------------------------------------------
+      {
+        id: "how-to-use-guide",
+        type: "guide",
+        page: "Start Here • App Guide",
+        categoryLabel: "App Manual & Workflow",
+        title: "How to Use This Cookbook & Kitchen App",
+        subtitle: "Complete walkthrough of smart batch scaling, hands-free cooking mode, timers, shopping lists & A4 printing",
+        summary: "Built as a hands-free kitchen dashboard: scale meat packs from 0.5x to 2x with pressure-calibrated liquids, pin two recipes side-by-side, and use Step Focus when handling raw meat.",
+        specs: [
+          { label: "Batch Scaling", value: "0.5x – 2.0x Live" },
+          { label: "Chicken Base", value: "1.1 kg → 2.2 kg" },
+          { label: "Pressure Liquid", value: "Auto-Calibrated" },
+          { label: "Cook Tabs", value: "Up to 3 Pinned" },
+          { label: "Print Format", value: "Single-Page A4" }
+        ],
+        timers: [
+          { label: "Demo 1-Min Chime", minutes: 1 }
+        ],
+        tableHeaders: ["Feature / Button", "Where to Find It", "What It Does in the Kitchen"],
+        tableRows: [
+          ["Batch Scaler (0.5x–2x)", "Inside any recipe card above Ingredients", "Scales meat, spices & portion counts live. Chicken recipes calibrate 1x = 1.1kg and 2x = 2.2kg."],
+          ["Pressure-Calibrated Liquid", "Automatic on Pressure Cooker stews at 1.5x/2x", "Caps added stock/water at 1.15x–1.25x so sealed zero-evaporation pots don't turn watery (Rice scales 1:1)."],
+          ["Step Focus (Hands-Free)", "Top-right of Method or card header", "Opens giant single-step cards with huge Prev/Next buttons & swipe support—tap with a knuckle when hands are messy."],
+          ["Pin Tab (Cooking Now)", "Top-right of any open recipe card", "Pins up to 3 recipes to the top bar so you can jump between two active dishes (e.g., Oxtail + Stovetop Rice & Peas)."],
+          ["Stage & Quick Timers", "Stage pills on cards + Quick Timer bar at top", "Runs a persistent floating countdown bar across all pages and plays a 3-tone audio chime when finished."],
+          ["Shopping List Basket", "+ Shopping List on cards & top-right drawer", "Combines ingredients from multiple recipes at your chosen scale, lets you tick items off, and copies to clipboard."],
+          ["My Kitchen Tweaks", "Bottom of every recipe card", "Auto-saves your personal timing, spice, or heat notes directly in your browser's local storage."],
+          ["Screen Wake & Print Card", "Top-right navigation bar", "Screen Wake keeps your phone/tablet display from locking; Print Card formats a clean light-mode A4 binder sheet."]
+        ],
+        steps: [
+          { title: "1. Find & Filter Recipes", text: "Use the search bar on the main screen to filter instantly by dish name, cut of meat, spice, or cooking method—or tap the category pills (Science & Guides, Poultry Marinades, Pressure Cooker, Stovetop)." },
+          { title: "2. Set Your Batch Multiplier (1x vs 2x)", text: "Open a recipe and tap 0.5x, 1x, 1.5x, or 2x. All chicken recipes are calibrated to standard 1.1 kg bone-in, skin-on packs (2.2 kg at 2x). For Pressure Cooker stews and braises, added liquids automatically stay calibrated around 1.15x–1.25x so your gravy stays rich." },
+          { title: "3. Build a Meal-Prep Shopping List", text: "Select your target batch size (e.g., 2x Korean Bean Stew + 2x Gochujang Chicken) and tap '+ Shopping List' on each card. Open the Shopping List drawer at the top right to check off items in the shop or copy the combined list to your phone's notes." },
+          { title: "4. Cook Two Dishes Side-by-Side with Cook Tabs", text: "Tap '☆ Pin Tab' on up to 3 recipes (such as Instant Pot Jamaican Oxtail + Traditional Stovetop Rice & Peas). A 'Cooking Now' tab bar stays at the top so you can switch between them in one tap without losing your batch multiplier." },
+          { title: "5. Switch to Hands-Free Step Focus When Prepping Meat", text: "Before handling raw chicken or pork, tap 'Screen Wake' in the top bar and open 'Step Focus' on your recipe. You'll get one large step at a time with oversized Previous/Next buttons (and left/right swipe support) so you never have to scroll with messy hands." },
+          { title: "6. Run Stage Timers & Save Personal Tweaks", text: "Tap any built-in Stage Timer pill (like 'High Pressure: 45m' or 'Natural Release: 15m') or set a custom label in the Quick Timer bar. Afterwards, jot down any adjustments in 'My Kitchen Tweaks' at the bottom—your notes save automatically on your device." },
+          { title: "7. Install as a Phone App or Print A4 Cards", text: "On iPhone (Safari → Share → Add to Home Screen) or Android (Chrome → Menu → Add to Home Screen), your GitHub Pages link opens full-screen like a native app. For physical binder sheets, open any card and tap 'Print Card' for a clean white-background A4 layout." }
+        ],
+        notes: "Updating Your Live Site: Whenever we add a new recipe or tweak here, copy the full HTML code from Canvas, open index.html in your GitHub repository (EbonyGod1/cookbook), click the pencil icon to edit, paste, and hit 'Commit changes'—your live site updates automatically in ~30 seconds."
+      },
+
       // -----------------------------------------------------------------------
       // GUIDE 1: HIGH-HEAT CONVECTION POULTRY GUIDE
       // -----------------------------------------------------------------------
@@ -1119,16 +1172,16 @@
         id: "korean-gochujang-bean-stew",
         type: "pressure",
         page: "Page 13 of 13",
-        categoryLabel: "Pressure Cooker • Batch Meal Prep",
+        categoryLabel: "Pressure Cooker • Korean Batch Prep",
         title: "Korean Gochujang & Sesame Bean, Chickpea & Potato Stew",
-        subtitle: "Hearty fermented chilli, three-bean & waxy potato stew with optional chicken thigh boost",
-        summary: "High-fibre, deeply savoury batch meal-prep stew calibrated for a 6-Quart (5.7L) electric pressure cooker, thickened by mashing creamy white beans into the broth.",
-        baseWeightKg: 600,
-        baseUnitLabel: "g Waxy Potatoes + 7 Tins Beans",
+        subtitle: "Rich, spicy-savoury gochujang, ginger & sesame broth loaded with chickpeas, beans & waxy potatoes",
+        summary: "Hearty 6-Quart pressure cooker batch meal prep combining three types of beans/chickpeas and waxy potatoes in a glossy gochujang-shiitake broth (with optional 500–600g diced chicken thighs).",
+        baseWeightKg: 1.8,
+        baseUnitLabel: "kg Beans, Chickpeas & Potatoes",
         basePortionsMin: 6,
         basePortionsMax: 8,
         specs: [
-          { label: "Yield", value: "6–8 Servings", dynamicYield: true },
+          { label: "Yield", value: "6–8 Portions", dynamicYield: true },
           { label: "Prep Time", value: "20 Mins" },
           { label: "High Pressure", value: "8 Mins" },
           { label: "Release", value: "10 Mins (NPR)" },
@@ -1141,34 +1194,87 @@
         ],
         ingredients: [
           { amount: 2, unit: "tbsp", name: "Neutral cooking oil (rapeseed or vegetable)" },
-          { amount: 2.5, unit: "tsp", name: "Toasted sesame oil (1 tsp to sauté + 1½ tsp to finish)" },
+          { amount: 1, unit: "tsp", name: "Toasted sesame oil (plus 1½ tsp to finish)" },
           { amount: 2, unit: "", name: "Large onions, diced" },
           { amount: 3, unit: "", name: "Large carrots, cut into 2cm chunks" },
           { amount: 3, unit: "", name: "Celery stalks, thickly sliced" },
           { amount: 2, unit: "", name: "Red bell peppers, cut into 2cm pieces" },
           { amount: 6, unit: "", name: "Spring onions, white & green parts separated and sliced" },
-          { amount: 4, unit: "cloves", name: "Garlic, minced (or 2 tsp garlic granules) & 1 tbsp grated ginger" },
-          { amount: 3, unit: "tbsp", name: "Gochujang (Korean fermented chilli paste) + 1 tsp gochugaru (optional)" },
-          { amount: 3, unit: "tins", name: "Chickpeas (400g each), drained & rinsed" },
-          { amount: 2, unit: "tins", name: "Cannellini or butter beans (400g each), drained & rinsed" },
-          { amount: 2, unit: "tins", name: "Kidney or black beans (400g each), drained & rinsed" },
-          { amount: 600, unit: "g", name: "Waxy potatoes (Charlotte/Maris Peer), 3cm chunks" },
+          { amount: 4, unit: "cloves", name: "Garlic, minced (or 2 tsp garlic granules)" },
+          { amount: 1, unit: "tbsp", name: "Freshly grated ginger" },
+          { amount: 3, unit: "tbsp", name: "Gochujang (Korean fermented chilli paste)" },
+          { amount: 1, unit: "tsp", name: "Gochugaru (Korean red chilli flakes, optional)" },
+          { amount: 3, unit: "cans", name: "Chickpeas (400g each), drained & rinsed" },
+          { amount: 2, unit: "cans", name: "Cannellini or butter beans (400g each), drained & rinsed" },
+          { amount: 2, unit: "cans", name: "Kidney or black beans (400g each), drained & rinsed" },
+          { amount: 600, unit: "g", name: "Waxy potatoes (Charlotte / Maris Peer), cut into 3cm chunks" },
           { amount: 750, unit: "ml", name: "Rich mushroom or vegetable stock", pressureLiquid: true },
-          { amount: 2.5, unit: "tbsp", name: "Dark or light soy sauce & 1 tbsp mirin (or 2 tsp honey)" },
+          { amount: 2.5, unit: "tbsp", name: "Dark or light soy sauce" },
+          { amount: 1, unit: "tbsp", name: "Mirin (or 2 tsp honey / brown sugar)" },
           { amount: 2, unit: "", name: "Dried shiitake mushrooms (optional)" },
-          { amount: 4, unit: "handfuls", name: "Baby spinach, 1 tbsp rice vinegar & 2 tbsp toasted sesame seeds" }
+          { amount: 3, unit: "handfuls", name: "Baby spinach, 1 tbsp rice vinegar, 1½ tsp sesame oil & 2 tbsp toasted sesame seeds (Finish)" }
         ],
         steps: [
           { title: "Sauté the Vegetables", text: "Set pressure cooker to Sauté (High). Heat neutral oil and 1 tsp sesame oil. Add onions, carrots, celery, bell peppers, and spring onion whites with a pinch of salt; cook 7–8 minutes until softened and lightly browned." },
           { title: "Bloom Aromatics & Gochujang", text: "Stir in garlic, ginger, gochujang, and gochugaru. Cook, stirring constantly, for 60 seconds until fragrant without scorching the paste." },
-          { title: "Deglaze Thoroughly", text: "Pour in ~100ml of the stock and scrape the pot bottom cleanly with a wooden spatula so no sticky paste remains stuck (prevents a Burn alert)." },
-          { title: "Combine & Check Fill Level", text: "Add remaining stock, soy sauce, mirin, dried shiitake (if using), potatoes, chickpeas, and beans. Stir well and confirm contents sit below the MAX (2/3) line." },
+          { title: "Deglaze Thoroughly", text: "Pour in ~100ml of the stock and scrape the pot bottom cleanly with a wooden spatula so no sticky gochujang paste remains stuck (prevents a Burn alert)." },
+          { title: "Combine & Check Fill Level", text: "Add remaining stock, soy sauce, mirin, dried shiitake (if using), potatoes, chickpeas, and beans. Stir well and confirm contents sit below the MAX (2/3) fill line." },
           { title: "Pressure Cook", text: "Lock lid, set valve to Sealing, and cook on Manual / Pressure Cook (High) for 8 minutes (allow ~15–20 mins to reach pressure)." },
           { title: "Release Pressure", text: "Allow a 10-minute Natural Pressure Release (NPR), then switch valve to Venting to release remaining steam." },
-          { title: "Thicken & Finish", text: "Discard dried shiitake. Mash 2–3 scoops of white beans and potatoes against the pot side to thicken the broth. Fold in spinach until wilted, then stir through rice vinegar and remaining 1½ tsp sesame oil." },
-          { title: "Serve", text: "Ladle into bowls and top with reserved spring onion greens and toasted sesame seeds." }
+          { title: "Thicken & Finish", text: "Discard dried shiitake. Mash 2–3 scoops of white beans and potatoes against the pot side to thicken the broth. Fold in baby spinach until wilted, then stir through rice vinegar and remaining 1½ tsp sesame oil." },
+          { title: "Serve", text: "Ladle into bowls over steamed short-grain rice or with crusty bread, topping with reserved spring onion greens and toasted sesame seeds." }
         ],
-        notes: "Meat Option & Storage: For a meat version, brown 500–600g diced boneless, skinless chicken thighs in Step 1 before adding vegetables (8-minute cook time stays identical). Keeps 4–5 days refrigerated or freezes up to 3 months."
+        notes: "Meat Option & Storage: Serve over steamed short-grain rice or with crusty bread. For a meat version, brown 500–600g diced boneless, skinless chicken thighs in Step 1 before adding vegetables (8-minute cook time stays identical). Keeps refrigerated in airtight containers for 4–5 days or frozen up to 3 months; loosen with a splash of water or stock when reheating."
+      },
+
+      // -----------------------------------------------------------------------
+      // STOVETOP 1: AUTHENTIC JAMAICAN RICE AND PEAS (TRADITIONAL STOVETOP METHOD)
+      // -----------------------------------------------------------------------
+      {
+        id: "jamaican-rice-and-peas-stovetop",
+        type: "stovetop",
+        page: "Page 8B of 13",
+        categoryLabel: "Stovetop • Caribbean Side & Base",
+        title: "Authentic Jamaican Rice and Peas (Traditional Stovetop Method)",
+        subtitle: "Coconut-infused kidney bean rice simmered on the hob to free up your Instant Pot",
+        summary: "Calibrated for a 1:1.85 stovetop evaporation ratio (350g rice to 650ml total liquid), linearly scaled so 2x uses 700g rice and 1,300ml total liquid—ideal for running alongside Instant Pot Oxtail.",
+        baseWeightKg: 350,
+        baseUnitLabel: "g Long-Grain / Basmati Rice",
+        basePortionsMin: 4,
+        basePortionsMax: 6,
+        specs: [
+          { label: "Yield", value: "350g Rice (4–6 Portions)", dynamicYield: true },
+          { label: "Prep Time", value: "10 Mins" },
+          { label: "Aromatics Simmer", value: "10 Mins" },
+          { label: "Low Covered Cook", value: "20 Mins" },
+          { label: "Steam Rest", value: "10 Mins" }
+        ],
+        timers: [
+          { label: "Aromatics Simmer", minutes: 10 },
+          { label: "Low Covered Cook", minutes: 20 },
+          { label: "Covered Steam Rest", minutes: 10 }
+        ],
+        ingredients: [
+          { amount: 350, unit: "g", name: "Long-grain white rice or basmati, rinsed until water runs clear" },
+          { amount: 1, unit: "can", name: "Red kidney beans (400g), with canning liquid reserved" },
+          { amount: 400, unit: "ml", name: "Full-fat coconut milk (1 tin)" },
+          { amount: 650, unit: "ml", name: "Total combined liquid (bean liquid + coconut milk + water/stock top-up; 1:1.85 stovetop ratio)" },
+          { amount: 1, unit: "tbsp", name: "Salted butter" },
+          { amount: 3, unit: "", name: "Spring onions, whole & bruised with knife back (or 1 tsp onion powder)" },
+          { amount: 1, unit: "tsp", name: "Dried thyme leaves (calibrated equivalent to 4–5 fresh sprigs)" },
+          { amount: 1, unit: "tsp", name: "Garlic granules (calibrated equivalent to 3 fresh cloves)" },
+          { amount: 0.75, unit: "tsp", name: "Ground pimento / allspice (calibrated equivalent to 7 whole berries)" },
+          { amount: 1, unit: "", name: "Whole Scotch Bonnet pepper (kept intact & uncut for aroma without fiery heat)" },
+          { amount: 1, unit: "tsp", name: "Fine sea salt & ½ tsp ground black pepper" }
+        ],
+        steps: [
+          { title: "Measure & Calibrate Stovetop Liquid (1:1.85 Ratio)", text: "Pour the canned kidney beans with their canning liquid and the 400ml full-fat coconut milk into a measuring jug, then top up with water or light stock to reach exactly 650ml total liquid (accounting for gentle stovetop evaporation)." },
+          { title: "Simmer & Bloom Ground Spices", text: "Pour the 650ml liquid and beans into a heavy-bottomed saucepan with the ground allspice (pimento), dried thyme, garlic granules, fine sea salt, ground black pepper, and bruised spring onions. Bring to a boil over medium-high heat, then simmer uncovered for 10 minutes so the ground spices hydrate fully and infuse the coconut milk without grittiness." },
+          { title: "Add Rice & Butter", text: "Stir in the thoroughly rinsed rice and salted butter so the liquid sits roughly 1.5–2cm above the rice surface. Float the whole, uncut Scotch bonnet pepper gently on top without piercing the skin." },
+          { title: "Low Steam Absorption", text: "Return just to a simmer, cover immediately with a tight-fitting lid (wrap the lid in a clean tea towel or foil if loose to trap steam), drop the heat to the absolute lowest setting, and cook undisturbed for 20 minutes without lifting the lid." },
+          { title: "Covered Rest & Fluff", text: "Turn off the heat and leave covered for 10 minutes to finish steaming and equalize moisture. Lift out and discard the whole Scotch bonnet and spring onions (ground spices stay evenly dispersed in the rice), then fluff gently from the bottom with a fork." }
+        ],
+        notes: "Ground Spice Calibration & Hydration: Ground spices have higher surface area than whole berries/sprigs—using ¾ tsp ground pimento (instead of 7 whole berries), 1 tsp dried thyme, and 1 tsp garlic granules replicates the warm, aromatic balance without overpowering or turning bitter, and requires no straining at the end. Uses a 1:1.85 stovetop rice-to-liquid ratio (350g rice : 650ml liquid), scaling linearly at 2x."
       }
     ];
 
@@ -1322,6 +1428,8 @@
             ? "bg-sky-500/15 text-sky-300 border-sky-500/30"
             : item.type === "marinade"
             ? "bg-amber-500/15 text-amber-300 border-amber-500/30"
+            : item.type === "stovetop"
+            ? "bg-orange-500/15 text-orange-300 border-orange-500/30"
             : "bg-emerald-500/15 text-emerald-300 border-emerald-500/30";
 
         const isPinned = pinnedTabs.includes(item.id);
@@ -1350,7 +1458,7 @@
 
             <div class="mt-4 pt-3 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
               <div class="flex items-center gap-3">
-                ${item.specs.slice(0, 2).map(s => `
+                ${(item.specs || []).slice(0, 2).map(s => `
                   <span><strong class="text-slate-200">${s.label}:</strong> ${s.value}</span>
                 `).join("")}
               </div>
