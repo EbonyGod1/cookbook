@@ -1,0 +1,1895 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Master Culinary Cookbook &amp; Technique Guide</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            culinary: {
+              950: '#0c0a09',
+              900: '#141210',
+              850: '#1c1917',
+              800: '#292524',
+              700: '#44403c',
+              amber: '#d97706',
+              gold: '#f59e0b'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Smooth custom scrollbars */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(120, 113, 108, 0.35); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(120, 113, 108, 0.55); }
+
+    /* Single-Page A4 Kitchen Reference Card Print Styling */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 10mm 12mm;
+      }
+      body {
+        background: #ffffff !important;
+        color: #111827 !important;
+        font-size: 10.5pt !important;
+        line-height: 1.38 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      #print-area {
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+        border: none !important;
+        background: #ffffff !important;
+        color: #111827 !important;
+      }
+      .print-card-border {
+        border: 1.5pt solid #1f2937 !important;
+        border-radius: 6pt !important;
+        padding: 12pt !important;
+        background: #ffffff !important;
+      }
+      .print-table th, .print-table td {
+        border: 0.75pt solid #9ca3af !important;
+        padding: 4pt 6pt !important;
+        color: #111827 !important;
+        background: #ffffff !important;
+      }
+      .print-table th {
+        background: #f3f4f6 !important;
+        font-weight: 700 !important;
+      }
+      .print-badge {
+        border: 0.75pt solid #6b7280 !important;
+        background: #f9fafb !important;
+        color: #111827 !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-stone-100 text-stone-900 dark:bg-culinary-950 dark:text-stone-100 min-h-screen antialiased selection:bg-amber-500/30">
+
+  <!-- Top Navigation & Kitchen Mode Controls (Unlocks & Auto-Hides when viewing a recipe card) -->
+  <header id="main-header" class="no-print sticky top-0 z-40 backdrop-blur-md bg-white/90 dark:bg-culinary-900/90 border-b border-stone-200 dark:border-culinary-800 transition-transform duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand / Home Button -->
+      <button onclick="showHome()" class="flex items-center gap-3 text-left group focus:outline-none">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 to-orange-700 flex items-center justify-center text-white shadow-md shadow-amber-900/20 group-hover:scale-105 transition-transform">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-extrabold tracking-tight leading-tight">Master Culinary Cookbook</h1>
+          <p class="text-xs text-stone-500 dark:text-stone-400 font-medium">Kitchen Reference &amp; Science Manual</p>
+        </div>
+      </button>
+
+      <!-- Utility Controls -->
+      <div class="flex items-center gap-2 sm:gap-2.5">
+        <!-- Screen Wake Lock Toggle -->
+        <button id="wake-lock-btn" onclick="toggleWakeLock()" title="Keep screen awake while cooking" class="px-3 py-2 rounded-xl text-xs font-semibold border border-stone-200 dark:border-culinary-700 bg-stone-50 dark:bg-culinary-850 hover:border-amber-500/50 transition flex items-center gap-1.5">
+          <span id="wake-lock-dot" class="w-2 h-2 rounded-full bg-stone-400"></span>
+          <span id="wake-lock-text" class="hidden sm:inline">Screen Lock: Off</span>
+          <span class="sm:hidden">Awake</span>
+        </button>
+
+        <!-- Theme Toggle -->
+        <button onclick="toggleTheme()" title="Toggle Light / Dark Mode" class="p-2 rounded-xl border border-stone-200 dark:border-culinary-700 bg-stone-50 dark:bg-culinary-850 hover:border-amber-500/50 transition text-stone-600 dark:text-stone-300">
+          <svg id="sun-icon" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <svg id="moon-icon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+
+        <!-- Print Single-Page Card -->
+        <button id="header-print-btn" onclick="window.print()" class="hidden px-3 py-2 rounded-xl text-xs font-semibold bg-amber-600 hover:bg-amber-500 text-white shadow-sm transition flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+          </svg>
+          <span>Print Card</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Quick Custom Timer Bar (Always accessible for ad-hoc kitchen timers) -->
+  <div class="no-print bg-stone-200/70 dark:bg-culinary-900/70 border-b border-stone-200 dark:border-culinary-800 px-4 sm:px-6 py-2">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <span class="text-[11px] font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400 flex items-center gap-1.5">
+        <svg class="w-3.5 h-3.5 text-amber-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        Quick Custom Timer
+      </span>
+      <form onsubmit="startCustomTimer(event)" class="flex items-center gap-1.5 w-full sm:w-auto">
+        <input id="custom-timer-label" type="text" placeholder="Label (e.g. Chicken)" class="px-2.5 py-1 rounded-lg text-xs bg-white dark:bg-culinary-850 border border-stone-300 dark:border-culinary-700 focus:outline-none focus:border-amber-500 w-36 sm:w-44" />
+        <input id="custom-timer-mins" type="number" min="1" max="480" placeholder="Mins" required class="px-2.5 py-1 rounded-lg text-xs font-mono bg-white dark:bg-culinary-850 border border-stone-300 dark:border-culinary-700 focus:outline-none focus:border-amber-500 w-20" />
+        <button type="submit" class="px-3 py-1 rounded-lg bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold transition shrink-0">
+          Start
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Floating Active Timer Bar (Persists across views when any timer is running) -->
+  <div id="floating-timer-bar" class="no-print hidden fixed bottom-4 right-4 z-50 max-w-sm w-full px-4 sm:px-0">
+    <div class="bg-culinary-900 dark:bg-culinary-850 text-white border border-amber-500/40 rounded-2xl shadow-2xl p-3.5 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center shrink-0 animate-pulse">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div id="floating-timer-title" class="text-xs font-semibold text-amber-400 truncate">Active Timer</div>
+          <div id="floating-timer-clock" class="text-lg font-mono font-bold tracking-wider">00:00</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button onclick="openTimerSourceCard()" class="px-2.5 py-1.5 rounded-lg bg-stone-800 hover:bg-stone-700 text-xs font-medium transition">View</button>
+        <button onclick="stopAllTimers()" class="p-1.5 rounded-lg bg-red-500/20 hover:bg-red-500/30 text-red-300 transition" title="Stop Timer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Box -->
+  <div id="toast-box" class="no-print fixed top-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-opacity duration-300">
+    <div id="toast-message" class="px-4 py-2.5 rounded-xl bg-stone-900 dark:bg-amber-600 text-white text-xs sm:text-sm font-semibold shadow-xl border border-white/10"></div>
+  </div>
+
+  <!-- MAIN CONTAINER -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- ==========================================
+         VIEW 1: DIRECTORY / HOME DASHBOARD
+         ========================================== -->
+    <section id="home-view" class="no-print space-y-6">
+      <!-- Hero Search & Category Filter Bar -->
+      <div class="bg-white dark:bg-culinary-900 rounded-2xl p-4 sm:p-6 border border-stone-200 dark:border-culinary-800 shadow-sm space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-500/15 text-amber-700 dark:text-amber-400 mb-2">
+              17 Calibrated Reference Cards &bull; Metric &amp; Science-First
+            </span>
+            <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">Kitchen Command Directory</h2>
+            <p class="text-xs sm:text-sm text-stone-500 dark:text-stone-400 mt-0.5">Select any technique guide, poultry marinade, or pressure cooker protocol to scale batches and run stage timers.</p>
+          </div>
+
+          <!-- Search Input -->
+          <div class="relative w-full md:w-80">
+            <svg class="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+            <input id="search-input" type="text" oninput="handleSearch(this.value)" placeholder="Search protein, spice, method..." class="w-full pl-10 pr-9 py-2.5 rounded-xl bg-stone-100 dark:bg-culinary-850 border border-stone-200 dark:border-culinary-700 text-sm focus:outline-none focus:border-amber-500 transition" />
+            <button id="clear-search-btn" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-200">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div class="flex flex-wrap items-center gap-2 pt-1" id="category-pills">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Cards Grid -->
+      <div id="cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Empty Search State -->
+      <div id="empty-state" class="hidden text-center py-16 bg-white dark:bg-culinary-900 rounded-2xl border border-stone-200 dark:border-culinary-800">
+        <p class="text-base font-bold">No matching recipes or protocols found</p>
+        <p class="text-xs text-stone-500 dark:text-stone-400 mt-1">Try clearing your search or switching category filters.</p>
+        <button onclick="clearSearch()" class="mt-4 px-4 py-2 rounded-xl bg-amber-600 text-white text-xs font-semibold hover:bg-amber-500 transition">Reset Filters</button>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         VIEW 2: INTERACTIVE RECIPE / GUIDE CARD
+         ========================================== -->
+    <section id="detail-view" class="hidden space-y-5">
+      <!-- Top Breadcrumb & Navigation Controls -->
+      <div class="no-print flex flex-wrap items-center justify-between gap-3">
+        <button onclick="showHome()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white dark:bg-culinary-850 border border-stone-200 dark:border-culinary-700 text-xs sm:text-sm font-semibold hover:border-amber-500/60 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+          </svg>
+          <span>Back to Cookbook</span>
+        </button>
+
+        <div class="flex items-center gap-2">
+          <button id="prev-card-btn" onclick="navigateRelative(-1)" class="px-3 py-2 rounded-xl bg-white dark:bg-culinary-850 border border-stone-200 dark:border-culinary-700 text-xs sm:text-sm font-medium hover:border-amber-500/60 transition disabled:opacity-40">
+            &larr; Prev
+          </button>
+          <span id="detail-page-indicator" class="text-xs font-mono text-stone-500 dark:text-stone-400 px-2">Card 1 / 17</span>
+          <button id="next-card-btn" onclick="navigateRelative(1)" class="px-3 py-2 rounded-xl bg-white dark:bg-culinary-850 border border-stone-200 dark:border-culinary-700 text-xs sm:text-sm font-medium hover:border-amber-500/60 transition disabled:opacity-40">
+            Next &rarr;
+          </button>
+        </div>
+      </div>
+
+      <!-- Printable / Interactive Card Container -->
+      <div id="print-area" class="print-card-border bg-white dark:bg-culinary-900 rounded-2xl border border-stone-200 dark:border-culinary-800 shadow-sm overflow-hidden">
+        <!-- Card Content Rendered Dynamically -->
+        <div id="detail-content" class="p-5 sm:p-8 space-y-6"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // ==========================================
+    // COOKBOOK MASTER DATA (ALL 17 CARDS)
+    // ==========================================
+    const COOKBOOK_ITEMS = [
+      // ==========================================
+      // SECTION 1: TECHNIQUE & SCIENCE GUIDES
+      // ==========================================
+      {
+        id: 'guide-convection-poultry',
+        type: 'guide',
+        category: 'Technique & Science',
+        pageLabel: 'Page 1 of 12',
+        title: 'High-Heat Convection Poultry Guide',
+        subtitle: 'Master Roasting Protocol & Science',
+        summary: 'Convection roasting relies on rapid thermal transfer through forced air circulation, dehydrating skin lipids while accelerating Maillard browning and melting dark-meat collagen into gelatine.',
+        tags: ['200°C–240°C', 'Dry Brine 1%', 'Wire Rack', 'Core 77°C–82°C'],
+        specsTable: {
+          headers: ['Technical Parameter', 'Standard Convection', 'Dual-Stage Roast', 'Thermal Function'],
+          rows: [
+            ['Initial Temp', '220°C (425°F)', '240°C (465°F)', 'Rapid surface render & Maillard initiation'],
+            ['Finish Temp', '190°C (375°F)', '175°C (350°F)', 'Deep thermal penetration to internal target'],
+            ['Skin Prep', 'Salt 12–24 hrs', 'Dry brine + Air dry', 'Dehydrates epidermis, denatures proteins'],
+            ['Target Breast Temp', '68°C (155°F)', '68°C (155°F)', 'Carryover cooking reaches safe 74°C (165°F)'],
+            ['Target Thigh Temp', '80°C (175°F)', '82°C (180°F)', 'Melts collagen & connective tissue completely']
+          ]
+        },
+        cutCalibrations: [
+          {
+            cut: 'Whole Chicken Legs (1.1kg / 4 Legs)',
+            details: 'Slash meat diagonally 2–3 times down to the bone. Roast 40–45 mins undisturbed at 200°C Fan. Target 77°C–82°C at thickest joint.'
+          },
+          {
+            cut: 'Bone-In, Skin-On Thighs (1.1kg / 6–7 Thighs)',
+            details: 'Snip excess curling skin flaps so top skin sits taut. Leave 1.5cm lateral air clearance on elevated wire rack. Roast 35–40 mins at 200°C Fan.'
+          }
+        ],
+        steps: [
+          { title: 'Dry Brining (1% Sea Salt)', text: 'Season whole bird or cut pieces with 1% fine sea salt by weight. Uncovered refrigeration for 12–24 hours degrades muscle proteins, retaining juiciness while removing skin surface moisture.' },
+          { title: 'Elevation Principle', text: 'Always arrange meat skin-side up on an elevated wire rack set over a foil-lined baking sheet. Suspending the pieces allows 360° airflow and prevents skin from stewing in rendered juices.' },
+          { title: 'Thermal Equalization', text: 'Rest poultry at room temperature for 30–45 minutes prior to roasting to ensure even heat penetration.' },
+          { title: 'High-Heat Blast & Roast Reduction', text: 'Initiate roasting at 220°C–240°C for 15–20 minutes to rapidly render subcutaneous fat, then drop oven temp to complete internal cooking without burning surface proteins.' },
+          { title: 'Acid Ceilings & Resting', text: 'Do not exceed 4–5 hours in high-acid marinades (lemon/vinegar) or skin turns mushy. Rest 5–15 minutes uncovered on a board before serving so juices redistribute without softening crisp skin.' }
+        ],
+        notes: 'Universal Pairings: Crisp acidic salads (fennel-citrus slaw, Greek horiatiki), roasted root starches (duck-fat potatoes), and fresh cooling herb sauces (tzatziki, chimichurri).'
+      },
+      {
+        id: 'guide-pressure-cooker',
+        type: 'guide',
+        category: 'Technique & Science',
+        pageLabel: 'Page 4 of 12',
+        title: 'Electric & Stovetop Pressure Cooker Guide',
+        subtitle: 'Pressure Cooking Principles & Thermodynamics',
+        summary: 'Pressure cookers raise the boiling point of water from 100°C (212°F) to ~121°C (250°F) at 15 PSI (High Pressure), drastically accelerating collagen hydrolysis into gelatine in a fraction of conventional braising times.',
+        tags: ['15 PSI / 121°C', 'Min 125–250ml Liquid', 'Maillard Sear', 'NPR vs QR'],
+        specsTable: {
+          headers: ['Component', 'Scientific Function', 'Operational Requirement'],
+          rows: [
+            ['Thin Liquid Base', 'Essential for steam generation and pressurisation.', 'Minimum 125ml–250ml thin liquid (water, stock, wine) unless zero-water meat formulation.'],
+            ['Maillard Sear', 'Pressure cooking does not brown; browning must occur prior.', 'Hard sear in oil/ghee via Sauté (High) mode in uncrowded batches before adding liquid.'],
+            ['Deglazing Step', 'Prevents localized thermal scorching ("Burn Signal").', 'Scrape pan bottom thoroughly with wooden spoon immediately after adding liquid.'],
+            ['Natural Release (NPR)', 'Prevents boiling surge and moisture flash-off in meats.', 'Rest 10–20 mins post-cook so muscle fibers relax and reabsorb liquid.'],
+            ['Quick Release (QR)', 'Stops cooking immediately for delicate vegetables/seafood.', 'Manually vent steam instantly after pressure duration finishes.']
+          ]
+        },
+        steps: [
+          { title: 'Batch Searing Discipline', text: 'Pat proteins dry and sear in batches with space between pieces. Overcrowding drops pan temperature and causes steaming instead of Maillard crust formation.' },
+          { title: 'Fond Deglazing Protocol', text: 'Always cancel Sauté or pour cold/room-temp liquid onto browned fond and scrape clean with a flat wooden spatula before locking the lid.' },
+          { title: 'Max Fill Safety Line', text: 'Never fill inner pot past the 2/3 MAX line (or 1/2 line for foaming starches like beans, rice, and lentils).' },
+          { title: 'Post-Pressure Reduction', text: 'Because zero evaporation occurs under pressure, finish stews and braises uncovered on Sauté (Low/Medium) for 3–8 minutes to reduce sauces to a glossy lacquer.' }
+        ],
+        notes: 'Dairy & Thickener Rule: Never pressurise milk, cream, yoghurt, or cornflour slurries directly—whisk yoghurt off-heat or simmer cornflour slurries during the final uncovered Sauté stage.'
+      },
+
+      // ==========================================
+      // SECTION 2: DARK POULTRY MARINADES
+      // ==========================================
+      {
+        id: 'mar-greek-lemon',
+        type: 'recipe',
+        category: 'Poultry Marinades',
+        pageLabel: 'Page 2 of 12',
+        title: 'Greek Lemon, Garlic & Oregano',
+        subtitle: 'Dark Poultry Marinade Guide Vol I',
+        summary: 'Bright, acidic, and herb-forward emulsified marinade tailored for bone-in chicken thighs and drumsticks. Citric acid breaks down surface tissue while olive oil suspends fat-soluble oregano oils.',
+        tags: ['Chicken Thighs/Legs', '200°C Convection', 'Acid Ceiling: 5h', 'Mediterranean'],
+        baseWeightKg: 1.1,
+        baseWeightUnit: 'kg Bone-In Skin-On Chicken',
+        basePortions: [4, 4],
+        metrics: [
+          { label: 'Yield', value: '4 Portions (1.1kg)', scalableWeight: true },
+          { label: 'Prep Time', value: '10 Mins' },
+          { label: 'Marinate Window', value: '2 to 4 Hrs (5h Max)' },
+          { label: 'Cook Method', value: '200°C Fan / Grill (35–40m)' },
+          { label: 'Core Target', value: '80°C (175°F)' }
+        ],
+        timers: [
+          { id: 't-roast', label: 'Convection Roast', seconds: 38 * 60 },
+          { id: 't-rest', label: 'Board Rest', seconds: 5 * 60 }
+        ],
+        ingredients: [
+          { qty: 1100, unit: 'g', name: 'bone-in, skin-on chicken thighs or whole legs', isPrimaryMeat: true },
+          { qty: 60, unit: 'ml', name: 'extra virgin olive oil (4 tbsp)' },
+          { qty: 38, unit: 'ml', name: 'lemon juice (approx. 2.5 tbsp, fresh or bottled)' },
+          { qty: 5, unit: 'cloves', name: 'garlic, finely minced or grated' },
+          { qty: 1.5, unit: 'tbsp', name: 'dried wild Mediterranean oregano' },
+          { qty: 1, unit: 'tsp', name: 'ground coriander' },
+          { qty: 1, unit: 'tsp', name: 'sweet paprika' },
+          { qty: 1.5, unit: 'tsp', name: 'coarse sea salt' },
+          { qty: 1, unit: 'tsp', name: 'freshly cracked black pepper' },
+          { qty: 1, unit: 'tsp', name: 'runny honey (optional, for caramelisation)' }
+        ],
+        steps: [
+          { title: 'Emulsify', text: 'Whisk lemon juice, zest, minced garlic, oregano, coriander, paprika, sea salt, black pepper, and optional honey in a bowl. Slowly stream in extra virgin olive oil while whisking vigorously until a thick, opaque emulsion forms.' },
+          { title: 'Score & Marinate', text: 'Slash whole legs diagonally 2–3 times to the bone (or score underside of thighs). Rub marinade deeply into slashes and under skin pockets. Seal and chill 2 to 4 hours (strict 5-hour acid ceiling so skin stays crisp).' },
+          { title: 'High Convection Roast', text: 'Pull skin taut over each piece and arrange on an elevated wire rack over a foil-lined tray. Roast at 200°C Fan (220°C Conventional) for 35–40 minutes until skin is blistered and charred at edges (80°C internal).' }
+        ],
+        notes: 'Acid Ceiling Warning: Prolonged exposure to high free citric acid past 5 hours denatures surface skin proteins, preventing shattering crispness.'
+      },
+      {
+        id: 'mar-jamaican-jerk',
+        type: 'recipe',
+        category: 'Poultry Marinades',
+        pageLabel: 'Page 2 of 12',
+        title: 'Jamaican Jerk Seasoning Paste',
+        subtitle: 'Dark Poultry Marinade Guide Vol I',
+        summary: 'A fiery, deeply aromatic paste leveraging toasted whole pimento berries (allspice), Scotch Bonnet chillies, ginger, and thyme. Eugenol from allspice mimics wood-fire pimento smoking.',
+        tags: ['Dark Meat', 'Overnight Marinade', '200°C / Grill', 'High Caramelisation'],
+        baseWeightKg: 1.1,
+        baseWeightUnit: 'kg Bone-In Skin-On Chicken',
+        basePortions: [4, 4],
+        metrics: [
+          { label: 'Yield', value: '4 Portions (1.1kg)', scalableWeight: true },
+          { label: 'Prep Time', value: '15 Mins' },
+          { label: 'Marinate Window', value: '12 to 24 Hrs (Overnight)' },
+          { label: 'Cook Method', value: 'Grill / 200°C Convection' },
+          { label: 'Core Target', value: '82°C (180°F)' }
+        ],
+        timers: [
+          { id: 't-roast', label: 'Convection Roast', seconds: 40 * 60 },
+          { id: 't-rest', label: 'Board Rest', seconds: 5 * 60 }
+        ],
+        ingredients: [
+          { qty: 1100, unit: 'g', name: 'bone-in, skin-on chicken thighs or whole leg quarters', isPrimaryMeat: true },
+          { qty: 1, unit: 'tbsp', name: 'whole pimento berries (allspice), toasted & ground fine' },
+          { qty: 1.5, unit: 'whole', name: 'Scotch Bonnet peppers, stemmed (deseed for moderate heat)' },
+          { qty: 3, unit: 'stalks', name: 'spring onions, roughly chopped' },
+          { qty: 4, unit: 'cloves', name: 'garlic, peeled' },
+          { qty: 15, unit: 'g', name: 'fresh ginger, peeled and sliced' },
+          { qty: 1, unit: 'tsp', name: 'dried thyme (or 2 tsp fresh thyme leaves)' },
+          { qty: 2, unit: 'tbsp', name: 'dark soy sauce' },
+          { qty: 1, unit: 'tbsp', name: 'dark brown sugar' },
+          { qty: 1, unit: 'whole', name: 'lime, juiced (approx. 1.5 tbsp)' },
+          { qty: 1, unit: 'tbsp', name: 'neutral oil' },
+          { qty: 1, unit: 'tsp', name: 'fine sea salt' },
+          { qty: 0.25, unit: 'tsp', name: 'ground nutmeg' }
+        ],
+        timers: [
+          { id: 't-roast', label: 'Convection Roast', seconds: 40 * 60 },
+          { id: 't-rest', label: 'Board Rest', seconds: 5 * 60 }
+        ],
+        ingredients: [
+          { qty: 1500, unit: 'g', name: 'bone-in chicken thighs or whole leg quarters', isPrimaryMeat: true },
+          { qty: 1, unit: 'tbsp', name: 'whole pimento berries (allspice), toasted & ground fine' },
+          { qty: 2.5, unit: 'whole', name: 'Scotch Bonnet peppers, stemmed (deseed for moderate heat)' },
+          { qty: 4, unit: 'stalks', name: 'spring onions, roughly chopped' },
+          { qty: 4, unit: 'cloves', name: 'garlic, peeled' },
+          { qty: 25, unit: 'g', name: 'fresh ginger, peeled and sliced' },
+          { qty: 1, unit: 'tbsp', name: 'fresh thyme leaves (or 1 tsp dried thyme)' },
+          { qty: 2, unit: 'tbsp', name: 'dark soy sauce' },
+          { qty: 1, unit: 'tbsp', name: 'dark brown sugar' },
+          { qty: 1, unit: 'tbsp', name: 'fresh lime juice' },
+          { qty: 1, unit: 'tbsp', name: 'neutral oil' },
+          { qty: 1, unit: 'tsp', name: 'fine sea salt' },
+          { qty: 0.5, unit: 'tsp', name: 'ground nutmeg' }
+        ],
+        steps: [
+          { title: 'Toast & Blend Paste', text: 'Dry-toast whole allspice berries in a skillet for 60 seconds until fragrant, then grind fine. Blitz in a food processor with Scotch Bonnets, spring onions, garlic, ginger, thyme, dark soy sauce, brown sugar, lime juice, oil, salt, and nutmeg into a thick paste.' },
+          { title: 'Rub & Overnight Rest', text: 'Wear kitchen gloves and massage paste deep into diagonal slashes and underneath skin pockets. Smooth top skin into an even, thin film (avoid thick clumps that scorch). Refrigerate 12–24 hours.' },
+          { title: 'Fire or Convection Cook', text: 'Grill over indirect coals or roast on an elevated wire rack at 200°C Fan for 38–42 minutes until internal thigh temp hits 82°C and edges are richly charred.' }
+        ],
+        notes: 'Char Management: Brown sugar accelerates Maillard browning—wipe excess thick clumps off the top skin surface before roasting to prevent bitter scorching.'
+      },
+      {
+        id: 'mar-honey-mustard',
+        type: 'recipe',
+        category: 'Poultry Marinades',
+        pageLabel: 'Page 3 of 12',
+        title: 'Smoky Honey Mustard & Garlic',
+        subtitle: 'Dark Poultry Marinade Guide Vol II',
+        summary: 'Sweet, tangy, and rich with smoked sweet paprika. Wholegrain and Dijon mustards provide natural mucilage emulsifiers keeping oil, honey, and cider vinegar bound into a glossy amber lacquer.',
+        tags: ['Thighs / Legs', 'Reserve 2 tbsp Glaze', '190°C Convection', '35 Mins'],
+        baseWeightKg: 1.1,
+        baseWeightUnit: 'kg Bone-In Skin-On Chicken',
+        basePortions: [4, 4],
+        metrics: [
+          { label: 'Yield', value: '4 Portions (1.1kg)', scalableWeight: true },
+          { label: 'Prep Time', value: '10 Mins' },
+          { label: 'Marinate Window', value: '2 to 6 Hrs' },
+          { label: 'Cook Method', value: '190°C Fan (Glaze Final 8m)' },
+          { label: 'Core Target', value: '80°C (175°F)' }
+        ],
+        timers: [
+          { id: 't-bake1', label: 'Initial Roast (To Glaze)', seconds: 27 * 60 },
+          { id: 't-glaze', label: 'Final Glaze Bake', seconds: 8 * 60 }
+        ],
+        ingredients: [
+          { qty: 1100, unit: 'g', name: 'bone-in, skin-on chicken thighs or drumsticks', isPrimaryMeat: true },
+          { qty: 2, unit: 'tbsp', name: 'wholegrain coarse mustard' },
+          { qty: 1, unit: 'tbsp', name: 'smooth Dijon mustard' },
+          { qty: 2.5, unit: 'tbsp', name: 'runny honey' },
+          { qty: 2, unit: 'tbsp', name: 'olive oil' },
+          { qty: 4, unit: 'cloves', name: 'garlic, crushed or minced' },
+          { qty: 1.5, unit: 'tsp', name: 'smoked sweet paprika' },
+          { qty: 1, unit: 'tbsp', name: 'apple cider vinegar' },
+          { qty: 1.5, unit: 'tsp', name: 'coarse sea salt' },
+          { qty: 1, unit: 'tsp', name: 'freshly cracked black pepper' }
+        ],
+        timers: [
+          { id: 't-bake1', label: 'Initial Roast (To Glaze)', seconds: 27 * 60 },
+          { id: 't-glaze', label: 'Final Glaze Bake', seconds: 8 * 60 }
+        ],
+        ingredients: [
+          { qty: 1250, unit: 'g', name: 'bone-in chicken thighs or drumsticks', isPrimaryMeat: true },
+          { qty: 3, unit: 'tbsp', name: 'wholegrain coarse mustard' },
+          { qty: 1, unit: 'tbsp', name: 'smooth Dijon mustard' },
+          { qty: 3, unit: 'tbsp', name: 'runny honey' },
+          { qty: 2, unit: 'tbsp', name: 'olive oil' },
+          { qty: 4, unit: 'cloves', name: 'garlic, crushed or minced' },
+          { qty: 1.5, unit: 'tsp', name: 'smoked sweet paprika' },
+          { qty: 1, unit: 'tbsp', name: 'apple cider vinegar' },
+          { qty: 1.5, unit: 'tsp', name: 'fine sea salt' },
+          { qty: 0.5, unit: 'tsp', name: 'freshly cracked black pepper' }
+        ],
+        steps: [
+          { title: 'Emulsify & Reserve Glaze (Mandatory)', text: 'Whisk wholegrain mustard, Dijon, runny honey, olive oil, garlic, smoked paprika, cider vinegar, salt, and pepper until unified. Immediately set aside 2 tablespoons of clean marinade in a small cup for finishing.' },
+          { title: 'Coat & Chill', text: 'Coat dark poultry thoroughly in the remaining marinade, working under skin flaps. Chill for 2 to 6 hours.' },
+          { title: 'Roast & Lacquer Glaze', text: 'Roast on a wire rack at 190°C Fan for 27 minutes (32 mins for whole legs). Brush reserved clean glaze generously over the skin and bake 6–8 minutes more until bubbly and amber-lacquered.' }
+        ],
+        notes: 'High-Sugar Temp Control: Slightly lower 190°C convection prevents honey from burning before the bone joint reaches 80°C.'
+      },
+      {
+        id: 'mar-tandoori-yoghurt',
+        type: 'recipe',
+        category: 'Poultry Marinades',
+        pageLabel: 'Page 3 of 12',
+        title: 'Tandoori Spiced Yoghurt',
+        subtitle: 'Dark Poultry Marinade Guide Vol II',
+        summary: 'Whole-milk Greek yoghurt provides gentle lactic acid tenderisation without turning poultry mushy, while oil-soluble Kashmiri chilli and garam masala pigments penetrate deep slashes.',
+        tags: ['Leg Quarters', '6–24h Marinade', '230°C+ High Blast', 'Blistered Char'],
+        baseWeightKg: 1.1,
+        baseWeightUnit: 'kg Bone-In Skin-On Chicken',
+        basePortions: [4, 4],
+        metrics: [
+          { label: 'Yield', value: '4 Portions (1.1kg)', scalableWeight: true },
+          { label: 'Prep Time', value: '15 Mins' },
+          { label: 'Marinate Window', value: '6 to 24 Hrs' },
+          { label: 'Cook Method', value: '230°C+ Convection / Grill' },
+          { label: 'Core Target', value: '82°C (180°F)' }
+        ],
+        timers: [
+          { id: 't-blast', label: 'High-Blast Roast', seconds: 32 * 60 },
+          { id: 't-broil', label: 'Top Grill Char', seconds: 4 * 60 }
+        ],
+        ingredients: [
+          { qty: 1100, unit: 'g', name: 'bone-in, skin-on chicken leg quarters or thighs', isPrimaryMeat: true },
+          { qty: 130, unit: 'g', name: 'whole-milk Greek yoghurt' },
+          { qty: 1.5, unit: 'tbsp', name: 'garam masala' },
+          { qty: 1, unit: 'tbsp', name: 'Kashmiri chilli powder (vibrant colour, mild heat)' },
+          { qty: 1.5, unit: 'tbsp', name: 'ginger-garlic paste' },
+          { qty: 1, unit: 'tbsp', name: 'fresh lemon juice' },
+          { qty: 1, unit: 'tbsp', name: 'mustard oil (or neutral vegetable oil)' },
+          { qty: 1.5, unit: 'tsp', name: 'fine sea salt' },
+          { qty: 1, unit: 'tsp', name: 'ground cumin' }
+        ],
+        steps: [
+          { title: 'Whip Spiced Yoghurt', text: 'Whisk Greek yoghurt until completely smooth. Stir in garam masala, Kashmiri chilli powder, ginger-garlic paste, lemon juice, mustard oil, sea salt, and ground cumin.' },
+          { title: 'Deep Slash & Coat', text: 'Make 3 deep diagonal slashes down to the bone on each leg quarter. Pack yoghurt marinade into slashes and coat evenly. Refrigerate 6 to 24 hours.' },
+          { title: 'High-Heat Blast', text: 'Shake off excess thick yoghurt drips so the surface blisters rather than steams. Roast on an elevated rack at 230°C+ convection (or hot grill) for 30–35 minutes until blistered with blackened char spots.' }
+        ],
+        notes: 'Surface Tip: Wiping excess yoghurt off the skin surface before roasting lets lipids reach browning temperature rapidly.'
+      },
+      {
+        id: 'mar-peri-peri',
+        type: 'recipe',
+        category: 'Poultry Marinades',
+        pageLabel: 'Page 4 of 12',
+        title: 'Portuguese Peri-Peri',
+        subtitle: 'Dark Poultry Marinade Guide Vol I (Cont.)',
+        summary: 'Fiery bird’s eye chillies blended with sweet roasted red bell pepper, garlic, smoked paprika, and red wine vinegar. Half the sauce is simmered separately as a sticky basting glaze.',
+        tags: ['Chicken Legs', '4–12h Marinade', 'Simmered Baste', 'Char-Grill / Roast'],
+        baseWeightKg: 1.1,
+        baseWeightUnit: 'kg Bone-In Skin-On Chicken',
+        basePortions: [4, 4],
+        metrics: [
+          { label: 'Yield', value: '4 Portions (1.1kg)', scalableWeight: true },
+          { label: 'Prep Time', value: '15 Mins' },
+          { label: 'Marinate Window', value: '4 to 12 Hrs' },
+          { label: 'Cook Method', value: 'Char-Grill / 200°C Oven' },
+          { label: 'Core Target', value: '80°C (175°F)' }
+        ],
+        timers: [
+          { id: 't-simmer', label: 'Simmer Basting Glaze', seconds: 5 * 60 },
+          { id: 't-cook', label: 'Roast / Grill Legs', seconds: 38 * 60 }
+        ],
+        ingredients: [
+          { qty: 1100, unit: 'g', name: 'bone-in, skin-on chicken legs or thighs', isPrimaryMeat: true },
+          { qty: 4, unit: 'whole', name: 'red piri-piri (bird’s eye) chillies, stemmed' },
+          { qty: 1, unit: 'medium', name: 'red bell pepper, roasted & peeled (or jarred)' },
+          { qty: 3, unit: 'cloves', name: 'garlic, peeled' },
+          { qty: 2, unit: 'tsp', name: 'smoked sweet paprika' },
+          { qty: 35, unit: 'ml', name: 'red wine vinegar' },
+          { qty: 45, unit: 'ml', name: 'extra virgin olive oil' },
+          { qty: 1, unit: 'tsp', name: 'dried oregano' },
+          { qty: 1, unit: 'tsp', name: 'fine sea salt' }
+        ],
+        steps: [
+          { title: 'Blend & Split Glaze', text: 'Blend chillies, roasted red pepper, garlic, smoked paprika, red wine vinegar, olive oil, oregano, and salt until completely smooth. Pour half into a small saucepan and simmer 5 minutes to thicken into a safe serving/basting glaze.' },
+          { title: 'Marinate Poultry', text: 'Slash chicken legs and coat thoroughly in the raw half of the marinade. Cover and chill 4 to 12 hours.' },
+          { title: 'Grill & Baste', text: 'Grill over high indirect heat or roast at 200°C Fan for 35–40 minutes, turning and brushing with the reserved simmered glaze during the final 10 minutes until charred.' }
+        ],
+        notes: 'Food Safety Rule: Always simmer the reserved basting portion for 5 minutes before brushing onto cooked poultry.'
+      },
+      {
+        id: 'mar-gochujang-soy-chicken',
+        type: 'recipe',
+        category: 'Poultry Marinades',
+        pageLabel: 'Oven Batch Prep',
+        title: 'Oven-Roasted Gochujang & Soy Chicken Drumsticks and Thighs',
+        subtitle: 'High-Heat Caramelised Oven Batch (Calibrated for 1.1kg / 2.2kg Packs)',
+        summary: 'Sticky, deeply savoury batch of bone-in, skin-on chicken drumsticks and thighs glazed in gochujang, soy sauce, toasted sesame, and honey—calibrated for 1.1kg packs (select 2x for a 2.2kg double-pack batch).',
+        tags: ['Gochujang', 'Soy & Sesame', '1.1kg / 2.2kg Packs', 'Oven Roast', '210°C / 190°C Fan'],
+        baseWeightKg: 1.1,
+        baseWeightUnit: 'kg Bone-In Skin-On Chicken',
+        basePortions: [3, 4],
+        metrics: [
+          { label: 'Yield', value: '3–4 Portions (1.1kg Raw)', scalableWeight: true },
+          { label: 'Prep Time', value: '10 Mins' },
+          { label: 'Oven Temp', value: '210°C / 190°C Fan (Gas 6–7)' },
+          { label: 'Cook Time', value: '30–35 Mins + 2–3m Grill' },
+          { label: 'Core Target', value: '75°C–80°C (Rest 5–10m)' }
+        ],
+        timers: [
+          { id: 't-roast1', label: 'First Half Roast', seconds: 17 * 60 },
+          { id: 't-roast2', label: 'Second Half Roast', seconds: 17 * 60 },
+          { id: 't-grill', label: 'High Grill Char', seconds: 3 * 60 },
+          { id: 't-rest', label: 'Rest & Deglaze', seconds: 8 * 60 }
+        ],
+        ingredients: [
+          { qty: 1100, unit: 'g', name: 'bone-in, skin-on chicken drumsticks and thighs (combined)', isPrimaryMeat: true },
+          { qty: 35, unit: 'ml', name: 'soy sauce, light or dark (2 ¼ tbsp)' },
+          { qty: 30, unit: 'g', name: 'gochujang Korean fermented chilli paste (1 ½ tbsp)' },
+          { qty: 25, unit: 'ml', name: 'neutral cooking oil — rapeseed, sunflower, or vegetable (1 ½ tbsp)' },
+          { qty: 7.5, unit: 'ml', name: 'toasted sesame oil (½ tbsp)' },
+          { qty: 0.5, unit: 'tbsp', name: 'honey or soft brown sugar (1 ½ tsp)' },
+          { qty: 0.5, unit: 'tbsp', name: 'garlic granules (or 3 cloves fresh garlic, minced)' },
+          { qty: 0.75, unit: 'tsp', name: 'freshly cracked black pepper' },
+          { qty: 0.5, unit: 'tbsp', name: 'toasted sesame seeds + sliced spring onion greens (Optional garnish)' }
+        ],
+        subBox: {
+          title: 'Pack Sizing & Protein Yield (1.1kg vs 2.2kg at 2x)',
+          text: '1x (1.1 kg pack) yields ~680g–740g cooked meat (~150g–170g protein across 3–4 portions). Switch the Batch Scaler to 2x (2.2 kg) for a full two-tray meal-prep batch yielding ~1.35–1.5 kg cooked meat (~300g–340g total protein across 6–8 portions).'
+        },
+        steps: [
+          { title: 'Prep Trays & Oven', text: 'Preheat oven to 210°C (190°C Fan) / Gas Mark 6–7. Line a large roasting tray (or two trays when running a 2x / 2.2kg batch) with foil or baking parchment (foil makes deglazing sticky juices much easier) and lightly brush or spray with oil.' },
+          { title: 'Coat the Chicken', text: 'Pat the bone-in, skin-on drumsticks and thighs dry with kitchen paper so the skin crisps and glaze clings well. In a mixing bowl (or zip-top bag), whisk together soy sauce, gochujang, neutral oil, toasted sesame oil, honey, garlic granules, and black pepper. Add chicken and toss thoroughly until every piece is evenly coated.' },
+          { title: 'Arrange Skin-Side Up with Space', text: 'Arrange chicken skin-side up in a single layer, leaving a small gap around each piece so hot air circulates and crisps the skin. Group similar sizes together so smaller drumsticks can be pulled out a few minutes early if needed.' },
+          { title: 'Roast & Flip', text: 'Roast for 30–35 minutes, flipping the pieces halfway through (at the 15–18 minute mark) and swapping shelves if using two trays. Done when the skin is blistered, glaze is dark and sticky, and thickest part near the bone reaches 75°C–80°C.' },
+          { title: 'Optional Extra Char', text: 'For deeper blistered skin and edges, turn the oven grill (broiler) on High for the final 2–3 minutes, watching closely so the honey and gochujang caramelise without burning.' },
+          { title: 'Rest & Capture Pan Juices', text: 'Transfer chicken to a warm platter or meal-prep containers and rest for 5–10 minutes. Pour 3–4 tablespoons of hot water (or a ladleful of your Korean bean stew liquid) across the warm roasting tray, scrape up all dark caramelised gochujang fond with a wooden spoon, and stir those concentrated juices directly into your stew.' }
+        ],
+        timers: [
+          { id: 't-roast1', label: 'First Half Roast', seconds: 17 * 60 },
+          { id: 't-roast2', label: 'Second Half Roast', seconds: 17 * 60 },
+          { id: 't-grill', label: 'High Grill Char', seconds: 3 * 60 },
+          { id: 't-rest', label: 'Rest & Deglaze', seconds: 8 * 60 }
+        ],
+        ingredients: [
+          { qty: 2000, unit: 'g', name: 'skinless, bone-in chicken drumsticks and thighs (combined)', isPrimaryMeat: true },
+          { qty: 65, unit: 'ml', name: 'soy sauce, light or dark (4 ½ tbsp)' },
+          { qty: 55, unit: 'g', name: 'gochujang Korean fermented chilli paste (3 tbsp)' },
+          { qty: 45, unit: 'ml', name: 'neutral cooking oil — rapeseed, sunflower, or vegetable (3 tbsp)' },
+          { qty: 15, unit: 'ml', name: 'toasted sesame oil (1 tbsp)' },
+          { qty: 1, unit: 'tbsp', name: 'honey or soft brown sugar' },
+          { qty: 1, unit: 'tbsp', name: 'garlic granules (or 5–6 cloves fresh garlic, minced)' },
+          { qty: 1.5, unit: 'tsp', name: 'freshly cracked black pepper' },
+          { qty: 1, unit: 'tbsp', name: 'toasted sesame seeds + sliced spring onion greens (Optional garnish)' }
+        ],
+        subBox: {
+          title: 'Meal-Prep & Protein Yield Breakdown',
+          text: '2 kg of bone-in skinless chicken thighs and drumsticks yields roughly 1.25 kg–1.35 kg of edible cooked meat, providing approximately 280g–310g of total protein across the batch (~35g–50g of added protein per serving across 6 to 8 portions).'
+        },
+        steps: [
+          { title: 'Prep Trays & Oven', text: 'Preheat oven to 210°C (190°C Fan) / Gas Mark 6–7. Line two large roasting trays with foil or baking parchment (foil makes deglazing the sticky juices much easier) and lightly brush or spray with oil.' },
+          { title: 'Coat the Chicken', text: 'Pat the drumsticks and thighs dry with kitchen paper so the glaze clings well. In a large mixing bowl (or large zip-top bag), whisk together soy sauce, gochujang, neutral oil, toasted sesame oil, honey, garlic granules, and black pepper. Add chicken and toss thoroughly until every piece is evenly coated.' },
+          { title: 'Arrange with Space', text: 'Divide chicken between the two trays in a single layer, leaving a small gap around each piece so hot air circulates and browns the exterior. Group similar sizes together on the same tray so smaller drumsticks can be pulled out a few minutes early if needed.' },
+          { title: 'Roast & Flip', text: 'Roast for 30–35 minutes, flipping the pieces halfway through (at the 15–18 minute mark) and swapping trays between top and bottom shelves for even browning. Done when glaze is dark and sticky in spots and thickest part near the bone reaches 75°C–80°C with clear juices.' },
+          { title: 'Optional Extra Char', text: 'For deeper blistered edges, turn the oven grill (broiler) on High for the final 2–3 minutes, watching closely so the honey and gochujang caramelise without burning.' },
+          { title: 'Rest & Capture Pan Juices', text: 'Transfer chicken to a warm platter or meal-prep containers and rest for 5–10 minutes. Pour 4–5 tablespoons of hot water (or a ladleful of your Korean bean stew liquid) across the warm roasting trays, scrape up all dark caramelised gochujang fond with a wooden spoon or silicone spatula, and stir those concentrated juices directly into your stew to boost its savoury depth.' }
+        ],
+        notes: 'Storage: Store the roasted chicken separately from the stew and rice in airtight containers in the fridge for up to 4 days, or shred the meat off the bone once cooled so it reheats quickly alongside your portions.'
+      },
+
+      // ==========================================
+      // SECTION 3: PRESSURE COOKER RECIPES
+      // ==========================================
+      {
+        id: 'pc-boeuf-bourguignon',
+        type: 'recipe',
+        category: 'Pressure Cooker',
+        pageLabel: 'Page 5 of 12',
+        title: 'French Beef & Red Wine Stew (Boeuf Bourguignon)',
+        subtitle: 'Electric & Stovetop Pressure Cooker Guide',
+        summary: 'A classic French braise adapted for rapid pressure execution. Gelatine-rich beef chuck steak breaks down into tender chunks immersed in a glossy, reduced burgundy reduction.',
+        tags: ['Beef Chuck', 'High Pressure 35m', '15m NPR', 'Beurre Manié'],
+        baseWeightKg: 1.2,
+        baseWeightUnit: 'kg Beef Chuck',
+        basePortions: [4, 6],
+        metrics: [
+          { label: 'Yield', value: '4–6 Portions (1.2kg)', scalableWeight: true },
+          { label: 'Prep Time', value: '20 Mins' },
+          { label: 'High Pressure', value: '35 Mins' },
+          { label: 'Release', value: '15 Mins (NPR)' },
+          { label: 'Final Sauté', value: '10 Mins' }
+        ],
+        timers: [
+          { id: 't-hp', label: 'High Pressure', seconds: 35 * 60 },
+          { id: 't-npr', label: 'Natural Release (NPR)', seconds: 15 * 60 },
+          { id: 't-saute', label: 'Sauté & Thicken', seconds: 10 * 60 }
+        ],
+        ingredients: [
+          { qty: 1200, unit: 'g', name: 'beef chuck steak, cut in 4cm cubes', isPrimaryMeat: true },
+          { qty: 150, unit: 'g', name: 'smoked bacon lardons or thick-cut bacon, diced' },
+          { qty: 1, unit: 'tbsp', name: 'ghee or neutral oil' },
+          { qty: 1, unit: 'large', name: 'yellow onion, diced' },
+          { qty: 2, unit: 'medium', name: 'carrots, sliced into thick coins' },
+          { qty: 3, unit: 'cloves', name: 'garlic, minced' },
+          { qty: 2, unit: 'tbsp', name: 'tomato paste' },
+          { qty: 2, unit: 'tbsp', name: 'red wine vinegar' },
+          { qty: 400, unit: 'ml', name: 'full-bodied red wine (Cabernet, Pinot Noir, Côtes du Rhône)' },
+          { qty: 250, unit: 'ml', name: 'rich beef bone broth' },
+          { qty: 2, unit: 'leaves', name: 'bay leaves + 4 fresh thyme sprigs (Herb Bouquet)' },
+          { qty: 200, unit: 'g', name: 'button mushrooms, halved' },
+          { qty: 15, unit: 'whole', name: 'pearl onions, peeled' },
+          { qty: 2, unit: 'tbsp', name: 'softened butter + 2 tbsp plain flour (Beurre Manié)' }
+        ],
+        steps: [
+          { title: 'Crisp & Sear', text: 'Render lardons in cooker on Sauté (High) until crisp; remove with slotted spoon. Pat beef cubes dry, season with salt and pepper, and sear in batches in rendered fat until deeply browned. Set aside.' },
+          { title: 'Aromatics & Deglaze', text: 'Sauté diced onion and carrots for 3 minutes. Add garlic and tomato paste; cook 1 minute. Pour in red wine vinegar and red wine, vigorously scraping up all bottom fond. Simmer 3 minutes to flash off alcohol.' },
+          { title: 'Pressure Cook', text: 'Return beef and lardons to pot. Add beef broth and herb bouquet. Lock lid, set valve to Sealing, and cook on High Pressure for 35 minutes.' },
+          { title: 'Release & Finish', text: 'Allow 15-minute Natural Pressure Release (NPR), then vent. Sauté mushrooms and pearl onions separately in butter so they stay firm. Knead flour and butter into beurre manié; whisk into stew on Sauté mode until glossy, then fold in mushrooms and pearl onions.' }
+        ],
+        notes: 'Trim excessive hard exterior fat from beef chuck to prevent greasy gravy. Pre-sautéing mushrooms separately prevents them from becoming spongy under pressure.'
+      },
+      {
+        id: 'pc-soya-bhuna',
+        type: 'recipe',
+        category: 'Pressure Cooker',
+        pageLabel: 'Page 6 of 12',
+        title: 'Dhaba-Style Soya Bhuna Masala',
+        subtitle: 'Electric & Stovetop Pressure Cooker Guide',
+        summary: 'High-protein soya chunks seared in ghee and caramelized in a thick, fragrant North Indian onion-tomato masala. Pressure infuses deep whole spice aromatics into porous soya protein.',
+        tags: ['High-Protein Veg', 'High Pressure 10m', '10m NPR', 'Kasuri Methi'],
+        baseWeightKg: 0.2,
+        baseWeightUnit: 'kg Dry Soya',
+        basePortions: [4, 4],
+        metrics: [
+          { label: 'Yield', value: '4 Portions (200g Soya)', scalableWeight: true },
+          { label: 'Prep Time', value: '15 Mins' },
+          { label: 'High Pressure', value: '10 Mins' },
+          { label: 'Release', value: '10 Mins (NPR)' },
+          { label: 'Final Sauté', value: '5 Mins' }
+        ],
+        timers: [
+          { id: 't-onions', label: 'Caramelize Onions', seconds: 9 * 60 },
+          { id: 't-hp', label: 'High Pressure', seconds: 10 * 60 },
+          { id: 't-npr', label: 'Natural Release (NPR)', seconds: 10 * 60 }
+        ],
+        ingredients: [
+          { qty: 200, unit: 'g', name: 'dehydrated soya chunks (rehydrated in hot salted water)', isPrimaryMeat: true },
+          { qty: 3, unit: 'tbsp', name: 'ghee or mustard oil' },
+          { qty: 1, unit: 'tsp', name: 'cumin seeds + 1 black cardamom + 2 bay leaves + 3 cloves' },
+          { qty: 2, unit: 'large', name: 'red onions, very finely chopped' },
+          { qty: 1.5, unit: 'tbsp', name: 'ginger-garlic paste' },
+          { qty: 3, unit: 'medium', name: 'ripe tomatoes, pureed smooth' },
+          { qty: 1, unit: 'tbsp', name: 'ground coriander' },
+          { qty: 1, unit: 'tsp', name: 'cumin powder + 1 tsp Kashmiri chilli + ½ tsp turmeric' },
+          { qty: 150, unit: 'ml', name: 'warm water or stock' },
+          { qty: 100, unit: 'g', name: 'whole-milk Greek yoghurt, whisked smooth at room temp' },
+          { qty: 1, unit: 'tsp', name: 'kasuri methi (dried fenugreek leaves) + ½ tsp garam masala' }
+        ],
+        steps: [
+          { title: 'Purge & Squeeze Soya', text: 'Rehydrate soya chunks in hot salted water for 15 minutes (or boil 5 mins). Rinse cold and squeeze firmly with hands to expel bitter water.' },
+          { title: 'Bhuna Onion Base', text: 'Heat ghee in pressure cooker. Sizzle whole spices until crackling. Add finely chopped red onions and sauté on Medium for 8–10 minutes until dark golden brown. Add ginger-garlic paste; cook 2 minutes.' },
+          { title: 'Masala & Yoghurt Tempering', text: 'Stir in pureed tomatoes and ground spices; sauté until ghee separates from masala. Turn pot Off and stir in whisked yoghurt gradually to prevent curdling.' },
+          { title: 'Pressure Cook', text: 'Toss squeezed soya chunks in masala, add 150ml warm water, and scrape bottom clean. Lock lid; cook High Pressure for 10 minutes, followed by 10 minutes NPR.' },
+          { title: 'Kasuri Methi Finish', text: 'Open lid, crush kasuri methi between palms, and sprinkle with garam masala. Simmer on Sauté for 3 minutes until glossy gravy clings to chunks.' }
+        ],
+        notes: 'Complete caramelisation of red onions in Step 02 is critical for authentic Dhaba depth and colour intensity.'
+      },
+      {
+        id: 'pc-jamaican-oxtail',
+        type: 'recipe',
+        category: 'Pressure Cooker',
+        pageLabel: 'Page 7 of 12',
+        title: 'Jamaican Oxtail with Butter Beans',
+        subtitle: 'Electric & Stovetop Pressure Cooker Guide',
+        summary: 'Rich, gelatine-laden oxtail braised until meltingly tender off the bone, combined with creamy butter beans, toasted allspice, thyme, and whole uncut Scotch Bonnet fragrance.',
+        tags: ['Oxtail', 'High Pressure 45m', '15m NPR', 'Uncut Scotch Bonnet'],
+        baseWeightKg: 1.5,
+        baseWeightUnit: 'kg Oxtail',
+        basePortions: [4, 6],
+        metrics: [
+          { label: 'Yield', value: '4–6 Portions (1.5kg)', scalableWeight: true },
+          { label: 'Prep Time', value: '20 Mins' },
+          { label: 'High Pressure', value: '45 Mins' },
+          { label: 'Release', value: '15 Mins (NPR)' },
+          { label: 'Final Sauté', value: '8 Mins' }
+        ],
+        timers: [
+          { id: 't-hp', label: 'High Pressure', seconds: 45 * 60 },
+          { id: 't-npr', label: 'Natural Release (NPR)', seconds: 15 * 60 },
+          { id: 't-beans', label: 'Butter Bean Simmer', seconds: 8 * 60 }
+        ],
+        ingredients: [
+          { qty: 1500, unit: 'g', name: 'beef oxtail segments (4–5cm thick), excess outer fat trimmed', isPrimaryMeat: true },
+          { qty: 2, unit: 'tbsp', name: 'browning sauce (or dark soy sauce)' },
+          { qty: 1, unit: 'tbsp', name: 'Worcestershire sauce' },
+          { qty: 1, unit: 'tbsp', name: 'allspice (pimento) berries, ground' },
+          { qty: 1, unit: 'tbsp', name: 'garlic powder + 1 tbsp onion powder' },
+          { qty: 2, unit: 'tbsp', name: 'vegetable oil' },
+          { qty: 1, unit: 'large', name: 'yellow onion, chopped + 3 spring onions, chopped' },
+          { qty: 1, unit: 'whole', name: 'Scotch Bonnet pepper (stem intact, completely uncut)' },
+          { qty: 300, unit: 'ml', name: 'rich beef stock' },
+          { qty: 4, unit: 'sprigs', name: 'fresh thyme' },
+          { qty: 400, unit: 'g', name: 'can butter beans (lima beans), drained and rinsed' }
+        ],
+        steps: [
+          { title: 'Season & Marinate', text: 'Pat oxtail dry. Toss with browning sauce, Worcestershire, ground allspice, garlic powder, onion powder, salt, and black pepper. Marinate 1 hour at room temp or overnight chilled.' },
+          { title: 'Hard Sear in Batches', text: 'Heat oil in cooker on Sauté (High). Sear oxtail pieces in uncrowded batches for 3–4 minutes per side until dark brown. Remove to platter.' },
+          { title: 'Deglaze & Lock', text: 'Sauté chopped onion and spring onions for 2 minutes. Pour in 300ml beef stock, scraping up all browned fond. Return oxtails, nestle whole uncut Scotch Bonnet and thyme sprigs on top. Lock lid; cook High Pressure for 45 minutes.' },
+          { title: 'Skim Fat & Butter Bean Finish', text: 'Allow 15-minute NPR, then vent. Discard whole Scotch Bonnet. Rest 2 minutes and ladle off clear rendered surface fat. Stir in drained butter beans and simmer on Sauté for 8 minutes until mahogany gravy thickens.' }
+        ],
+        notes: 'Keep the Scotch Bonnet pepper completely intact and unpierced so it infuses floral Caribbean fruitiness without releasing overwhelming capsaicin heat.'
+      },
+      {
+        id: 'pc-rice-and-peas',
+        type: 'recipe',
+        category: 'Pressure Cooker',
+        pageLabel: 'Page 8 of 12',
+        title: 'Authentic Jamaican Rice and Peas',
+        subtitle: 'Electric & Stovetop Pressure Cooker Guide',
+        summary: 'Fragrant, coconut-infused long-grain rice cooked under pressure with kidney beans, thyme, bruised scallions, and whole allspice berries for distinct, non-sticky grains.',
+        tags: ['Side / Base', 'High Pressure 6m', '10m NPR', '1:1.4 Liquid Ratio'],
+        baseWeightKg: 0.4,
+        baseWeightUnit: 'kg Dry Rice',
+        basePortions: [6, 8],
+        metrics: [
+          { label: 'Yield', value: '6–8 Portions (400g Rice)', scalableWeight: true },
+          { label: 'Prep Time', value: '10 Mins' },
+          { label: 'High Pressure', value: '6 Mins' },
+          { label: 'Release', value: '10 Mins (NPR)' },
+          { label: 'Rest Time', value: '5 Mins' }
+        ],
+        timers: [
+          { id: 't-hp', label: 'High Pressure', seconds: 6 * 60 },
+          { id: 't-npr', label: 'Natural Release (NPR)', seconds: 10 * 60 }
+        ],
+        ingredients: [
+          { qty: 400, unit: 'g', name: 'long-grain white rice (or basmati), rinsed until water runs clear', isPrimaryMeat: true },
+          { qty: 400, unit: 'g', name: 'can red kidney beans (peas), with canning liquid reserved' },
+          { qty: 400, unit: 'ml', name: 'can full-fat coconut milk' },
+          { qty: 200, unit: 'ml', name: 'water or light stock (adjust total liquid to 560ml for 400g rice)' },
+          { qty: 3, unit: 'cloves', name: 'garlic, smashed' },
+          { qty: 1, unit: 'tbsp', name: 'fresh thyme sprigs' },
+          { qty: 6, unit: 'whole', name: 'pimento (allspice) berries, lightly crushed' },
+          { qty: 1, unit: 'whole', name: 'Scotch Bonnet pepper (whole, uncut)' },
+          { qty: 2, unit: 'stalks', name: 'spring onions, green tops bruised' },
+          { qty: 1, unit: 'tbsp', name: 'salted butter + 1 tsp fine sea salt' }
+        ],
+        steps: [
+          { title: 'Combine Liquids & Aromatics', text: 'Pour canned kidney beans with their rose-tinted liquid, coconut milk, water, smashed garlic, thyme, pimento berries, bruised spring onions, butter, and salt into pressure cooker pot. Stir well.' },
+          { title: 'Wash & Layer Rice', text: 'Wash long-grain rice thoroughly under cold running water until clear to remove excess surface starch. Scatter evenly over the liquid base and submerge gently with spoon back without aggressive stirring.' },
+          { title: 'Float Scotch Bonnet & Cook', text: 'Nestle whole uncut Scotch Bonnet pepper on top of the rice layer. Lock lid and cook on High Pressure for 6 minutes.' },
+          { title: 'Natural Release & Fluff', text: 'Allow 10-minute Natural Pressure Release (NPR). Open lid, discard Scotch Bonnet, spring onion stalks, and thyme stems. Fluff gently from bottom with a fork.' }
+        ],
+        notes: 'Washing rice until completely clear prevents starch foaming and "Burn" warnings during pressurisation. Pairs directly with Jamaican Oxtail or Jerk Chicken.'
+      },
+      {
+        id: 'pc-chicken-leg-stew',
+        type: 'recipe',
+        category: 'Pressure Cooker',
+        pageLabel: 'Page 9 of 12',
+        title: 'Pressure Cooker Chicken Leg Stew (No-Wine)',
+        subtitle: 'Electric & Stovetop Pressure Cooker Guide',
+        summary: 'A savory, comforting rustic chicken and root vegetable stew utilizing rich bone stock and apple cider vinegar in place of wine for deep acidity without scorching risk.',
+        tags: ['Chicken Legs', 'No-Wine', 'High Pressure 15m', '10m NPR'],
+        baseWeightKg: 1.1,
+        baseWeightUnit: 'kg Bone-In Skin-On Chicken',
+        basePortions: [4, 4],
+        metrics: [
+          { label: 'Yield', value: '4 Portions (1.1kg)', scalableWeight: true },
+          { label: 'Prep Time', value: '15 Mins' },
+          { label: 'High Pressure', value: '15 Mins' },
+          { label: 'Release', value: '10 Mins (NPR)' },
+          { label: 'Final Sauté', value: '5 Mins' }
+        ],
+        timers: [
+          { id: 't-hp', label: 'High Pressure', seconds: 15 * 60 },
+          { id: 't-npr', label: 'Natural Release (NPR)', seconds: 10 * 60 },
+          { id: 't-thicken', label: 'Slurry Simmer', seconds: 3 * 60 }
+        ],
+        ingredients: [
+          { qty: 1100, unit: 'g', name: 'bone-in, skin-on chicken leg quarters or thighs', isPrimaryMeat: true },
+          { qty: 1.5, unit: 'tbsp', name: 'olive oil or ghee' },
+          { qty: 1, unit: 'large', name: 'yellow onion, chopped into thick wedges' },
+          { qty: 3, unit: 'medium', name: 'carrots + 2 celery stalks, cut in 2–3cm chunks' },
+          { qty: 3, unit: 'cloves', name: 'garlic, minced' },
+          { qty: 2, unit: 'tbsp', name: 'apple cider vinegar' },
+          { qty: 275, unit: 'ml', name: 'rich dark chicken stock' },
+          { qty: 1, unit: 'tbsp', name: 'tomato paste + 1 tsp dried thyme + 1 bay leaf' },
+          { qty: 1, unit: 'tsp', name: 'fine sea salt + ½ tsp black pepper' },
+          { qty: 1.5, unit: 'tbsp', name: 'cornflour mixed with 2 tbsp cold water (slurry)' }
+        ],
+        steps: [
+          { title: 'Sear Chicken Quarters', text: 'Heat oil in cooker on Sauté (High). Season chicken leg quarters with salt and pepper. Sear skin-side down until deeply golden brown (5–6 mins), flip for 2 mins, and remove to plate.' },
+          { title: 'Deglaze Vegetable Base', text: 'Sauté onion, carrots, and celery for 3 minutes. Add garlic and tomato paste; cook 1 minute. Deglaze with apple cider vinegar, scraping bottom fond clean, then add chicken stock, thyme, and bay leaf.' },
+          { title: 'Pressure Cook', text: 'Nestle seared chicken legs back into pot over the vegetables. Lock lid; set High Pressure for 15 minutes.' },
+          { title: 'Release & Thicken Gravy', text: 'Allow 10-minute Natural Pressure Release (NPR). Transfer chicken to serving platter. Set cooker to Sauté; whisk in cornflour slurry and simmer 3 minutes until glossy.' }
+        ],
+        notes: 'Bone-in chicken legs yield maximum natural gelatine and body during quick 15-minute pressure cycles compared to boneless breast meat.'
+      },
+      {
+        id: 'pc-chicken-leg-stew-wine',
+        type: 'recipe',
+        category: 'Pressure Cooker',
+        pageLabel: 'Page 9B of 13',
+        title: 'Pressure Cooker Chicken Leg Stew (White Wine Braise)',
+        subtitle: 'Coq au Vin Blanc Style — Electric & Stovetop Pressure Cooker',
+        summary: 'A bright, velvety French-inspired chicken leg braise using dry white wine, smoked lardons, and Dijon mustard. Alcohol acts as a co-solvent to unlock fat-soluble thyme and garlic aromas while wine glycerol enriches the bone-gelatine gravy.',
+        tags: ['Chicken Legs', 'Dry White Wine', 'High Pressure 15m', '10m NPR', 'Coq au Vin Blanc'],
+        baseWeightKg: 1.1,
+        baseWeightUnit: 'kg Bone-In Skin-On Chicken',
+        basePortions: [4, 4],
+        metrics: [
+          { label: 'Yield', value: '4 Portions (1.1kg)', scalableWeight: true },
+          { label: 'Prep Time', value: '15 Mins' },
+          { label: 'High Pressure', value: '15 Mins' },
+          { label: 'Release', value: '10 Mins (NPR)' },
+          { label: 'Final Sauté', value: '5 Mins' }
+        ],
+        timers: [
+          { id: 't-wine', label: 'Flash Off Wine Alcohol', seconds: 3 * 60 },
+          { id: 't-hp', label: 'High Pressure', seconds: 15 * 60 },
+          { id: 't-npr', label: 'Natural Release (NPR)', seconds: 10 * 60 },
+          { id: 't-thicken', label: 'Slurry & Dijon Finish', seconds: 3 * 60 }
+        ],
+        ingredients: [
+          { qty: 1100, unit: 'g', name: 'bone-in, skin-on chicken leg quarters or thighs', isPrimaryMeat: true },
+          { qty: 100, unit: 'g', name: 'smoked bacon lardons (optional, for smoky depth)' },
+          { qty: 1, unit: 'tbsp', name: 'olive oil or unsalted butter' },
+          { qty: 1, unit: 'large', name: 'yellow onion, cut into thick wedges' },
+          { qty: 3, unit: 'medium', name: 'carrots + 2 celery stalks, cut in 2–3cm chunks' },
+          { qty: 4, unit: 'cloves', name: 'garlic, smashed or minced' },
+          { qty: 185, unit: 'ml', name: 'dry white wine (Sauvignon Blanc, Pinot Grigio, or unoaked Chardonnay)' },
+          { qty: 185, unit: 'ml', name: 'rich chicken stock' },
+          { qty: 1, unit: 'tbsp', name: 'tomato paste + 4 fresh thyme sprigs + 1 bay leaf' },
+          { qty: 1, unit: 'tsp', name: 'fine sea salt + ½ tsp freshly cracked black pepper' },
+          { qty: 1.5, unit: 'tbsp', name: 'cornflour mixed with 2 tbsp cold water + 1 tsp Dijon mustard (Finish)' }
+        ],
+        subBox: {
+          title: 'How the Wine Flavour Chemistry Works',
+          text: '1) Co-Solvent Effect: Ethanol bridges fat-soluble aromatics (thyme, garlic, browned skin) with water-based stock. 2) Alcohol Flash-Off: Simmering uncovered for 3 mins before locking the lid removes raw booziness while concentrating tartaric acidity and silky glycerol. 3) Red Wine Swap: You can substitute Pinot Noir or Côtes du Rhône for a deeper Coq au Vin Rouge (avoid heavy, tannic Cabernet/Shiraz which turn bitter under pressure).'
+        },
+        steps: [
+          { title: 'Render Lardons & Sear Chicken', text: 'Set cooker to Sauté (High) with oil/butter. Crisp bacon lardons for 3 mins; remove with a slotted spoon. Season chicken leg quarters with salt and pepper and sear skin-side down for 5–6 mins until deeply golden, flip 2 mins, and set aside.' },
+          { title: 'Sauté Aromatics', text: 'Add onion wedges, carrots, and celery; sauté 3 mins. Stir in garlic and tomato paste and cook 1 minute until lightly caramelised.' },
+          { title: 'Deglaze & Flash Off Alcohol (Crucial)', text: 'Pour in 200ml dry white wine and scrape up all browned fond from the pot base. Bubble uncovered on Sauté (High) for 3 minutes until reduced by a third and raw alcohol aroma dissipates. Add 200ml chicken stock, thyme, and bay leaf.' },
+          { title: 'Pressure Cook', text: 'Return bacon lardons and nestle seared chicken legs skin-side up over the vegetables. Lock lid, set valve to Sealing, and cook on High Pressure for 15 minutes.' },
+          { title: 'Release, Emulsify Dijon & Thicken', text: 'Allow 10-minute Natural Pressure Release (NPR), then vent. Transfer chicken to a warm platter. Set cooker to Sauté (Medium); whisk in 1 tsp Dijon mustard and cornflour slurry, simmering 2–3 minutes until velvety and glossy.' }
+        ],
+        notes: 'Finish with a handful of chopped flat-leaf parsley and serve with buttery mash or crusty bread to soak up the white wine gravy.'
+      },
+      {
+        id: 'pc-filipino-adobo',
+        type: 'recipe',
+        category: 'Pressure Cooker',
+        pageLabel: 'Page 10 of 12',
+        title: 'Filipino Pork Belly & Chicken Adobo',
+        subtitle: 'Electric & Stovetop Pressure Cooker Guide',
+        summary: 'A classic Filipino braise balancing rich rendered pork belly cubes and bone-in chicken thighs in a tangy, garlic-heavy cane vinegar and dual-soy reduction.',
+        tags: ['Pork Belly + Chicken', 'High Pressure 18m', '10m NPR', 'Glossy Reduction'],
+        baseWeightKg: 1.5,
+        baseWeightUnit: 'kg Pork & Chicken',
+        basePortions: [6, 6],
+        metrics: [
+          { label: 'Yield', value: '6 Portions (1.5kg)', scalableWeight: true },
+          { label: 'Prep Time', value: '15 Mins' },
+          { label: 'High Pressure', value: '18 Mins' },
+          { label: 'Release', value: '10 Mins (NPR)' },
+          { label: 'Reduction', value: '8 Mins' }
+        ],
+        timers: [
+          { id: 't-hp', label: 'High Pressure', seconds: 18 * 60 },
+          { id: 't-npr', label: 'Natural Release (NPR)', seconds: 10 * 60 },
+          { id: 't-reduce', label: 'Uncovered Lacquer', seconds: 8 * 60 }
+        ],
+        ingredients: [
+          { qty: 750, unit: 'g', name: 'pork belly, cut into 3–3.5cm cubes', isPrimaryMeat: true },
+          { qty: 750, unit: 'g', name: 'bone-in chicken thighs (skin optional/trimmed)', isPrimaryMeat: true },
+          { qty: 12, unit: 'cloves', name: 'garlic (1 whole head), peeled and smashed flat' },
+          { qty: 120, unit: 'ml', name: 'Filipino cane vinegar (Datu Puti, coconut, or cider vinegar)' },
+          { qty: 100, unit: 'ml', name: 'regular light soy sauce' },
+          { qty: 30, unit: 'ml', name: 'dark soy sauce (for deep mahogany lacquer)' },
+          { qty: 150, unit: 'ml', name: 'water or light stock' },
+          { qty: 2, unit: 'tbsp', name: 'dark brown sugar' },
+          { qty: 1, unit: 'tbsp', name: 'whole black peppercorns + 4 dried bay leaves + 1 tbsp oil' }
+        ],
+        steps: [
+          { title: 'Sear Pork & Chicken', text: 'Heat oil on Sauté (High). Sear pork belly cubes until fat renders and edges brown; ladle off excess rendered fat. Lightly brown chicken thighs on exterior.' },
+          { title: 'Load Pot (Do Not Boil Covered)', text: 'Add smashed garlic, cane vinegar, regular soy sauce, dark soy sauce, water, brown sugar, black peppercorns, and bay leaves. Do not boil covered or stir aggressively before pressurising.' },
+          { title: 'Pressure Cook', text: 'Lock lid and cook on High Pressure for 18 minutes.' },
+          { title: 'Reduce to Glossy Lacquer', text: 'Allow 10-minute NPR, then vent. Set cooker to Sauté (High) and simmer uncovered for 8 minutes, turning meat occasionally until sauce reduces into a dark, glossy glaze that coats the back of a spoon.' }
+        ],
+        notes: 'Resisting the urge to boil vinegar covered before pressurisation yields a rounder, mellowed acidity. Serve with steamed Jasmine rice.'
+      },
+      {
+        id: 'pc-chorizo-chickpea',
+        type: 'recipe',
+        category: 'Pressure Cooker',
+        pageLabel: 'Page 11 of 12',
+        title: 'Spanish Chorizo, Chicken & Chickpea Stew',
+        subtitle: 'Garbanzos con Chorizo — Pressure Cooker Guide',
+        summary: 'A robust Iberian stew combining smoky cured Spanish chorizo, tender chicken thighs, and creamy chickpeas in a Pimentón de la Vera paprika-rich tomato broth.',
+        tags: ['Chicken + Chorizo', 'High Pressure 20m', '10m NPR', 'One-Pot Stew'],
+        baseWeightKg: 0.8,
+        baseWeightUnit: 'kg Chicken & Chorizo',
+        basePortions: [4, 6],
+        metrics: [
+          { label: 'Yield', value: '4–6 Portions (800g Meat)', scalableWeight: true },
+          { label: 'Prep Time', value: '15 Mins' },
+          { label: 'High Pressure', value: '20 Mins' },
+          { label: 'Release', value: '10 Mins (NPR)' },
+          { label: 'Final Sauté', value: '4 Mins' }
+        ],
+        timers: [
+          { id: 't-hp', label: 'High Pressure', seconds: 20 * 60 },
+          { id: 't-npr', label: 'Natural Release (NPR)', seconds: 10 * 60 }
+        ],
+        ingredients: [
+          { qty: 600, unit: 'g', name: 'boneless, skinless chicken thighs, halved', isPrimaryMeat: true },
+          { qty: 200, unit: 'g', name: 'Spanish cured chorizo, sliced 1cm thick', isPrimaryMeat: true },
+          { qty: 800, unit: 'g', name: 'chickpeas (2 × 400g cans), drained and rinsed' },
+          { qty: 1, unit: 'large', name: 'yellow onion, diced' },
+          { qty: 1, unit: 'large', name: 'red bell pepper, diced' },
+          { qty: 4, unit: 'cloves', name: 'garlic, minced' },
+          { qty: 1.5, unit: 'tbsp', name: 'sweet smoked Spanish paprika (Pimentón de la Vera)' },
+          { qty: 400, unit: 'g', name: 'can crushed tomatoes' },
+          { qty: 250, unit: 'ml', name: 'rich chicken broth' },
+          { qty: 1, unit: 'leaf', name: 'bay leaf + 2 tbsp olive oil' }
+        ],
+        steps: [
+          { title: 'Render Chorizo', text: 'Heat olive oil on Sauté setting. Add sliced cured chorizo and render for 3–4 minutes until vibrant red paprika oil releases.' },
+          { title: 'Brown Chicken & Soften Veg', text: 'Add halved chicken thighs to red paprika oil; brown 3 minutes. Add diced onion, red bell pepper, and garlic; sauté 3 minutes until softened.' },
+          { title: 'Bloom Paprika & Deglaze', text: 'Stir in smoked paprika and cook 30 seconds until fragrant. Add crushed tomatoes, chicken broth, bay leaf, and drained chickpeas. Scrape pan bottom clean.' },
+          { title: 'Pressure Cook & Serve', text: 'Lock lid; cook on High Pressure for 20 minutes, followed by 10-minute NPR. Discard bay leaf, adjust salt, and serve hot with crusty bread.' }
+        ],
+        notes: 'Use firm cured Spanish chorizo rather than raw Mexican chorizo so slices hold their texture and release authentic smoked paprika oil.'
+      },
+      {
+        id: 'pc-char-siu-pork',
+        type: 'recipe',
+        category: 'Pressure Cooker',
+        pageLabel: 'Page 12 of 12',
+        title: 'Braised Char Siu Pork Shoulder Steaks',
+        subtitle: 'Electric & Stovetop Pressure Cooker Guide',
+        summary: 'Sweet, savoury, and deeply aromatic Chinese BBQ-style pork shoulder steaks pressure-braised until fork-tender and finished under a high grill for glossy caramelised edges.',
+        tags: ['Pork Shoulder', 'High Pressure 16m', '10m NPR', '3–4m High Grill'],
+        baseWeightKg: 1.75,
+        baseWeightUnit: 'kg Pork Steaks',
+        basePortions: [6, 8],
+        metrics: [
+          { label: 'Yield', value: '6–8 Portions (1.5–2.0kg)', scalableWeight: true },
+          { label: 'Prep Time', value: '15 Mins' },
+          { label: 'High Pressure', value: '16 Mins' },
+          { label: 'Release', value: '10 Mins (NPR)' },
+          { label: 'Sauté & Grill', value: '4–5m + 3–4m' }
+        ],
+        timers: [
+          { id: 't-hp', label: 'High Pressure', seconds: 16 * 60 },
+          { id: 't-npr', label: 'Natural Release (NPR)', seconds: 10 * 60 },
+          { id: 't-saute', label: 'Reduce Glaze', seconds: 5 * 60 },
+          { id: 't-grill', label: 'High Broiler Grill', seconds: 4 * 60 }
+        ],
+        ingredients: [
+          { qty: 1750, unit: 'g', name: 'pork shoulder steaks (6–8 steaks, 1.5–2cm thick, bone-in or boneless)', isPrimaryMeat: true },
+          { qty: 1.5, unit: 'tbsp', name: 'ghee or neutral oil + ½ tsp fine sea salt + ½ tsp black pepper (for searing)' },
+          { qty: 200, unit: 'ml', name: 'chicken stock (Braising Liquid)' },
+          { qty: 4, unit: 'tbsp', name: 'hoisin sauce (Braising Liquid — plus 1 tbsp reserved for glaze)' },
+          { qty: 3, unit: 'tbsp', name: 'light soy sauce + 2 tbsp dark soy sauce' },
+          { qty: 1, unit: 'tbsp', name: 'Shaoxing rice wine (or apple cider vinegar)' },
+          { qty: 2, unit: 'tsp', name: 'garlic granules + 1.5 tsp ground ginger (or 1 tbsp fresh grated)' },
+          { qty: 1.5, unit: 'tsp', name: 'Chinese five-spice powder + ½ tsp white pepper' },
+          { qty: 3, unit: 'stalks', name: 'spring onions (whites halved lengthways; greens thinly sliced)' },
+          { qty: 2.5, unit: 'tbsp', name: 'runny honey + 1 tbsp hoisin + 1 tsp toasted sesame oil (Finishing Glaze)' }
+        ],
+        subBox: {
+          title: 'Homemade Hoisin Substitute (~5 tbsp)',
+          text: 'Out of hoisin? Whisk 3 tbsp dark soy sauce, 1.5 tbsp runny honey or dark brown sugar, 1 tbsp smooth peanut butter or tahini, 1 tsp rice/cider vinegar, 1 tsp toasted sesame oil, ½ tsp five-spice, ¼ tsp garlic granules, and a pinch of pepper. Divide 4 tbsp into braising liquid and 1 tbsp into finishing glaze.'
+        },
+        steps: [
+          { title: 'Season & Hard Sear', text: 'Pat pork shoulder steaks dry and season with salt and pepper. Set cooker to Sauté (High) and heat ghee. Sear steaks in 2–3 uncrowded batches for 2–3 minutes per side until deeply browned. Transfer to a plate.' },
+          { title: 'Dissolve & Deglaze', text: 'Cancel Sauté. Pour in 200ml chicken stock. Whisk in 4 tbsp hoisin (or substitute), light soy, dark soy, Shaoxing wine, garlic granules, ginger, five-spice, and white pepper until completely smooth. Scrape up all browned fond.' },
+          { title: 'Pressure Cook', text: 'Return seared pork steaks and resting juices to the pot, nestling into liquid with halved spring onion whites on top. Confirm contents sit below the 2/3 Max Fill line. Lock lid; cook High Pressure for 16 minutes.' },
+          { title: 'Natural Release & Reduce Glaze', text: 'Allow 10-minute Natural Pressure Release (NPR), then vent. Transfer steaks carefully to a foil-lined baking tray. Select Sauté (Medium); stir in 2.5 tbsp honey, remaining 1 tbsp hoisin, and sesame oil. Simmer 4–5 minutes until glossy and reduced.' },
+          { title: 'High Grill (Broiler) Finish', text: 'Preheat grill to High. Brush reduced Char Siu glaze generously over pork steaks and grill for 3–4 minutes until bubbling and lightly charred at edges. Garnish with sliced spring onion greens and toasted sesame seeds.' }
+        ],
+        notes: 'Two-Stage Sugar Rule: Holding the finishing honey until the post-pressure Sauté stage prevents high-sugar scorching on the stainless steel base. Serve with steamed jasmine rice and pak choi.'
+      },
+      {
+        id: 'pc-korean-gochujang-stew',
+        type: 'recipe',
+        category: 'Pressure Cooker',
+        pageLabel: 'Page 13 of 13',
+        title: 'Korean Gochujang & Sesame Bean, Chickpea & Potato Stew',
+        subtitle: 'Electric Pressure Cooker Batch Meal Prep (6-Quart / 5.7L)',
+        summary: 'Hearty, umami-rich Korean batch meal-prep stew packed with three types of beans, waxy potatoes, shiitake depth, and fermented gochujang chilli paste, finished with toasted sesame and spinach.',
+        tags: ['Batch Meal Prep', 'High Pressure 8m', '10m NPR', 'Gochujang & Sesame', '6–8 Servings'],
+        baseWeightKg: 0.6,
+        baseWeightUnit: 'kg Waxy Potatoes',
+        basePortions: [6, 8],
+        metrics: [
+          { label: 'Yield', value: '6–8 Portions (600g Potatoes)', scalableWeight: true },
+          { label: 'Prep Time', value: '20 Mins' },
+          { label: 'High Pressure', value: '8 Mins' },
+          { label: 'Release', value: '10 Mins (NPR)' },
+          { label: 'Pot Size', value: '6-Quart (5.7L)' }
+        ],
+        timers: [
+          { id: 't-saute', label: 'Sauté Vegetables', seconds: 8 * 60 },
+          { id: 't-hp', label: 'High Pressure', seconds: 8 * 60 },
+          { id: 't-npr', label: 'Natural Release (NPR)', seconds: 10 * 60 }
+        ],
+        ingredients: [
+          { qty: 600, unit: 'g', name: 'waxy potatoes (Charlotte or Maris Peer), cut into 3cm chunks', isPrimaryMeat: true },
+          { qty: 2, unit: 'tbsp', name: 'neutral cooking oil (rapeseed or vegetable)' },
+          { qty: 2.5, unit: 'tsp', name: 'toasted sesame oil (divided: 1 tsp to sauté + 1½ tsp to finish)' },
+          { qty: 2, unit: 'large', name: 'onions, diced' },
+          { qty: 3, unit: 'large', name: 'carrots, cut into 2cm chunks + 3 celery stalks, thickly sliced' },
+          { qty: 2, unit: 'large', name: 'red bell peppers, cut into 2cm pieces' },
+          { qty: 6, unit: 'stalks', name: 'spring onions, white & green parts separated and sliced' },
+          { qty: 4, unit: 'cloves', name: 'garlic, minced (or 2 tsp garlic granules) + 1 tbsp freshly grated ginger' },
+          { qty: 3, unit: 'tbsp', name: 'gochujang (Korean fermented chilli paste) + 1 tsp gochugaru (optional)' },
+          { qty: 1200, unit: 'g', name: 'chickpeas (3 × 400g tins), drained & rinsed' },
+          { qty: 800, unit: 'g', name: 'cannellini or butter beans (2 × 400g tins), drained & rinsed' },
+          { qty: 800, unit: 'g', name: 'kidney or black beans (2 × 400g tins), drained & rinsed' },
+          { qty: 750, unit: 'ml', name: 'rich mushroom or vegetable stock' },
+          { qty: 2.5, unit: 'tbsp', name: 'dark or light soy sauce + 1 tbsp mirin (or 2 tsp honey / brown sugar)' },
+          { qty: 2, unit: 'whole', name: 'dried shiitake mushrooms (optional, for extra umami)' },
+          { qty: 3.5, unit: 'handfuls', name: 'baby spinach + 1 tbsp rice vinegar + 2 tbsp toasted sesame seeds (Finish)' }
+        ],
+        subBox: {
+          title: 'Optional High-Protein Chicken Thigh Upgrade',
+          text: 'For a meat version, brown 500–600g diced boneless, skinless chicken thighs on Sauté (High) in Step 1 before adding the vegetables—the 8-minute High Pressure cook time stays identical. Or serve alongside your Oven-Roasted Gochujang & Soy Chicken!'
+        },
+        steps: [
+          { title: 'Sauté the Vegetables', text: 'Set pressure cooker to Sauté (High). Heat neutral oil and 1 tsp sesame oil. Add onions, carrots, celery, red bell peppers, and spring onion whites with a pinch of salt; cook 7–8 minutes until softened and lightly browned.' },
+          { title: 'Bloom Aromatics & Gochujang', text: 'Stir in garlic, ginger, gochujang, and optional gochugaru. Cook, stirring constantly, for 60 seconds until fragrant without scorching the paste.' },
+          { title: 'Deglaze Thoroughly', text: 'Pour in ~100ml of the stock and scrape the pot bottom cleanly with a wooden spatula so no sticky gochujang paste remains stuck (prevents a Burn alert).' },
+          { title: 'Combine & Check Fill Level', text: 'Add remaining stock, soy sauce, mirin, dried shiitake mushrooms (if using), potato chunks, chickpeas, cannellini beans, and kidney/black beans. Stir well and confirm contents sit below the MAX (2/3) line.' },
+          { title: 'Pressure Cook', text: 'Lock lid, set valve to Sealing, and cook on Manual / Pressure Cook (High) for 8 minutes (allow ~15–20 mins to reach pressure).' },
+          { title: 'Release Pressure', text: 'Allow a 10-minute Natural Pressure Release (NPR), then switch valve to Venting to release remaining steam.' },
+          { title: 'Thicken & Finish', text: 'Discard dried shiitake. Mash 2–3 scoops of white beans and potatoes against the pot side to naturally thicken the broth. Fold in baby spinach until wilted, then stir through 1 tbsp rice vinegar and remaining 1½ tsp toasted sesame oil.' },
+          { title: 'Serve', text: 'Ladle into bowls and top with reserved spring onion greens and toasted sesame seeds.' }
+        ],
+        notes: 'Serving & Storage: Serve over steamed short-grain rice or with crusty bread. Keeps refrigerated in airtight containers for 4–5 days or frozen up to 3 months—loosen with a splash of water or stock when reheating.'
+      }
+    ];
+
+    // ==========================================
+    // APPLICATION STATE
+    // ==========================================
+    const state = {
+      selectedCategory: 'All',
+      searchQuery: '',
+      selectedCardId: null, // null = Home Grid View
+      multipliers: {},      // { [cardId]: 0.5 | 1 | 1.5 | 2 }
+      checkedItems: {},     // { [`${cardId}-${idx}`]: boolean }
+      timers: {},           // { [timerKey]: { remaining, initial, running, intervalId, label, cardTitle, cardId } }
+      wakeLock: null,
+      wakeLockActive: false,
+      lastScrollY: 0
+    };
+
+    const CATEGORIES = [
+      { id: 'All', label: 'All Cards (18)' },
+      { id: 'Technique & Science', label: 'Technique & Science (2)' },
+      { id: 'Poultry Marinades', label: 'Poultry Marinades (6)' },
+      { id: 'Pressure Cooker', label: 'Pressure Cooker (10)' }
+    ];
+
+    // ==========================================
+    // INITIALIZATION & SCROLL BEHAVIOR
+    // ==========================================
+    window.addEventListener('DOMContentLoaded', () => {
+      renderCategoryPills();
+      renderHomeGrid();
+      setupSmartHeaderScroll();
+    });
+
+    function setupSmartHeaderScroll() {
+      const header = document.getElementById('main-header');
+      window.addEventListener('scroll', () => {
+        const currentScrollY = window.scrollY;
+        // Only unlock/auto-hide header when inside a recipe/guide detail view
+        if (state.selectedCardId !== null) {
+          if (currentScrollY > state.lastScrollY && currentScrollY > 70) {
+            header.classList.add('-translate-y-full');
+          } else {
+            header.classList.remove('-translate-y-full');
+          }
+        } else {
+          header.classList.remove('-translate-y-full');
+        }
+        state.lastScrollY = currentScrollY;
+      }, { passive: true });
+    }
+
+    // ==========================================
+    // THEME & SCREEN WAKE LOCK
+    // ==========================================
+    function toggleTheme() {
+      document.documentElement.classList.toggle('dark');
+    }
+
+    async function toggleWakeLock() {
+      const dot = document.getElementById('wake-lock-dot');
+      const txt = document.getElementById('wake-lock-text');
+      try {
+        if (!state.wakeLockActive) {
+          if ('wakeLock' in navigator) {
+            state.wakeLock = await navigator.wakeLock.request('screen');
+            state.wakeLockActive = true;
+            dot.className = 'w-2 h-2 rounded-full bg-emerald-500 animate-pulse';
+            txt.textContent = 'Screen Lock: On';
+            showToast('Screen Wake Lock active — display will stay on');
+            state.wakeLock.addEventListener('release', () => {
+              state.wakeLockActive = false;
+              dot.className = 'w-2 h-2 rounded-full bg-stone-400';
+              txt.textContent = 'Screen Lock: Off';
+            });
+          } else {
+            showToast('Wake Lock not supported in this browser');
+          }
+        } else {
+          if (state.wakeLock) await state.wakeLock.release();
+          state.wakeLock = null;
+          state.wakeLockActive = false;
+          dot.className = 'w-2 h-2 rounded-full bg-stone-400';
+          txt.textContent = 'Screen Lock: Off';
+          showToast('Screen Wake Lock disabled');
+        }
+      } catch (err) {
+        showToast('Could not toggle Screen Wake Lock');
+      }
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      const text = document.getElementById('toast-message');
+      text.textContent = msg;
+      box.classList.remove('opacity-0');
+      clearTimeout(window._toastTimeout);
+      window._toastTimeout = setTimeout(() => {
+        box.classList.add('opacity-0');
+      }, 2800);
+    }
+
+    // ==========================================
+    // FILTERING & HOME DIRECTORY RENDERING
+    // ==========================================
+    function renderCategoryPills() {
+      const container = document.getElementById('category-pills');
+      container.innerHTML = CATEGORIES.map(cat => {
+        const active = state.selectedCategory === cat.id;
+        return `
+          <button onclick="selectCategory('${cat.id}')" class="px-3.5 py-2 rounded-xl text-xs font-semibold transition ${
+            active
+              ? 'bg-amber-600 text-white shadow-sm'
+              : 'bg-stone-100 dark:bg-culinary-850 text-stone-700 dark:text-stone-300 hover:bg-stone-200 dark:hover:bg-culinary-800 border border-stone-200 dark:border-culinary-700'
+          }">
+            ${cat.label}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectCategory(catId) {
+      state.selectedCategory = catId;
+      renderCategoryPills();
+      renderHomeGrid();
+    }
+
+    function handleSearch(val) {
+      state.searchQuery = val.trim().toLowerCase();
+      document.getElementById('clear-search-btn').classList.toggle('hidden', !state.searchQuery);
+      renderHomeGrid();
+    }
+
+    function clearSearch() {
+      state.searchQuery = '';
+      state.selectedCategory = 'All';
+      document.getElementById('search-input').value = '';
+      document.getElementById('clear-search-btn').classList.add('hidden');
+      renderCategoryPills();
+      renderHomeGrid();
+    }
+
+    function getFilteredItems() {
+      return COOKBOOK_ITEMS.filter(item => {
+        const matchesCategory = state.selectedCategory === 'All' || item.category === state.selectedCategory;
+        if (!matchesCategory) return false;
+        if (!state.searchQuery) return true;
+
+        const haystack = [
+          item.title,
+          item.subtitle,
+          item.category,
+          item.summary,
+          ...(item.tags || []),
+          ...(item.ingredients ? item.ingredients.map(i => i.name) : [])
+        ].join(' ').toLowerCase();
+
+        return haystack.includes(state.searchQuery);
+      });
+    }
+
+    function renderHomeGrid() {
+      const items = getFilteredItems();
+      const grid = document.getElementById('cards-grid');
+      const empty = document.getElementById('empty-state');
+
+      if (items.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+
+      grid.innerHTML = items.map(item => {
+        const badgeColor =
+          item.category === 'Technique & Science'
+            ? 'bg-sky-500/15 text-sky-700 dark:text-sky-300'
+            : item.category === 'Poultry Marinades'
+            ? 'bg-amber-500/15 text-amber-700 dark:text-amber-300'
+            : 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300';
+
+        return `
+          <article onclick="openCard('${item.id}')" class="cursor-pointer group bg-white dark:bg-culinary-900 rounded-2xl p-5 border border-stone-200 dark:border-culinary-800 hover:border-amber-500/70 dark:hover:border-amber-500/60 shadow-sm hover:shadow-md transition-all flex flex-col justify-between gap-4">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold tracking-wide uppercase ${badgeColor}">
+                  ${item.category}
+                </span>
+                <span class="text-[11px] font-mono text-stone-400">${item.pageLabel}</span>
+              </div>
+
+              <h3 class="text-base sm:text-lg font-bold leading-snug group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors">
+                ${item.title}
+              </h3>
+
+              <p class="text-xs text-stone-500 dark:text-stone-400 line-clamp-2 leading-relaxed">
+                ${item.summary}
+              </p>
+            </div>
+
+            <div class="pt-2 border-t border-stone-100 dark:border-culinary-800 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap gap-1.5">
+                ${(item.tags || []).slice(0, 3).map(tag => `
+                  <span class="px-2 py-0.5 rounded-md text-[11px] font-medium bg-stone-100 dark:bg-culinary-850 text-stone-600 dark:text-stone-300">
+                    ${tag}
+                  </span>
+                `).join('')}
+              </div>
+              <span class="text-xs font-semibold text-amber-600 dark:text-amber-400 group-hover:translate-x-0.5 transition-transform">
+                Open &rarr;
+              </span>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // ==========================================
+    // NAVIGATION & DETAIL VIEW RENDERING
+    // ==========================================
+    function showHome() {
+      state.selectedCardId = null;
+      document.getElementById('detail-view').classList.add('hidden');
+      document.getElementById('home-view').classList.remove('hidden');
+      document.getElementById('header-print-btn').classList.add('hidden');
+      document.getElementById('main-header').classList.remove('-translate-y-full');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openCard(cardId) {
+      state.selectedCardId = cardId;
+      if (!state.multipliers[cardId]) {
+        state.multipliers[cardId] = 1;
+      }
+      document.getElementById('home-view').classList.add('hidden');
+      document.getElementById('detail-view').classList.remove('hidden');
+      document.getElementById('header-print-btn').classList.remove('hidden');
+      document.getElementById('main-header').classList.remove('-translate-y-full');
+      renderDetailView();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function navigateRelative(delta) {
+      const idx = COOKBOOK_ITEMS.findIndex(i => i.id === state.selectedCardId);
+      if (idx === -1) return;
+      const nextIdx = idx + delta;
+      if (nextIdx >= 0 && nextIdx < COOKBOOK_ITEMS.length) {
+        openCard(COOKBOOK_ITEMS[nextIdx].id);
+      }
+    }
+
+    function setMultiplier(cardId, mult) {
+      state.multipliers[cardId] = mult;
+      renderDetailView();
+    }
+
+    function toggleIngredientCheck(key) {
+      state.checkedItems[key] = !state.checkedItems[key];
+      renderDetailView();
+    }
+
+    // ==========================================
+    // SCALING & FORMATTING HELPERS
+    // ==========================================
+    function formatScaledPortions(basePortions, mult) {
+      if (!basePortions || !Array.isArray(basePortions)) return '';
+      const [minP, maxP] = basePortions;
+      const scaledMin = Math.round(minP * mult * 10) / 10;
+      const scaledMax = Math.round(maxP * mult * 10) / 10;
+      const minStr = Number.isInteger(scaledMin) ? scaledMin : scaledMin.toFixed(1);
+      const maxStr = Number.isInteger(scaledMax) ? scaledMax : scaledMax.toFixed(1);
+      return minStr === maxStr ? `${minStr} Portions` : `${minStr}–${maxStr} Portions`;
+    }
+
+    function formatQuantity(qty, unit, mult) {
+      if (qty === null || qty === undefined) return '';
+      const scaled = qty * mult;
+
+      // Auto-upgrade grams >= 1000 to kg for clean display
+      if (unit === 'g' && scaled >= 1000) {
+        const kg = scaled / 1000;
+        const formattedKg = Number.isInteger(kg) ? kg : parseFloat(kg.toFixed(2));
+        return `${formattedKg} kg`;
+      }
+
+      // Clean culinary fraction formatting for tsp/tbsp/whole/cloves
+      const fractions = [
+        { val: 0.25, str: '¼' },
+        { val: 0.33, str: '⅓' },
+        { val: 0.5, str: '½' },
+        { val: 0.66, str: '⅔' },
+        { val: 0.75, str: '¾' }
+      ];
+
+      const whole = Math.floor(scaled);
+      const rem = scaled - whole;
+
+      if (rem < 0.06) {
+        return `${whole} ${unit}`;
+      }
+
+      for (const f of fractions) {
+        if (Math.abs(rem - f.val) < 0.08) {
+          return `${whole > 0 ? whole + ' ' : ''}${f.str} ${unit}`;
+        }
+      }
+
+      const rounded = Math.round(scaled * 10) / 10;
+      return `${rounded} ${unit}`;
+    }
+
+    function renderDetailView() {
+      const idx = COOKBOOK_ITEMS.findIndex(i => i.id === state.selectedCardId);
+      const item = COOKBOOK_ITEMS[idx];
+      if (!item) return;
+
+      // Update top prev/next buttons
+      document.getElementById('detail-page-indicator').textContent = `Card ${idx + 1} / ${COOKBOOK_ITEMS.length}`;
+      document.getElementById('prev-card-btn').disabled = idx === 0;
+      document.getElementById('next-card-btn').disabled = idx === COOKBOOK_ITEMS.length - 1;
+
+      const mult = state.multipliers[item.id] || 1;
+      const container = document.getElementById('detail-content');
+
+      if (item.type === 'guide') {
+        container.innerHTML = renderGuideHTML(item);
+      } else {
+        container.innerHTML = renderRecipeHTML(item, mult);
+      }
+    }
+
+    function renderGuideHTML(item) {
+      return `
+        <div class="space-y-6">
+          <!-- Header -->
+          <div class="border-b border-stone-200 dark:border-culinary-800 pb-4 flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400 mb-1">
+                <span>${item.category}</span>
+                <span>&bull;</span>
+                <span>${item.pageLabel}</span>
+              </div>
+              <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">${item.title}</h2>
+              <p class="text-sm font-medium text-stone-500 dark:text-stone-400 mt-0.5">${item.subtitle}</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              ${item.tags.map(t => `<span class="print-badge px-2.5 py-1 rounded-lg text-xs font-semibold bg-stone-100 dark:bg-culinary-850 text-stone-700 dark:text-stone-300">${t}</span>`).join('')}
+            </div>
+          </div>
+
+          <p class="text-sm leading-relaxed text-stone-700 dark:text-stone-300 bg-stone-50 dark:bg-culinary-850/70 p-4 rounded-xl border border-stone-200/80 dark:border-culinary-800">
+            ${item.summary}
+          </p>
+
+          <!-- Technical Parameter Table -->
+          ${item.specsTable ? `
+            <div class="overflow-x-auto rounded-xl border border-stone-200 dark:border-culinary-800">
+              <table class="print-table w-full text-left border-collapse text-xs sm:text-sm">
+                <thead>
+                  <tr class="bg-stone-100 dark:bg-culinary-850 border-b border-stone-200 dark:border-culinary-800">
+                    ${item.specsTable.headers.map(h => `<th class="py-3 px-4 font-bold uppercase tracking-wider text-[11px] text-stone-600 dark:text-stone-300">${h}</th>`).join('')}
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-stone-200 dark:divide-culinary-800">
+                  ${item.specsTable.rows.map(row => `
+                    <tr class="hover:bg-stone-50 dark:hover:bg-culinary-850/40">
+                      ${row.map((cell, cIdx) => `<td class="py-3 px-4 ${cIdx === 0 ? 'font-bold text-amber-700 dark:text-amber-400' : 'text-stone-700 dark:text-stone-300'}">${cell}</td>`).join('')}
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          ` : ''}
+
+          <!-- Cut Calibrations if present -->
+          ${item.cutCalibrations ? `
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${item.cutCalibrations.map(c => `
+                <div class="p-4 rounded-xl bg-amber-500/10 border border-amber-500/25">
+                  <h4 class="text-sm font-bold text-amber-800 dark:text-amber-300 mb-1">${c.cut}</h4>
+                  <p class="text-xs sm:text-sm text-stone-700 dark:text-stone-300 leading-relaxed">${c.details}</p>
+                </div>
+              `).join('')}
+            </div>
+          ` : ''}
+
+          <!-- Core Execution Steps -->
+          <div class="space-y-3">
+            <h3 class="text-base font-extrabold uppercase tracking-wider text-stone-800 dark:text-stone-200">Core Technique &amp; Execution Rules</h3>
+            <div class="space-y-3">
+              ${item.steps.map((step, i) => `
+                <div class="flex gap-3.5 p-3.5 rounded-xl bg-stone-50 dark:bg-culinary-850/60 border border-stone-200/70 dark:border-culinary-800">
+                  <span class="w-7 h-7 rounded-lg bg-amber-600 text-white font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+                    0${i + 1}
+                  </span>
+                  <div>
+                    <h4 class="text-sm font-bold">${step.title}</h4>
+                    <p class="text-xs sm:text-sm text-stone-600 dark:text-stone-300 mt-1 leading-relaxed">${step.text}</p>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          ${item.notes ? `
+            <div class="p-4 rounded-xl bg-stone-100 dark:bg-culinary-850 border-l-4 border-amber-500 text-xs sm:text-sm text-stone-700 dark:text-stone-300">
+              <strong class="font-bold text-stone-900 dark:text-white">Chef's Reference Note:</strong> ${item.notes}
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function renderRecipeHTML(item, mult) {
+      const scaledPortionText = formatScaledPortions(item.basePortions, mult);
+      const scaledMeatKg = Math.round(item.baseWeightKg * mult * 100) / 100;
+      const scaledBannerText = `${scaledPortionText} (${scaledMeatKg} ${item.baseWeightUnit})`;
+
+      return `
+        <div class="space-y-6">
+          <!-- Title & Metadata Header -->
+          <div class="border-b border-stone-200 dark:border-culinary-800 pb-4 flex flex-col md:flex-row md:items-start justify-between gap-4">
+            <div>
+              <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400 mb-1">
+                <span>${item.category}</span>
+                <span>&bull;</span>
+                <span>${item.pageLabel}</span>
+              </div>
+              <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">${item.title}</h2>
+              <p class="text-xs sm:text-sm font-medium text-stone-500 dark:text-stone-400 mt-0.5">${item.subtitle}</p>
+            </div>
+
+            <!-- Interactive Batch Scaler Control -->
+            <div class="no-print bg-stone-100 dark:bg-culinary-850 p-3 rounded-xl border border-stone-200 dark:border-culinary-700 shrink-0 space-y-2">
+              <div class="flex items-center justify-between gap-3">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400">Batch Scaler</span>
+                <span class="text-xs font-bold text-amber-600 dark:text-amber-400">${scaledBannerText}</span>
+              </div>
+              <div class="grid grid-cols-4 gap-1.5">
+                ${[0.5, 1, 1.5, 2].map(m => `
+                  <button onclick="setMultiplier('${item.id}', ${m})" class="px-2.5 py-1.5 rounded-lg text-xs font-mono font-bold transition ${
+                    mult === m
+                      ? 'bg-amber-600 text-white shadow-sm'
+                      : 'bg-white dark:bg-culinary-900 text-stone-700 dark:text-stone-300 hover:border-amber-500 border border-stone-200 dark:border-culinary-700'
+                  }">
+                    ${m}x
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+
+          <!-- Top Specification Grid -->
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+            ${item.metrics.map(m => {
+              const displayVal = m.scalableWeight ? scaledBannerText : m.value;
+              return `
+                <div class="p-3 rounded-xl bg-stone-50 dark:bg-culinary-850 border border-stone-200/80 dark:border-culinary-800">
+                  <div class="text-[10px] font-bold uppercase tracking-wider text-stone-400">${m.label}</div>
+                  <div class="text-xs sm:text-sm font-bold mt-0.5 ${m.scalableWeight ? 'text-amber-600 dark:text-amber-400' : ''}">${displayVal}</div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <!-- Built-In Stage Countdown Timers -->
+          ${item.timers && item.timers.length > 0 ? `
+            <div class="no-print bg-stone-50 dark:bg-culinary-850/80 rounded-xl p-4 border border-stone-200 dark:border-culinary-800 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-stone-600 dark:text-stone-300 flex items-center gap-1.5">
+                  <svg class="w-4 h-4 text-amber-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                  Kitchen Stage Timers
+                </span>
+                <span class="text-[11px] text-stone-400">Audio chime on completion</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+                ${item.timers.map(t => {
+                  const timerKey = `${item.id}::${t.id}`;
+                  const tState = state.timers[timerKey];
+                  const secs = tState ? tState.remaining : t.seconds;
+                  const isRunning = tState ? tState.running : false;
+                  return `
+                    <div class="p-3 rounded-xl bg-white dark:bg-culinary-900 border ${isRunning ? 'border-amber-500 ring-1 ring-amber-500/40' : 'border-stone-200 dark:border-culinary-700'} flex items-center justify-between gap-2">
+                      <div>
+                        <div class="text-[11px] font-semibold text-stone-500 dark:text-stone-400">${t.label}</div>
+                        <div id="clock-${timerKey}" class="text-base font-mono font-extrabold ${isRunning ? 'text-amber-500' : ''}">${formatClock(secs)}</div>
+                      </div>
+                      <div class="flex items-center gap-1">
+                        <button onclick="toggleTimer('${item.id}', '${t.id}', '${t.label.replace(/'/g, "\\'")}', ${t.seconds})" class="px-2.5 py-1.5 rounded-lg text-xs font-bold ${
+                          isRunning ? 'bg-amber-500/20 text-amber-400' : 'bg-amber-600 hover:bg-amber-500 text-white'
+                        } transition">
+                          ${isRunning ? 'Pause' : 'Start'}
+                        </button>
+                        <button onclick="resetTimer('${item.id}', '${t.id}', ${t.seconds})" class="p-1.5 rounded-lg bg-stone-100 dark:bg-culinary-850 hover:bg-stone-200 dark:hover:bg-culinary-800 text-stone-500 transition" title="Reset">
+                          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                          </svg>
+                        </button>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          ` : ''}
+
+          <!-- Two-Column Ingredients & Method Layout -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Ingredients Checklist (5 Cols) -->
+            <div class="lg:col-span-5 space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="text-sm font-extrabold uppercase tracking-wider text-stone-800 dark:text-stone-200">
+                  Ingredients (${mult}x)
+                </h3>
+                <span class="no-print text-[11px] text-stone-400">Tap to check off</span>
+              </div>
+              <ul class="divide-y divide-stone-200/80 dark:divide-culinary-800 rounded-xl border border-stone-200 dark:border-culinary-800 bg-stone-50/70 dark:bg-culinary-850/40 overflow-hidden">
+                ${item.ingredients.map((ing, i) => {
+                  const checkKey = `${item.id}-${i}`;
+                  const checked = !!state.checkedItems[checkKey];
+                  const qtyText = formatQuantity(ing.qty, ing.unit, mult);
+                  return `
+                    <li onclick="toggleIngredientCheck('${checkKey}')" class="cursor-pointer p-3 flex items-start gap-3 hover:bg-stone-100/80 dark:hover:bg-culinary-850 transition ${checked ? 'opacity-50' : ''}">
+                      <span class="no-print w-5 h-5 rounded-md border flex items-center justify-center shrink-0 mt-0.5 ${
+                        checked
+                          ? 'bg-emerald-600 border-emerald-600 text-white'
+                          : 'border-stone-300 dark:border-culinary-700 bg-white dark:bg-culinary-900'
+                      }">
+                        ${checked ? '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>' : ''}
+                      </span>
+                      <div class="text-xs sm:text-sm leading-snug ${checked ? 'line-through' : ''}">
+                        <span class="font-mono font-bold ${ing.isPrimaryMeat ? 'text-amber-600 dark:text-amber-400' : 'text-stone-900 dark:text-white'}">${qtyText}</span>
+                        <span class="text-stone-700 dark:text-stone-300"> ${ing.name}</span>
+                      </div>
+                    </li>
+                  `;
+                }).join('')}
+              </ul>
+
+              ${item.subBox ? `
+                <div class="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/25 text-xs leading-relaxed space-y-1">
+                  <div class="font-bold text-amber-800 dark:text-amber-300">${item.subBox.title}</div>
+                  <p class="text-stone-700 dark:text-stone-300">${item.subBox.text}</p>
+                </div>
+              ` : ''}
+            </div>
+
+            <!-- Step-by-Step Execution Method (7 Cols) -->
+            <div class="lg:col-span-7 space-y-3">
+              <h3 class="text-sm font-extrabold uppercase tracking-wider text-stone-800 dark:text-stone-200">
+                Execution Method
+              </h3>
+              <div class="space-y-3">
+                ${item.steps.map((step, i) => `
+                  <div class="flex gap-3.5 p-4 rounded-xl bg-stone-50 dark:bg-culinary-850/60 border border-stone-200/80 dark:border-culinary-800">
+                    <span class="w-7 h-7 rounded-lg bg-amber-600 text-white font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+                      0${i + 1}
+                    </span>
+                    <div class="space-y-1">
+                      <h4 class="text-sm font-bold">${step.title}</h4>
+                      <p class="text-xs sm:text-sm text-stone-600 dark:text-stone-300 leading-relaxed">${step.text}</p>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+
+              ${item.notes ? `
+                <div class="p-4 rounded-xl bg-stone-100 dark:bg-culinary-850 border-l-4 border-amber-500 text-xs sm:text-sm text-stone-700 dark:text-stone-300">
+                  <strong class="font-bold text-stone-900 dark:text-white">Cook's Notes:</strong> ${item.notes}
+                </div>
+              ` : ''}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // ==========================================
+    // MULTI-STAGE KITCHEN TIMERS & WEB AUDIO CHIME
+    // ==========================================
+    function formatClock(totalSeconds) {
+      const mins = Math.floor(totalSeconds / 60);
+      const secs = totalSeconds % 60;
+      return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    function playCompletionChime() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const notes = [587.33, 880, 1174.66]; // D5 -> A5 -> D6 chime
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, ctx.currentTime + idx * 0.18);
+          gain.gain.setValueAtTime(0.001, ctx.currentTime + idx * 0.18);
+          gain.gain.exponentialRampToValueAtTime(0.25, ctx.currentTime + idx * 0.18 + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.18 + 0.65);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + idx * 0.18);
+          osc.stop(ctx.currentTime + idx * 0.18 + 0.7);
+        });
+      } catch (e) {
+        // Audio blocked fallback
+      }
+    }
+
+    function toggleTimer(cardId, timerId, label, initialSeconds) {
+      const key = `${cardId}::${timerId}`;
+      const cardObj = COOKBOOK_ITEMS.find(c => c.id === cardId);
+
+      if (!state.timers[key]) {
+        state.timers[key] = {
+          remaining: initialSeconds,
+          initial: initialSeconds,
+          running: false,
+          intervalId: null,
+          label,
+          cardTitle: cardObj ? cardObj.title : 'Recipe',
+          cardId
+        };
+      }
+
+      const t = state.timers[key];
+      if (t.running) {
+        clearInterval(t.intervalId);
+        t.running = false;
+      } else {
+        if (t.remaining <= 0) t.remaining = t.initial;
+        t.running = true;
+        t.intervalId = setInterval(() => {
+          t.remaining -= 1;
+          updateTimerDOM(key, t);
+          if (t.remaining <= 0) {
+            clearInterval(t.intervalId);
+            t.running = false;
+            t.remaining = 0;
+            playCompletionChime();
+            showToast(`Timer Complete: ${t.label} (${t.cardTitle})`);
+            if (state.selectedCardId === cardId) renderDetailView();
+            updateFloatingTimerBar();
+          }
+        }, 1000);
+      }
+
+      if (state.selectedCardId === cardId) renderDetailView();
+      updateFloatingTimerBar();
+    }
+
+    function resetTimer(cardId, timerId, initialSeconds) {
+      const key = `${cardId}::${timerId}`;
+      if (state.timers[key]) {
+        clearInterval(state.timers[key].intervalId);
+        delete state.timers[key];
+      }
+      if (state.selectedCardId === cardId) renderDetailView();
+      updateFloatingTimerBar();
+    }
+
+    function stopAllTimers() {
+      Object.keys(state.timers).forEach(k => {
+        clearInterval(state.timers[k].intervalId);
+        delete state.timers[k];
+      });
+      if (state.selectedCardId) renderDetailView();
+      updateFloatingTimerBar();
+    }
+
+    function updateTimerDOM(key, t) {
+      const clockEl = document.getElementById(`clock-${key}`);
+      if (clockEl) {
+        clockEl.textContent = formatClock(t.remaining);
+      }
+      updateFloatingTimerBar();
+    }
+
+    function updateFloatingTimerBar() {
+      const bar = document.getElementById('floating-timer-bar');
+      const activeKeys = Object.keys(state.timers).filter(k => state.timers[k].running);
+
+      if (activeKeys.length === 0) {
+        bar.classList.add('hidden');
+        return;
+      }
+
+      const active = state.timers[activeKeys[0]];
+      bar.classList.remove('hidden');
+      document.getElementById('floating-timer-title').textContent = `${active.label} • ${active.cardTitle}`;
+      document.getElementById('floating-timer-clock').textContent = formatClock(active.remaining);
+      window._activeTimerCardId = active.cardId;
+    }
+
+    function openTimerSourceCard() {
+      if (window._activeTimerCardId) {
+        openCard(window._activeTimerCardId);
+      }
+    }
+
+    function startCustomTimer(e) {
+      e.preventDefault();
+      const labelInput = document.getElementById('custom-timer-label');
+      const minsInput = document.getElementById('custom-timer-mins');
+      const mins = parseInt(minsInput.value, 10);
+      if (!mins || mins <= 0) return;
+
+      const label = labelInput.value.trim() || 'Custom Timer';
+      const customId = 'custom-' + Date.now();
+      const key = `custom::${customId}`;
+
+      // Stop any currently running timer so the floating bar tracks the new one cleanly
+      stopAllTimers();
+
+      state.timers[key] = {
+        remaining: mins * 60,
+        initial: mins * 60,
+        running: true,
+        intervalId: null,
+        label,
+        cardTitle: 'Kitchen Timer',
+        cardId: null
+      };
+
+      const t = state.timers[key];
+      t.intervalId = setInterval(() => {
+        t.remaining -= 1;
+        updateFloatingTimerBar();
+        if (t.remaining <= 0) {
+          clearInterval(t.intervalId);
+          t.running = false;
+          t.remaining = 0;
+          playCompletionChime();
+          showToast(`Timer Complete: ${t.label}`);
+          updateFloatingTimerBar();
+        }
+      }, 1000);
+
+      labelInput.value = '';
+      minsInput.value = '';
+      updateFloatingTimerBar();
+      showToast(`Started ${mins}m timer: ${label}`);
+    }
+  </script>
+</body>
+</html>
