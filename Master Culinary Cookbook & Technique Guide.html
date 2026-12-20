@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Master Culinary Cookbook & Technique Guide</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: white !important; color: black !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen antialiased">
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-30 bg-slate-950/90 backdrop-blur border-b border-slate-800 no-print">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-white">Master Culinary Cookbook</h1>
+        <p class="text-xs text-slate-400">1.1kg Chicken Calibration &bull; Pressure-Calibrated Liquids &bull; Smart Scaling</p>
+      </div>
+      <div class="flex items-center gap-2 flex-wrap">
+        <button id="toggleWakeLock" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200 transition">
+          Keep Screen On: OFF
+        </button>
+        <button id="openShoppingBtn" class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold transition flex items-center gap-1.5">
+          <span>Shopping List</span>
+          <span id="shoppingCount" class="px-1.5 py-0.5 rounded-full bg-slate-950/20 text-[10px]">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Active Cook Tabs -->
+    <div id="cookTabsBar" class="hidden max-w-5xl mx-auto px-4 pb-2.5 flex items-center gap-2 overflow-x-auto">
+      <span class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider shrink-0">Cook Tabs:</span>
+      <div id="cookTabsList" class="flex items-center gap-2"></div>
+    </div>
+  </header>
+
+  <!-- Quick Custom Timer Bar -->
+  <div class="max-w-5xl mx-auto px-4 pt-4 no-print">
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-2 flex-1">
+        <span class="text-xs font-semibold text-amber-400">Quick Timer:</span>
+        <input id="customTimerLabel" type="text" placeholder="e.g. Chicken" value="Chicken" class="px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-xs text-white w-32 focus:outline-none focus:border-amber-500" />
+        <input id="customTimerMins" type="number" min="1" max="240" value="25" class="px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-xs text-white w-20 focus:outline-none focus:border-amber-500" />
+        <span class="text-xs text-slate-400">mins</span>
+        <button id="startCustomTimerBtn" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">Start</button>
+      </div>
+      <div id="activeTimerDisplay" class="hidden items-center gap-2 bg-slate-950 px-3 py-1.5 rounded-xl border border-emerald-500/40">
+        <span id="timerLabelOut" class="text-xs font-semibold text-emerald-400">Timer</span>
+        <span id="timerTimeOut" class="font-mono text-sm font-bold text-white">00:00</span>
+        <button id="stopTimerBtn" class="text-[11px] text-rose-400 hover:text-rose-300 font-semibold ml-1">Stop</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main class="max-w-5xl mx-auto px-4 py-6 space-y-6">
+    <!-- Category Filter & Batch Scaler -->
+    <div class="flex flex-wrap items-center justify-between gap-3 no-print">
+      <div class="flex flex-wrap gap-2" id="categoryFilters">
+        <button data-cat="all" class="cat-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-500 text-slate-950">All</button>
+        <button data-cat="pressure" class="cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">Pressure Cooker</button>
+        <button data-cat="stovetop" class="cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">Stovetop</button>
+        <button data-cat="guide" class="cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">How to Use</button>
+      </div>
+      <div class="flex items-center gap-1.5 bg-slate-900 p-1 rounded-xl border border-slate-800">
+        <span class="text-[11px] font-semibold text-slate-400 px-2">Scale:</span>
+        <button data-mult="0.5" class="mult-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-300 hover:bg-slate-800">0.5x</button>
+        <button data-mult="1" class="mult-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-500 text-slate-950">1x</button>
+        <button data-mult="1.5" class="mult-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-300 hover:bg-slate-800">1.5x</button>
+        <button data-mult="2" class="mult-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-300 hover:bg-slate-800">2x</button>
+      </div>
+    </div>
+
+    <!-- Recipe Cards Grid -->
+    <div id="cardsGrid" class="grid grid-cols-1 gap-6"></div>
+  </main>
+
+  <!-- Step Focus Modal -->
+  <div id="stepFocusModal" class="hidden fixed inset-0 z-50 bg-slate-950/95 backdrop-blur-md flex flex-col justify-between p-6">
+    <div class="flex items-center justify-between">
+      <div>
+        <span id="focusRecipeTitle" class="text-xs font-bold uppercase tracking-wider text-amber-400"></span>
+        <p id="focusStepCounter" class="text-sm text-slate-400 font-mono"></p>
+      </div>
+      <button id="closeFocusBtn" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-sm font-bold">Exit Focus</button>
+    </div>
+    <div class="max-w-3xl mx-auto text-center space-y-4">
+      <h2 id="focusStepHeading" class="text-2xl sm:text-4xl font-extrabold text-white"></h2>
+      <p id="focusStepBody" class="text-lg sm:text-2xl text-slate-200 leading-relaxed"></p>
+    </div>
+    <div class="flex items-center justify-center gap-4 max-w-md mx-auto w-full">
+      <button id="focusPrevBtn" class="flex-1 py-4 rounded-2xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-base disabled:opacity-40">Previous</button>
+      <button id="focusNextBtn" class="flex-1 py-4 rounded-2xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-base disabled:opacity-40">Next Step</button>
+    </div>
+  </div>
+
+  <!-- Shopping List Drawer -->
+  <div id="shoppingModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex justify-end">
+    <div class="w-full max-w-md bg-slate-900 border-l border-slate-800 h-full flex flex-col p-5">
+      <div class="flex items-center justify-between pb-4 border-b border-slate-800">
+        <h2 class="text-lg font-bold text-white">Meal-Prep Shopping List</h2>
+        <button id="closeShoppingBtn" class="text-slate-400 hover:text-white text-sm font-semibold">Close</button>
+      </div>
+      <div id="shoppingItemsList" class="flex-1 overflow-y-auto py-4 space-y-2"></div>
+      <div class="pt-4 border-t border-slate-800 flex gap-2">
+        <button id="copyShoppingBtn" class="flex-1 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm">Copy List</button>
+        <button id="clearShoppingBtn" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-rose-400 font-semibold text-sm">Clear</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const recipes = [
+      {
+        id: "korean-gochujang-bean-stew",
+        title: "Korean Gochujang & Sesame Chicken, Bean & Potato Stew",
+        subtitle: "Skinless, bone-in chicken thighs with concentrated fermented umami broth (6-Quart safe at 2x)",
+        type: "pressure",
+        badge: "Pressure Cooker",
+        specs: ["Prep: 15m", "High Pressure: 12m", "Base: 1.1 kg chicken"],
+        ingredients: [
+          { amount: 1.1, unit: "kg", name: "Skinless, bone-in chicken thighs (2.2 kg at 2x)" },
+          { amount: 4.5, unit: "tbsp", name: "Gochujang paste" },
+          { amount: 1, unit: "tbsp", name: "Doenjang (or white miso / 1 tsp Marmite + 1 tsp tomato purée)" },
+          { amount: 1, unit: "tbsp", name: "Gochugaru (or 2 tsp smoked paprika + ½–1 tsp chilli flakes)" },
+          { amount: 4, unit: "tbsp", name: "Soy sauce (plus 1 tbsp for pre-marinating chicken)" },
+          { amount: 6, unit: "cloves", name: "Garlic, finely minced" },
+          { amount: 1.5, unit: "tbsp", name: "Fresh ginger, grated" },
+          { amount: 2, unit: "can", name: "Chickpeas (400g), drained & rinsed" },
+          { amount: 1, unit: "can", name: "Cannellini or butter beans (400g), drained & rinsed" },
+          { amount: 1, unit: "can", name: "Kidney or black beans (400g), drained & rinsed" },
+          { amount: 300, unit: "g", name: "Waxy potatoes (optional — leave out for bolder broth & extra 6-Quart room)" },
+          { amount: 600, unit: "ml", name: "Rich chicken stock", pressureLiquid: true },
+          { amount: 1.5, unit: "tbsp", name: "Rice vinegar (off-heat finish)" },
+          { amount: 2, unit: "tsp", name: "Toasted sesame oil (off-heat finish)" }
+        ],
+        steps: [
+          { title: "Season & Sear Chicken", text: "Toss 1.1 kg chicken thighs with 1 tbsp soy sauce and 1 tsp gochujang. Sear on Sauté (High) for 6 minutes until browned, then transfer out briefly." },
+          { title: "Bloom Aromatics & Pastes", text: "Add garlic, 1.5 tbsp ginger, 4.5 tbsp gochujang, 1 tbsp doenjang, and 1 tbsp gochugaru. Deglaze with 100ml stock, scraping up the fond." },
+          { title: "Combine & Check 6-Quart Fill Level", text: "Return chicken thighs and juices. Add remaining 500ml chicken stock, 4 tbsp soy sauce, potatoes (if using), and the 4 tins of beans (8 tins at 2x). Confirm contents sit below the 2/3 MAX line." },
+          { title: "Pressure Cook & Finish", text: "Cook on High Pressure for 12 minutes, followed by a 10-minute Natural Release. Stir in 1.5 tbsp rice vinegar and 2 tsp toasted sesame oil off the heat." }
+        ],
+        notes: "Doenjang swap: 1 tbsp white miso or 1 tsp Marmite + 1 tsp tomato purée. Gochugaru swap: 2 tsp sweet/smoked paprika + ½–1 tsp crushed chilli flakes. At 2x, added stock stays pressure-calibrated so the stew never turns watery."
+      },
+      {
+        id: "rice-and-peas-stovetop",
+        title: "Authentic Jamaican Rice and Peas (Traditional Stovetop)",
+        subtitle: "Calibrated ground spices & pantry aromatics with whole Scotch bonnet",
+        type: "stovetop",
+        badge: "Stovetop",
+        specs: ["Simmer: 20m", "Rest: 10m", "Ratio: 1:1.85"],
+        ingredients: [
+          { amount: 350, unit: "g", name: "Long-grain or basmati rice, thoroughly rinsed" },
+          { amount: 400, unit: "ml", name: "Full-fat coconut milk" },
+          { amount: 250, unit: "ml", name: "Water + reserved kidney bean liquid" },
+          { amount: 1, unit: "can", name: "Red kidney beans (400g)" },
+          { amount: 0.75, unit: "tsp", name: "Ground pimento (allspice)" },
+          { amount: 1, unit: "tsp", name: "Dried thyme leaves" },
+          { amount: 1, unit: "tsp", name: "Garlic granules" },
+          { amount: 0.5, unit: "tsp", name: "Ground black pepper" },
+          { amount: 1, unit: "whole", name: "Scotch bonnet pepper (kept strictly uncut)" }
+        ],
+        steps: [
+          { title: "Infuse Coconut Base", text: "Combine 400ml coconut milk, 250ml water/bean liquid, kidney beans, 0.75 tsp ground pimento, 1 tsp dried thyme, 1 tsp garlic granules, and 0.5 tsp black pepper. Simmer gently for 10 minutes." },
+          { title: "Add Rice & Scotch Bonnet", text: "Stir in 350g rinsed rice and float the whole uncut Scotch bonnet on top. Bring to a bare simmer, cover tightly with a lid, and cook on the lowest heat for 20 minutes." },
+          { title: "Steam Rest", text: "Turn off the heat and rest covered for 10 minutes. Remove the Scotch bonnet without bursting it, then fluff gently with a fork." }
+        ],
+        notes: "Unlike pressure-cooked stews, rice hydration scales linearly—at 2x use 700g rice and 1300ml total liquid."
+      },
+      {
+        id: "chicken-leg-stew-wine",
+        title: "Pressure Cooker Chicken Leg Stew (White Wine Braise)",
+        subtitle: "Calibrated for 1.1 kg bone-in, skin-on chicken packs",
+        type: "pressure",
+        badge: "Pressure Cooker",
+        specs: ["Alcohol Flash-Off: 3m", "High Pressure: 18m", "Base: 1.1 kg chicken"],
+        ingredients: [
+          { amount: 1.1, unit: "kg", name: "Bone-in, skin-on chicken legs (2.2 kg at 2x)" },
+          { amount: 200, unit: "ml", name: "Dry white wine (Sauvignon Blanc / Pinot Grigio)", pressureLiquid: true },
+          { amount: 200, unit: "ml", name: "Rich chicken stock", pressureLiquid: true },
+          { amount: 1, unit: "tsp", name: "Dijon mustard (stirred in at finish)" },
+          { amount: 4, unit: "cloves", name: "Garlic, crushed" },
+          { amount: 2, unit: "tsp", name: "Dried thyme" }
+        ],
+        steps: [
+          { title: "Brown Chicken & Deglaze", text: "Sear 1.1 kg chicken legs skin-side down until golden. Pour in 200ml dry white wine and simmer uncovered on Sauté (High) for 3 minutes to flash off raw ethanol." },
+          { title: "Pressure Braise", text: "Add 200ml chicken stock, 4 cloves garlic, and 2 tsp thyme. Lock lid and cook on High Pressure for 18 minutes with a 10-minute Natural Release." },
+          { title: "Finish Sauce", text: "Whisk in 1 tsp Dijon mustard off the heat to sharpen the wine's fruitiness." }
+        ],
+        notes: "Always simmer the wine uncovered before locking the lid so trapped ethanol doesn't make the gravy taste harsh."
+      },
+      {
+        id: "how-to-use-guide",
+        title: "How to Use This Cookbook & Kitchen App",
+        subtitle: "Quick reference for scaling, timers, tabs, and hands-free cooking",
+        type: "guide",
+        badge: "Guide",
+        specs: ["Offline Ready", "Local Notes", "Zero Alerts"],
+        ingredients: [],
+        steps: [
+          { title: "Batch Scaling & Pressure-Calibrated Liquids", text: "Use the 0.5x–2x buttons at the top. All chicken recipes start at 1.1 kg (2.2 kg at 2x). Pressure Cooker liquids automatically cap at 1.15x–1.25x so stews never turn watery." },
+          { title: "Cook Tabs & Step Focus Mode", text: "Tap Pin Tab on any card to keep up to 3 recipes pinned at the top while cooking side-by-side. Tap Step Focus for giant, knuckle-friendly full-screen steps." },
+          { title: "Shopping List & Personal Tweaks", text: "Tap + Shopping List on any card to add scaled ingredients to your drawer. Use My Kitchen Tweaks on each card to save personal notes in your browser." }
+        ],
+        notes: "Bookmark your GitHub Pages link on your phone's Home Screen for a full-screen native kitchen app experience."
+      }
+    ];
+
+    let currentCategory = "all";
+    let currentMultiplier = 1;
+    let pinnedTabs = JSON.parse(localStorage.getItem("cookbook_tabs") || "[]");
+    let shoppingList = JSON.parse(localStorage.getItem("cookbook_shopping") || "[]");
+    let activeFocus = { recipe: null, index: 0 };
+    let timerInterval = null;
+    let wakeLock = null;
+
+    function formatScaledAmount(amount, mult, isPressureLiquid) {
+      let factor = mult;
+      if (isPressureLiquid && mult > 1) {
+        factor = mult === 1.5 ? 1.15 : mult === 2 ? 1.25 : mult;
+      }
+      const val = amount * factor;
+      return Number(val.toFixed(2)).toString();
+    }
+
+    function scaleStepText(text, mult, isPressureCooker) {
+      if (!text || mult === 1) return text;
+      const regex = /(\d+(?:\.\d+)?)\s*(kg|g|ml|tbsp|tsp|cloves?|cans?|tins?)\b/gi;
+      return text.replace(regex, (match, numStr, unit) => {
+        const num = parseFloat(numStr);
+        const lowerUnit = unit.toLowerCase();
+        if (lowerUnit === "g" && num === 400) return match;
+        const isLiquid = isPressureCooker && lowerUnit === "ml";
+        const scaled = formatScaledAmount(num, mult, isLiquid);
+        const hasSpace = /\d\s+/.test(match);
+        return hasSpace ? `${scaled} ${unit}` : `${scaled}${unit}`;
+      });
+    }
+
+    function renderCookTabs() {
+      const bar = document.getElementById("cookTabsBar");
+      const list = document.getElementById("cookTabsList");
+      if (!pinnedTabs.length) {
+        bar.classList.add("hidden");
+        return;
+      }
+      bar.classList.remove("hidden");
+      list.innerHTML = pinnedTabs.map(id => {
+        const r = recipes.find(x => x.id === id);
+        if (!r) return "";
+        return `
+          <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-xs text-white shrink-0">
+            <a href="#card-${r.id}" class="hover:text-amber-400 font-semibold">${r.title.split("(")[0].trim()}</a>
+            <button onclick="togglePinTab('${r.id}')" class="text-slate-400 hover:text-rose-400 font-bold ml-1">&times;</button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function togglePinTab(id) {
+      if (pinnedTabs.includes(id)) {
+        pinnedTabs = pinnedTabs.filter(x => x !== id);
+      } else if (pinnedTabs.length < 3) {
+        pinnedTabs.push(id);
+      }
+      localStorage.setItem("cookbook_tabs", JSON.stringify(pinnedTabs));
+      renderCookTabs();
+      renderCards();
+    }
+
+    function addToShoppingList(id) {
+      const recipe = recipes.find(r => r.id === id);
+      if (!recipe) return;
+      recipe.ingredients.forEach(ing => {
+        const scaled = formatScaledAmount(ing.amount, currentMultiplier, recipe.type === "pressure" && ing.pressureLiquid);
+        shoppingList.push({
+          text: `${scaled} ${ing.unit} ${ing.name}`,
+          recipe: recipe.title,
+          checked: false
+        });
+      });
+      localStorage.setItem("cookbook_shopping", JSON.stringify(shoppingList));
+      updateShoppingBadge();
+      renderShoppingList();
+    }
+
+    function updateShoppingBadge() {
+      document.getElementById("shoppingCount").textContent = shoppingList.length;
+    }
+
+    function renderShoppingList() {
+      const container = document.getElementById("shoppingItemsList");
+      if (!shoppingList.length) {
+        container.innerHTML = `<p class="text-sm text-slate-400 text-center py-8">Your shopping list is empty. Tap "+ Shopping List" on any recipe card.</p>`;
+        return;
+      }
+      container.innerHTML = shoppingList.map((item, idx) => `
+        <label class="flex items-start gap-3 p-2.5 rounded-xl bg-slate-950 border border-slate-800 cursor-pointer">
+          <input type="checkbox" ${item.checked ? "checked" : ""} onchange="toggleShoppingCheck(${idx})" class="mt-1 accent-amber-500" />
+          <div class="text-xs">
+            <div class="${item.checked ? "line-through text-slate-500" : "text-slate-100 font-medium"}">${item.text}</div>
+            <div class="text-[10px] text-slate-500">${item.recipe}</div>
+          </div>
+        </label>
+      `).join("");
+    }
+
+    function toggleShoppingCheck(idx) {
+      shoppingList[idx].checked = !shoppingList[idx].checked;
+      localStorage.setItem("cookbook_shopping", JSON.stringify(shoppingList));
+      renderShoppingList();
+    }
+
+    function openStepFocus(id) {
+      const recipe = recipes.find(r => r.id === id);
+      if (!recipe) return;
+      activeFocus = { recipe, index: 0 };
+      document.getElementById("stepFocusModal").classList.remove("hidden");
+      renderFocusStep();
+    }
+
+    function renderFocusStep() {
+      const { recipe, index } = activeFocus;
+      if (!recipe) return;
+      const step = recipe.steps[index];
+      document.getElementById("focusRecipeTitle").textContent = recipe.title;
+      document.getElementById("focusStepCounter").textContent = `Step ${index + 1} of ${recipe.steps.length} (${currentMultiplier}x)`;
+      document.getElementById("focusStepHeading").textContent = step.title;
+      document.getElementById("focusStepBody").textContent = scaleStepText(step.text, currentMultiplier, recipe.type === "pressure");
+      document.getElementById("focusPrevBtn").disabled = index === 0;
+      document.getElementById("focusNextBtn").disabled = index === recipe.steps.length - 1;
+    }
+
+    function saveNote(id, value) {
+      localStorage.setItem(`cookbook_note_${id}`, value);
+    }
+
+    function renderCards() {
+      const grid = document.getElementById("cardsGrid");
+      const filtered = currentCategory === "all" ? recipes : recipes.filter(r => r.type === currentCategory);
+      grid.innerHTML = filtered.map(recipe => {
+        const isPinned = pinnedTabs.includes(recipe.id);
+        const savedNote = localStorage.getItem(`cookbook_note_${recipe.id}`) || "";
+        return `
+          <article id="card-${recipe.id}" class="bg-slate-900 border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-xl space-y-5">
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <div class="space-y-1">
+                <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-400 border border-amber-500/30">${recipe.badge}</span>
+                <h2 class="text-xl font-extrabold text-white">${recipe.title}</h2>
+                <p class="text-xs sm:text-sm text-slate-400">${recipe.subtitle}</p>
+              </div>
+              <div class="flex flex-wrap gap-2 no-print">
+                <button onclick="togglePinTab('${recipe.id}')" class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition ${isPinned ? "bg-amber-500 text-slate-950 border-amber-500" : "bg-slate-800 text-slate-200 border-slate-700 hover:bg-slate-700"}">
+                  ${isPinned ? "Pinned" : "+ Pin Tab"}
+                </button>
+                <button onclick="openStepFocus('${recipe.id}')" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-white border border-slate-700">Step Focus</button>
+                ${recipe.ingredients.length ? `<button onclick="addToShoppingList('${recipe.id}')" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-400 border border-emerald-500/30">+ Shopping List</button>` : ""}
+              </div>
+            </div>
+
+            ${(recipe.specs && recipe.specs.length) ? `
+              <div class="flex flex-wrap gap-2">
+                ${recipe.specs.map(s => `<span class="px-2.5 py-1 rounded-lg bg-slate-950 border border-slate-800 text-xs text-slate-300 font-medium">${s}</span>`).join("")}
+              </div>
+            ` : ""}
+
+            ${recipe.ingredients.length ? `
+              <div class="space-y-2.5">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Ingredients (${currentMultiplier}x Batch)</h3>
+                <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  ${recipe.ingredients.map(ing => {
+                    const isCalibrated = recipe.type === "pressure" && ing.pressureLiquid && currentMultiplier > 1;
+                    const scaled = formatScaledAmount(ing.amount, currentMultiplier, recipe.type === "pressure" && ing.pressureLiquid);
+                    return `
+                      <li class="flex items-start justify-between gap-2 p-2.5 rounded-xl bg-slate-950 border border-slate-800/80 text-xs sm:text-sm">
+                        <span class="text-slate-200">${ing.name}</span>
+                        <span class="shrink-0 font-mono font-bold ${isCalibrated ? "text-sky-400" : "text-amber-400"}">
+                          ${scaled} ${ing.unit}${isCalibrated ? ' <span class="text-[10px] font-sans ml-1 px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-300">Pressure-cal</span>' : ""}
+                        </span>
+                      </li>
+                    `;
+                  }).join("")}
+                </ul>
+              </div>
+            ` : ""}
+
+            <div class="space-y-3">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Method & Execution</h3>
+              <ol class="space-y-3.5">
+                ${recipe.steps.map((step, idx) => `
+                  <li class="flex items-start gap-3">
+                    <span class="w-7 h-7 rounded-xl bg-slate-800 border border-slate-700 text-amber-400 font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+                      ${String(idx + 1).padStart(2, "0")}
+                    </span>
+                    <div class="space-y-0.5">
+                      <h4 class="text-sm font-bold text-white">${step.title}</h4>
+                      <p class="text-sm text-slate-300 leading-relaxed">${scaleStepText(step.text, currentMultiplier, recipe.type === "pressure")}</p>
+                    </div>
+                  </li>
+                `).join("")}
+              </ol>
+            </div>
+
+            ${recipe.notes ? `
+              <div class="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/20 text-xs sm:text-sm text-amber-100 leading-relaxed">
+                <strong class="text-amber-400">Cook's Notes:</strong> ${recipe.notes}
+              </div>
+            ` : ""}
+
+            <div class="space-y-1.5 no-print">
+              <label class="text-xs font-semibold text-slate-400">My Kitchen Tweaks (saved locally)</label>
+              <textarea rows="2" oninput="saveNote('${recipe.id}', this.value)" placeholder="Add your personal timing or spice notes..." class="w-full p-2.5 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-200 focus:outline-none focus:border-amber-500">${savedNote}</textarea>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    // Event Listeners
+    document.querySelectorAll(".cat-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        currentCategory = btn.dataset.cat;
+        document.querySelectorAll(".cat-btn").forEach(b => {
+          b.className = "cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700";
+        });
+        btn.className = "cat-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-500 text-slate-950";
+        renderCards();
+      });
+    });
+
+    document.querySelectorAll(".mult-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        currentMultiplier = parseFloat(btn.dataset.mult);
+        document.querySelectorAll(".mult-btn").forEach(b => {
+          b.className = "mult-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-300 hover:bg-slate-800";
+        });
+        btn.className = "mult-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-500 text-slate-950";
+        renderCards();
+      });
+    });
+
+    document.getElementById("closeFocusBtn").addEventListener("click", () => {
+      document.getElementById("stepFocusModal").classList.add("hidden");
+    });
+    document.getElementById("focusPrevBtn").addEventListener("click", () => {
+      if (activeFocus.index > 0) { activeFocus.index--; renderFocusStep(); }
+    });
+    document.getElementById("focusNextBtn").addEventListener("click", () => {
+      if (activeFocus.recipe && activeFocus.index < activeFocus.recipe.steps.length - 1) { activeFocus.index++; renderFocusStep(); }
+    });
+
+    document.getElementById("openShoppingBtn").addEventListener("click", () => {
+      renderShoppingList();
+      document.getElementById("shoppingModal").classList.remove("hidden");
+    });
+    document.getElementById("closeShoppingBtn").addEventListener("click", () => {
+      document.getElementById("shoppingModal").classList.add("hidden");
+    });
+    document.getElementById("clearShoppingBtn").addEventListener("click", () => {
+      shoppingList = [];
+      localStorage.setItem("cookbook_shopping", "[]");
+      updateShoppingBadge();
+      renderShoppingList();
+    });
+    document.getElementById("copyShoppingBtn").addEventListener("click", () => {
+      const text = shoppingList.map(i => `${i.checked ? "[x]" : "[ ]"} ${i.text}`).join("\n");
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+    });
+
+    // Quick Timer
+    document.getElementById("startCustomTimerBtn").addEventListener("click", () => {
+      const label = document.getElementById("customTimerLabel").value.trim() || "Timer";
+      let seconds = Math.max(1, parseInt(document.getElementById("customTimerMins").value || "1", 10)) * 60;
+      clearInterval(timerInterval);
+      const display = document.getElementById("activeTimerDisplay");
+      display.classList.remove("hidden");
+      display.classList.add("flex");
+      document.getElementById("timerLabelOut").textContent = label;
+      const tick = () => {
+        const m = String(Math.floor(seconds / 60)).padStart(2, "0");
+        const s = String(seconds % 60).padStart(2, "0");
+        document.getElementById("timerTimeOut").textContent = `${m}:${s}`;
+        if (seconds <= 0) {
+          clearInterval(timerInterval);
+          document.getElementById("timerTimeOut").textContent = "DONE!";
+        }
+        seconds--;
+      };
+      tick();
+      timerInterval = setInterval(tick, 1000);
+    });
+    document.getElementById("stopTimerBtn").addEventListener("click", () => {
+      clearInterval(timerInterval);
+      document.getElementById("activeTimerDisplay").classList.add("hidden");
+    });
+
+    // Screen Wake Lock
+    document.getElementById("toggleWakeLock").addEventListener("click", async (e) => {
+      try {
+        if (!wakeLock && "wakeLock" in navigator) {
+          wakeLock = await navigator.wakeLock.request("screen");
+          e.target.textContent = "Keep Screen On: ON";
+          wakeLock.addEventListener("release", () => {
+            wakeLock = null;
+            e.target.textContent = "Keep Screen On: OFF";
+          });
+        } else if (wakeLock) {
+          await wakeLock.release();
+          wakeLock = null;
+          e.target.textContent = "Keep Screen On: OFF";
+        }
+      } catch (err) {
+        e.target.textContent = "Wake Lock Unavailable";
+      }
+    });
+
+    // Init
+    updateShoppingBadge();
+    renderCookTabs();
+    renderCards();
+  </script>
+</body>
+</html>
