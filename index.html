@@ -61,7 +61,7 @@
 
   <!-- Main Content -->
   <main class="max-w-5xl mx-auto px-4 py-6 space-y-6">
-    <!-- Category Filter & Batch Scaler -->
+    <!-- Category Filter -->
     <div class="flex flex-wrap items-center justify-between gap-3 no-print">
       <div class="flex flex-wrap gap-2" id="categoryFilters">
         <button data-cat="all" class="cat-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-500 text-slate-950">All</button>
@@ -69,13 +69,6 @@
         <button data-cat="stovetop" class="cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">Stovetop</button>
         <button data-cat="marinade" class="cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">Marinades</button>
         <button data-cat="guide" class="cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">How to Use</button>
-      </div>
-      <div class="flex items-center gap-1.5 bg-slate-900 p-1 rounded-xl border border-slate-800">
-        <span class="text-[11px] font-semibold text-slate-400 px-2">Scale:</span>
-        <button data-mult="0.5" class="mult-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-300 hover:bg-slate-800">0.5x</button>
-        <button data-mult="1" class="mult-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-500 text-slate-950">1x</button>
-        <button data-mult="1.5" class="mult-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-300 hover:bg-slate-800">1.5x</button>
-        <button data-mult="2" class="mult-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-300 hover:bg-slate-800">2x</button>
       </div>
     </div>
 
@@ -131,289 +124,590 @@
     const recipes = [
       {
         id: "chicken-leg-stew-no-wine",
-        title: "Pressure Cooker Chicken Leg Stew (No-Wine)",
-        subtitle: "Rich cider-vinegar acidity with thyme & garlic — calibrated for 1.1 kg chicken packs",
+        title: "Pressure Cooker Chicken Leg Stew (No-Wine Variation)",
+        subtitle: "2 kg jointed chicken legs with bacon lardons, root veg, apple cider vinegar & Dijon gravy",
         type: "pressure",
         badge: "Pressure Cooker",
-        specs: ["Prep: 10m", "High Pressure: 18m", "Base: 1.1 kg chicken"],
+        specs: ["Yield: 6–8", "Prep: 20m", "High Pressure: 13m", "Release: 10m NPR", "Finish: 2–3m Sauté"],
+        sixQuartMax: 1,
+        sixQuartNote: "At 1x, 2 kg chicken legs + 600 g potatoes + veg + 450 ml stock fills ~3.4 L of a 6-quart pot (just under the 2/3 MAX line). Larger batches will exceed safe fill capacity—split into two cooks or use an 8-quart pot.",
         ingredients: [
-          { amount: 1.1, unit: "kg", name: "Bone-in, skin-on chicken legs (2.2 kg at 2x)" },
-          { amount: 300, unit: "ml", name: "Rich chicken stock", pressureLiquid: true },
-          { amount: 2, unit: "tbsp", name: "Apple cider vinegar" },
-          { amount: 4, unit: "cloves", name: "Garlic, crushed" },
-          { amount: 2, unit: "tsp", name: "Dried thyme" },
-          { amount: 2, unit: "tbsp", name: "Tomato purée" }
+          { key: "chicken", amount: 2, unit: "kg", name: "Chicken legs, jointed into drumsticks & thighs (drumstick skin removed)" },
+          { key: "bacon", amount: 150, unit: "g", name: "Smoked bacon lardons (or pancetta, diced)" },
+          { key: "onions", amount: 275, unit: "g", name: "Yellow onions, thick wedges (250–300 g; 6ths or 8ths)" },
+          { key: "carrots", amount: 4, unit: "medium", name: "Carrots, 3–4 cm chunks" },
+          { key: "celery", amount: 3, unit: "ribs", name: "Celery, 2–3 cm pieces" },
+          { key: "potatoes", amount: 600, unit: "g", name: "Firm potatoes (Charlotte or Maris Piper), 4–5 cm chunks" },
+          { key: "garlic", amount: 4, unit: "cloves", name: "Garlic, thinly sliced" },
+          { key: "stock", amount: 450, unit: "ml", name: "Rich chicken stock (divided: ~¼ to deglaze, ¾ for braise)", pressureLiquid: true, minAmount: 250 },
+          { key: "vinegar", amount: 1.5, unit: "tbsp", name: "Apple cider vinegar (or lemon juice)" },
+          { key: "dijon", amount: 1, unit: "tbsp", name: "Dijon mustard" },
+          { key: "thyme", amount: 3, unit: "sprigs", name: "Fresh thyme (3–4 sprigs)" },
+          { key: "bay", amount: 2, unit: "whole", name: "Dried bay leaves" },
+          { key: "cornflour", amount: 2, unit: "tbsp", name: "Cornflour (mixed with equal cold water for slurry)" },
+          { key: "seasoning", amount: 1, unit: "tsp", name: "Fine sea salt & freshly cracked black pepper (to taste, seasoning chicken)" }
         ],
         steps: [
-          { title: "Brown Chicken", text: "Sear 1.1 kg chicken legs skin-side down on Sauté (High) for 6 minutes until golden." },
-          { title: "Deglaze & Pressure Cook", text: "Deglaze with 2 tbsp apple cider vinegar and 300ml chicken stock. Add 4 cloves garlic, 2 tsp thyme, and 2 tbsp tomato purée. Cook on High Pressure for 18 minutes with a 10-minute Natural Release." }
+          { title: "Crisp Bacon & Sear Chicken", text: "Set Sauté (High). Fry {bacon} bacon lardons for 3–4 mins until crisp and rendered; scoop out and set aside. Season {chicken} jointed chicken generously with salt and pepper. Brown in 2–3 batches (3–4 mins per side) in the rendered fat, then remove to a plate." },
+          { title: "Sauté Aromatics & Deglaze", text: "Add {onions} yellow onion wedges, {carrots} carrots, and {celery} celery ribs; sauté 3–4 mins until onions take on slight colour. Add {garlic} sliced garlic and cook 1 min. Pour in roughly a quarter of the {stock} chicken stock along with {vinegar} apple cider vinegar, and vigorously scrape up every bit of caramelised fond with a wooden spoon." },
+          { title: "Assemble & Pressure Cook", text: "Cancel Sauté. Whisk {dijon} Dijon mustard into the remaining chicken stock and pour into the pot. Return the chicken and crispy bacon, distributing evenly. Rest {potatoes} potato chunks, {thyme} thyme sprigs, and {bay} bay leaves on top so they steam gently. Lock the lid, set valve to Sealing, and cook on High Pressure for 13 mins." },
+          { title: "Natural Release & Thicken", text: "Allow a 10-minute Natural Pressure Release (NPR), then quick-release remaining steam. Discard bay leaves and thyme stems. Switch to Sauté (Medium). Stir in the {cornflour} cornflour mixed with equal cold water and simmer 2–3 mins until glossy and lightly thickened. Check seasoning before serving." }
         ],
-        notes: "Apple cider vinegar gives a clean, bright acidity that balances the rich skin-on chicken fat under pressure."
+        notes: "Cutting onions into thick wedges stops them dissolving under pressure, and resting potatoes on top of the meat keeps them tender without turning mushy. At 0.5x in a 6-quart pot, stock floors at 250 ml so the cooker pressurises reliably without scorching."
       },
       {
         id: "boeuf-bourguignon-pc",
-        title: "Pressure Cooker Boeuf Bourguignon",
-        subtitle: "Deep red wine & mushroom beef stew without the 3-hour oven wait",
+        title: "French Beef & Red Wine Stew (Boeuf Bourguignon)",
+        subtitle: "Lardons, beef shin or chuck, dry red wine & butter-sautéed mushrooms",
         type: "pressure",
         badge: "Pressure Cooker",
-        specs: ["Prep: 15m", "High Pressure: 35m", "Natural Release: 15m"],
+        specs: ["Yield: 4", "Prep: 20m", "High Pressure: 35m / 42m", "Release: 10–15m NPR", "Finish: 3–5m Sauté"],
+        sixQuartMax: 2,
+        sixQuartNote: "At 2x (2 kg beef), brown meat in 3–4 uncrowded batches and verify total contents stay below the 2/3 MAX line.",
         ingredients: [
-          { amount: 1, unit: "kg", name: "Chuck or braising beef, large cubes" },
-          { amount: 250, unit: "ml", name: "Dry red wine (Pinot Noir / Côtes du Rhône)", pressureLiquid: true },
-          { amount: 200, unit: "ml", name: "Beef stock", pressureLiquid: true },
-          { amount: 100, unit: "g", name: "Smoked bacon lardons" },
-          { amount: 250, unit: "g", name: "Button mushrooms, halved" },
-          { amount: 2, unit: "tbsp", name: "Tomato purée" },
-          { amount: 3, unit: "cloves", name: "Garlic, minced" }
+          { key: "beef", amount: 1, unit: "kg", name: "Beef shin on the bone (900 g–1 kg, 4–5 cm chunks, marrow bones reserved) OR boneless braising steak / chuck" },
+          { key: "bacon", amount: 150, unit: "g", name: "Smoked bacon lardons (or thick-cut smoked bacon, diced)" },
+          { key: "onion", amount: 1, unit: "large", name: "Yellow onion, finely diced" },
+          { key: "carrots", amount: 2, unit: "medium", name: "Carrots, thick diagonal coins" },
+          { key: "garlic", amount: 3, unit: "cloves", name: "Garlic, minced" },
+          { key: "puree", amount: 2, unit: "tbsp", name: "Tomato purée" },
+          { key: "flour", amount: 2, unit: "tbsp", name: "Plain flour (for base thickening)" },
+          { key: "wine", amount: 300, unit: "ml", name: "Dry red wine (Côtes du Rhône or Pinot Noir; avoid heavy tannins)", pressureLiquid: true },
+          { key: "stock", amount: 250, unit: "ml", name: "Rich beef stock", pressureLiquid: true },
+          { key: "herbs", amount: 1, unit: "set", name: "Bouquet garni: 3–4 fresh thyme sprigs, 1–2 bay leaves & parsley stems tied (or 1 tsp dried thyme + 2 bay leaves)", fixed: true },
+          { key: "mushrooms", amount: 200, unit: "g", name: "Small button mushrooms, halved" },
+          { key: "butter", amount: 1, unit: "tbsp", name: "Unsalted butter (for sautéing mushrooms separately)" },
+          { key: "seasoning", amount: 1, unit: "tsp", name: "Fine sea salt & freshly cracked black pepper (to taste, seasoning beef)" },
+          { key: "parsley", amount: 1, unit: "tbsp", name: "Fresh flat-leaf parsley, finely chopped (garnish)" }
         ],
         steps: [
-          { title: "Render Lardons & Sear Beef", text: "Crisp 100g lardons, remove, then sear 1 kg beef in batches until deeply browned." },
-          { title: "Flash Off Alcohol", text: "Pour in 250ml red wine and simmer uncovered for 3 minutes to burn off raw ethanol." },
-          { title: "Pressure Braise", text: "Add 200ml beef stock, 2 tbsp tomato purée, 3 cloves garlic, mushrooms, and lardons. Cook High Pressure for 35 minutes, 15-minute Natural Release." }
+          { title: "Render Bacon & Sear Beef", text: "Set Sauté (High). Fry {bacon} bacon lardons for 5–6 mins until golden; remove with a slotted spoon, leaving rendered fat behind. Pat {beef} beef dry, season lightly with salt and pepper, and brown in uncrowded batches (3–4 mins per side) until deeply crusted. Set aside with the bacon." },
+          { title: "Sauté Aromatics, Flour & Deglaze", text: "Add {onion} diced yellow onion and {carrots} carrots; cook 3 mins. Add {garlic} minced garlic and {puree} tomato purée; cook 60 seconds. Dust with {flour} plain flour and stir 30 seconds. Pour in {wine} dry red wine, vigorously scraping up all browned fond from the pot bottom. Simmer uncovered 2–3 mins to burn off raw alcohol vapours." },
+          { title: "Pressure Cook (& Sauté Mushrooms)", text: "Return the beef, bacon, resting juices, and any marrow bones. Add {stock} beef stock and the bouquet garni. Lock the lid and cook on High Pressure for 35 mins (boneless chuck/braising steak) OR 42 mins (bone-in beef shin). Meanwhile, sauté {mushrooms} halved mushrooms in {butter} butter in a separate stovetop frying pan until golden." },
+          { title: "Natural Release & Finish", text: "Allow 10–15 mins Natural Pressure Release (NPR), then vent remaining steam. Discard the herb bundle and marrow bones. Stir in the pre-sautéed mushrooms. Select Sauté (Low) and simmer 3–5 mins until glossy and thickened. Garnish with {parsley} chopped fresh parsley." }
         ],
-        notes: "Added wine and stock stay pressure-calibrated at 2x so the sauce stays glossy."
+        notes: "Pre-sautéing mushrooms separately prevents them from turning waterlogged and spongy under pressure. Serve with buttery pomme purée, buttered tagliatelle, or crusty baguette. Added wine and stock total 550 ml at 1x, 275 ml at 0.5x (above the 250 ml 6-quart minimum), and stay calibrated at 1.15x–1.25x for larger batches."
       },
       {
         id: "jamaican-oxtail-pc",
-        title: "Pressure Cooker Jamaican Oxtail with Butter Beans",
-        subtitle: "Sticky, gelatinous braised oxtail with allspice, thyme & butter beans",
+        title: "Jamaican Oxtail with Butter Beans",
+        subtitle: "Melting marrow gelatin, allspice, thyme & butter beans in a glossy mahogany gravy",
         type: "pressure",
         badge: "Pressure Cooker",
-        specs: ["Prep: 15m", "High Pressure: 45m", "Natural Release: 15m"],
+        specs: ["Yield: 4 (2.0 kg)", "Prep: 25m", "High Pressure: 48m", "Release: 15m NPR", "Finish: 6–8m Sauté"],
+        sixQuartMax: 1.5,
+        sixQuartNote: "At 1x (2 kg oxtail), this is already a substantial family batch. 1.5x (3 kg) is the practical limit in a 6-quart pot; a 2x batch (4 kg) will exceed the 2/3 MAX line—split into two cooks or use an 8-quart cooker.",
         ingredients: [
-          { amount: 1, unit: "kg", name: "Oxtail, trimmed" },
-          { amount: 300, unit: "ml", name: "Beef stock", pressureLiquid: true },
-          { amount: 2, unit: "tbsp", name: "Browning or dark soy sauce" },
-          { amount: 1, unit: "can", name: "Butter beans (400g), drained" },
-          { amount: 1, unit: "tsp", name: "Ground allspice (pimento)" },
-          { amount: 1.5, unit: "tsp", name: "Dried thyme" },
-          { amount: 4, unit: "cloves", name: "Garlic, crushed" }
+          { key: "oxtail", amount: 2, unit: "kg", name: "Beef oxtail (4–5 cm segments, excess outer fat trimmed)" },
+          { key: "dark_soy", amount: 2, unit: "tbsp", name: "Dark soy sauce" },
+          { key: "worcs", amount: 1.5, unit: "tbsp", name: "Worcestershire sauce" },
+          { key: "browning", amount: 1, unit: "tbsp", name: "Browning sauce" },
+          { key: "sugar", amount: 1.5, unit: "tbsp", name: "Brown sugar" },
+          { key: "allpurpose", amount: 1.5, unit: "tbsp", name: "All-purpose seasoning" },
+          { key: "garlic_pwd", amount: 1, unit: "tbsp", name: "Garlic powder" },
+          { key: "onion_pwd", amount: 1, unit: "tbsp", name: "Onion powder" },
+          { key: "pepper", amount: 1, unit: "tsp", name: "Black pepper" },
+          { key: "salt", amount: 1, unit: "tsp", name: "Fine salt" },
+          { key: "ginger", amount: 1, unit: "tbsp", name: "Fresh ginger, grated" },
+          { key: "garlic", amount: 6, unit: "cloves", name: "Garlic, minced" },
+          { key: "scallions", amount: 4, unit: "whole", name: "Spring onions, chopped" },
+          { key: "thyme", amount: 7, unit: "sprigs", name: "Fresh thyme (6–8 sprigs)" },
+          { key: "allspice", amount: 1, unit: "tbsp", name: "Allspice (pimento), crushed" },
+          { key: "oil", amount: 2, unit: "tbsp", name: "Neutral cooking oil (for searing)" },
+          { key: "onion", amount: 1, unit: "medium", name: "Onion, chopped" },
+          { key: "carrots", amount: 2, unit: "medium", name: "Carrots, thick rounds" },
+          { key: "bell", amount: 1, unit: "whole", name: "Bell pepper, chunked" },
+          { key: "puree", amount: 2, unit: "tbsp", name: "Tomato purée" },
+          { key: "stock", amount: 300, unit: "ml", name: "Beef stock", pressureLiquid: true, minAmount: 250 },
+          { key: "scotch", amount: 1, unit: "whole", name: "Scotch bonnet pepper (stem intact, unpierced, uncut)" },
+          { key: "beans", amount: 1, unit: "can", name: "Butter beans (400 g), drained & rinsed" },
+          { key: "slurry", amount: 1, unit: "tbsp", name: "Cornstarch (mixed with 1 tbsp cold water, optional slurry)" }
         ],
         steps: [
-          { title: "Brown Seasoned Oxtail", text: "Sear 1 kg oxtail in batches with 2 tbsp browning/dark soy until deeply caramelised." },
-          { title: "Pressure Cook", text: "Add 300ml beef stock, 1 tsp allspice, 1.5 tsp thyme, and 4 cloves garlic. Cook High Pressure for 45 minutes with a 15-minute Natural Release." },
-          { title: "Finish with Butter Beans", text: "Stir in 1 can butter beans and simmer uncovered on Sauté for 5 minutes until glossy." }
+          { title: "Season & Marinate", text: "Pat {oxtail} oxtail dry. Rub deeply with {dark_soy} dark soy, {worcs} Worcestershire sauce, {browning} browning sauce, {sugar} brown sugar, {allpurpose} all-purpose seasoning, {garlic_pwd} garlic powder, {onion_pwd} onion powder, {pepper} black pepper, {salt} salt, plus {ginger} grated ginger, {garlic} minced garlic, {scallions} chopped spring onions, {thyme} thyme sprigs, and {allspice} crushed allspice. Cover and chill 4–12 hrs (or rest 30 mins at room temp)." },
+          { title: "Hard Sear in Batches", text: "Heat {oil} oil on Sauté (High). Shake excess loose aromatics off the oxtail (reserving them in the bowl). Sear oxtail in 3–4 uncrowded batches for 3–4 mins per side until deeply caramelised; transfer to a platter." },
+          { title: "Sauté & Deglaze", text: "Sauté {onion} chopped onion, {carrots} carrots, and {bell} bell pepper for 3 mins. Stir in {puree} tomato purée for 60 seconds. Pour in {stock} beef stock and all reserved marinade aromatics/liquid. Scrape every bit of fond off the bottom to prevent a Burn warning." },
+          { title: "Pressure Cook & Skim", text: "Return oxtail to the pot. Rest {scotch} whole, unpierced Scotch bonnet pepper on top. Lock lid and cook on High Pressure for 48 mins, followed by a 15-minute NPR. Vent remaining steam, discard the Scotch bonnet without bursting, rest 2 mins, then skim off 3–4 ladles of clear rendered surface fat." },
+          { title: "Bean Simmer", text: "Fold in {beans} drained butter beans. Simmer on Sauté (Medium) for 6–8 mins until the gravy clings richly (stir in the optional {slurry} cornstarch slurry with cold water if a thicker glaze is desired). Serve hot." }
         ],
-        notes: "Adding the butter beans after pressure cooking keeps them creamy instead of mushy."
+        notes: "Oxtail is ~50% bone and dense cartilage. Keeping the Scotch bonnet uncut releases floral aroma without fiery capsaicin. At 0.5x in a 6-quart pot, beef stock floors at 250 ml so sugars in the marinade don't scorch before pressure builds."
       },
       {
         id: "rice-and-peas-pc",
         title: "Authentic Jamaican Rice and Peas (Pressure Cooker)",
-        subtitle: "True 1:1.4 linear hydration ratio for fluffy coconut rice",
+        subtitle: "Exact 1:1.4 linear hydration ratio (500 ml total liquid per 350 g rice)",
         type: "pressure",
         badge: "Pressure Cooker",
-        specs: ["High Pressure: 6m", "Natural Release: 10m", "Ratio: 1:1.4"],
+        specs: ["Yield: 4", "Prep: 10m", "High 5m / Low 6m", "Release: 10m NPR", "Ratio: 1:1.4"],
+        sixQuartMax: 2,
+        sixQuartNote: "Rice hydrates linearly—at 2x (700 g rice + 1000 ml liquid), it still fits comfortably below the 2/3 MAX line in a 6-quart pot.",
         ingredients: [
-          { amount: 400, unit: "g", name: "Long-grain rice, rinsed well" },
-          { amount: 400, unit: "ml", name: "Full-fat coconut milk" },
-          { amount: 160, unit: "ml", name: "Water + kidney bean liquid" },
-          { amount: 1, unit: "can", name: "Red kidney beans (400g)" },
-          { amount: 0.75, unit: "tsp", name: "Ground pimento (allspice)" },
-          { amount: 1, unit: "tsp", name: "Dried thyme" },
-          { amount: 1, unit: "whole", name: "Scotch bonnet pepper (uncut)" }
+          { key: "rice", amount: 350, unit: "g", name: "Long-grain or basmati rice, rinsed well until water runs clear" },
+          { key: "beans", amount: 1, unit: "can", name: "Red kidney beans (400 g), canning liquid reserved" },
+          { key: "coco", amount: 400, unit: "ml", name: "Full-fat coconut milk (1 tin)", isLiquidTotal: true },
+          { key: "water", amount: 100, unit: "ml", name: "Reserved bean liquid + water (top up or discard excess to hit EXACT 1:1.4 total)", isLiquidTotal: true },
+          { key: "butter", amount: 1, unit: "tbsp", name: "Salted butter (for richness)" },
+          { key: "scallions", amount: 3, unit: "whole", name: "Spring onions, bruised" },
+          { key: "thyme", amount: 4, unit: "sprigs", name: "Fresh thyme (4–5 sprigs)" },
+          { key: "garlic", amount: 3, unit: "cloves", name: "Garlic, crushed" },
+          { key: "allspice", amount: 7, unit: "whole", name: "Allspice berries (6–8 crushed; or use 0.75 tsp ground allspice)" },
+          { key: "scotch", amount: 1, unit: "whole", name: "Scotch bonnet pepper (stem intact, unpierced, uncut)" },
+          { key: "salt", amount: 1, unit: "tsp", name: "Fine salt" },
+          { key: "pepper", amount: 0.5, unit: "tsp", name: "Cracked black pepper" }
         ],
         steps: [
-          { title: "Combine All Ingredients", text: "Add 400ml coconut milk, 160ml water/bean liquid, kidney beans, 0.75 tsp allspice, 1 tsp thyme, and 400g rinsed rice. Float the uncut Scotch bonnet on top." },
-          { title: "Pressure Cook & Steam", text: "Cook on High Pressure for 6 minutes with a 10-minute Natural Release. Remove pepper without bursting and fluff." }
+          { title: "Rinse Rice & Measure Exact Liquid", text: "Rinse {rice} rice thoroughly in cold water until clear, then drain well. Pour {coco} coconut milk and reserved kidney bean liquid into a measuring jug, then add water (or discard excess bean liquid) so you have EXACTLY {total_liquid} total liquid." },
+          { title: "Combine Base", text: "Add the rinsed rice, measured {total_liquid} liquid, {beans} drained kidney beans, {garlic} crushed garlic, {allspice} crushed allspice berries, {butter} salted butter, {salt} salt, and {pepper} black pepper into the pot. Stir once to distribute evenly." },
+          { title: "Float Aromatics", text: "Float {scallions} bruised spring onions, {thyme} thyme sprigs, and {scotch} whole uncut Scotch bonnet on top. Do not submerge deeply or pierce the pepper." },
+          { title: "Pressure Cook & Fluff", text: "Cook on High Pressure for 5 mins (or Low Pressure for 6 mins). Allow a 10-minute NPR. Vent any remaining steam, discard the whole pepper and herb stalks, and fluff gently from the bottom up with a fork." }
         ],
-        notes: "Rice scales linearly—at 2x use 800g rice and 1120ml total liquid."
+        notes: "The kidney bean canning liquid supplies anthocyanins for the classic rose tint. Rice does NOT use the stew cap—liquid scales linearly (250 ml at 0.5x hits the 6-quart safe minimum; 1000 ml at 2x). Looking for the stovetop ground-spice version? Filter by Stovetop."
       },
       {
         id: "filipino-adobo-pc",
-        title: "Pressure Cooker Filipino Chicken Adobo",
-        subtitle: "Tangy soy-vinegar-garlic braise — calibrated for 1.1 kg chicken packs",
+        title: "Filipino Pork Belly & Chicken Adobo",
+        subtitle: "Zero-added-water braise of pork belly & skinless bone-in chicken thighs in cane vinegar & soy",
         type: "pressure",
         badge: "Pressure Cooker",
-        specs: ["Prep: 10m", "High Pressure: 12m", "Base: 1.1 kg chicken"],
+        specs: ["Yield: 4", "Prep: 15m", "High Pressure: 15m", "Release: 10m NPR", "Glaze: 6–8m Sauté"],
+        sixQuartMax: 2,
+        sixQuartTightAt: 2,
+        sixQuartNote: "At 2x (3 kg total meat + released juices), the pot fills close to the 2/3 MAX line—verify headroom before locking the lid.",
+        scaleNotes: {
+          "0.5": "6-Quart 0.5x Safety Rule: Because this is a zero-water formula, initial liquid at 0.5x drops to just 80 ml. Add ~100 ml water when deglazing so the 6-quart pot pressurises cleanly without burning, then boil off the extra liquid during the glaze reduction."
+        },
         ingredients: [
-          { amount: 1.1, unit: "kg", name: "Bone-in, skin-on chicken thighs (2.2 kg at 2x)" },
-          { amount: 120, unit: "ml", name: "Soy sauce", pressureLiquid: true },
-          { amount: 120, unit: "ml", name: "Cane or white vinegar", pressureLiquid: true },
-          { amount: 8, unit: "cloves", name: "Garlic, smashed" },
-          { amount: 2, unit: "tsp", name: "Whole black peppercorns" },
-          { amount: 1, unit: "tbsp", name: "Brown sugar" }
+          { key: "pork", amount: 500, unit: "g", name: "Pork belly, 3.5–4 cm cubes" },
+          { key: "chicken", amount: 1, unit: "kg", name: "Bone-in chicken thighs (5–6 thighs, skin completely removed, bones intact)" },
+          { key: "vinegar", amount: 80, unit: "ml", name: "Filipino cane vinegar (Datu Puti, distilled white, or cider vinegar)", pressureLiquid: true },
+          { key: "reg_soy", amount: 60, unit: "ml", name: "Regular soy sauce", pressureLiquid: true },
+          { key: "dark_soy", amount: 20, unit: "ml", name: "Dark soy sauce (for deep mahogany colour)", pressureLiquid: true },
+          { key: "garlic", amount: 7, unit: "cloves", name: "Garlic, peeled & smashed flat" },
+          { key: "peppercorns", amount: 1, unit: "tbsp", name: "Whole black peppercorns, lightly crushed" },
+          { key: "ground_pepper", amount: 0.5, unit: "tsp", name: "Ground black pepper" },
+          { key: "bay", amount: 4, unit: "whole", name: "Dried bay leaves (4–5 leaves)" },
+          { key: "sugar", amount: 1, unit: "tbsp", name: "Dark brown sugar" }
         ],
         steps: [
-          { title: "Combine & Pressure Braise", text: "Place 1.1 kg chicken thighs, 120ml soy sauce, 120ml vinegar, 8 cloves garlic, 2 tsp peppercorns, and 1 tbsp brown sugar in the pot. Do not stir the vinegar right away." },
-          { title: "Cook & Reduce", text: "High Pressure for 12 minutes, 5-minute Natural Release. Simmer uncovered for 5 minutes to thicken the glaze." }
+          { title: "Sear Pork Belly & Render Fat", text: "Set Sauté (High). Add {pork} pork belly cubes dry and sear 4–5 mins until golden on edges. Transfer pork to a plate. Ladle out and discard (or save for garlic fried rice) all but 1 tbsp of rendered pork fat." },
+          { title: "Deglaze & Dissolve", text: "Pour in {vinegar} vinegar, {reg_soy} regular soy, and {dark_soy} dark soy. Scrape up every bit of fond off the bottom to prevent a Burn warning. Stir in {sugar} brown sugar, {garlic} smashed garlic cloves, {peppercorns} crushed peppercorns, {ground_pepper} ground black pepper, and {bay} bay leaves." },
+          { title: "Assemble & Pressure Cook", text: "Return seared pork to the liquid. Arrange {chicken} skinless, bone-in chicken thighs directly on top of the pork (not submerged). Lock lid, set valve to Sealing, and cook on High Pressure for 15 mins." },
+          { title: "Natural Release & Glaze Finish", text: "Allow a 10-minute NPR, then vent remaining steam. Transfer chicken and pork to a platter and skim surface fat. Select Sauté (Medium) and simmer sauce uncovered 6–8 mins until reduced by half into a glossy dark syrup. Discard bay leaves and pour glaze over meat." }
         ],
-        notes: "Pressure-calibrated soy and vinegar prevent an overly watery adobo when doubling to 2.2 kg."
+        notes: "Stripping the chicken skin prevents greasiness alongside pork belly. At 1x, trust the zero-water rule: the meats naturally release 200–250 ml of juices under pressure. (At 0.5x only, add ~100 ml water before sealing so your 6-quart pot reaches pressure reliably.) Serve with steamed Jasmine rice, Sinangag, bok choy, or pickled atchara."
       },
       {
         id: "spanish-chorizo-chickpea-pc",
-        title: "Pressure Cooker Spanish Chorizo & Chickpea Stew",
-        subtitle: "Smoky paprika oil, sweet tomatoes & hearty chickpeas",
+        title: "Spanish Chorizo, Chicken & Chickpea Stew (Garbanzos con Chorizo)",
+        subtitle: "Rendered cooking chorizo paprika oil, 2 kg chicken thighs, chickpeas & sherry vinegar finish",
         type: "pressure",
         badge: "Pressure Cooker",
-        specs: ["Prep: 10m", "High Pressure: 10m", "Natural Release: 10m"],
+        specs: ["Yield: 7–8 (2.0 kg)", "Prep: 15m", "High Pressure: 8m / 11m", "Release: 10m NPR", "Finish: 3–4m Sauté"],
+        sixQuartMax: 1,
+        sixQuartNote: "At 1x (2 kg chicken + 375 g chorizo + 2 tins chickpeas + 1 tin tomatoes + 450 ml stock), the stew reaches ~3.4–3.6 L—close to the 2/3 MAX line in a 6-quart cooker. Do not double in a single 6-quart batch.",
         ingredients: [
-          { amount: 250, unit: "g", name: "Cured Spanish chorizo, sliced" },
-          { amount: 2, unit: "can", name: "Chickpeas (400g), drained" },
-          { amount: 1, unit: "can", name: "Chopped tomatoes (400g)" },
-          { amount: 250, unit: "ml", name: "Chicken stock", pressureLiquid: true },
-          { amount: 2, unit: "tsp", name: "Smoked paprika" },
-          { amount: 4, unit: "cloves", name: "Garlic, sliced" }
+          { key: "chicken", amount: 2, unit: "kg", name: "Chicken thighs (boneless & skinless, halved; OR bone-in, skinless)" },
+          { key: "chorizo", amount: 375, unit: "g", name: "Spanish cooking chorizo (350–400 g raw/semi-cured, 1 cm coins)" },
+          { key: "onions", amount: 2, unit: "large", name: "Brown or white onions (300–350 g peeled, diced)" },
+          { key: "garlic_gran", amount: 1.5, unit: "tsp", name: "Garlic granules (or 4–5 cloves garlic, crushed)" },
+          { key: "sweet_paprika", amount: 1, unit: "tbsp", name: "Smoked sweet paprika (Pimentón de la Vera)" },
+          { key: "hot_paprika", amount: 1, unit: "tsp", name: "Hot smoked paprika (or 0.25 tsp chilli flakes)" },
+          { key: "cumin", amount: 1.5, unit: "tsp", name: "Ground cumin" },
+          { key: "oregano", amount: 1, unit: "tsp", name: "Dried oregano" },
+          { key: "bay", amount: 2, unit: "whole", name: "Dried bay leaves" },
+          { key: "puree", amount: 1, unit: "tbsp", name: "Tomato purée" },
+          { key: "chickpeas", amount: 2, unit: "cans", name: "Chickpeas (400 g each), drained & rinsed" },
+          { key: "tomatoes", amount: 1, unit: "can", name: "Chopped tomatoes (400 g; or 400 g passata)" },
+          { key: "stock", amount: 450, unit: "ml", name: "Rich chicken stock", pressureLiquid: true, minAmount: 250 },
+          { key: "spinach", amount: 175, unit: "g", name: "Baby spinach (150–200 g; or 4–5 frozen spinach nuggets, thawed & squeezed dry)" },
+          { key: "vinegar", amount: 1, unit: "tbsp", name: "Sherry vinegar or red wine vinegar" },
+          { key: "seasoning", amount: 0.5, unit: "tsp", name: "Fine sea salt & black pepper (to taste—go light until finish)" }
         ],
         steps: [
-          { title: "Render Chorizo Oil", text: "Sauté 250g chorizo for 4 minutes to release its red paprika oil. Add 4 cloves garlic and 2 tsp smoked paprika." },
-          { title: "Pressure Simmer", text: "Add 2 cans chickpeas, 1 can chopped tomatoes, and 250ml chicken stock. High Pressure for 10 minutes, 10-minute Natural Release." }
+          { title: "Render Chorizo", text: "Set Sauté (Normal/Medium). Fry {chorizo} sliced chorizo in the dry pot for 4–5 mins until browned at the edges and coated in bright red paprika oil. Scoop chorizo out with a slotted spoon, leaving oil behind." },
+          { title: "Sear Chicken (Optional)", text: "Lightly season {chicken} chicken thighs with salt and pepper. Sear in batches in the chorizo oil for 2–3 mins per side to build colour; transfer to the plate with the chorizo (or skip straight to onions if short on time)." },
+          { title: "Sauté Aromatics & Bloom Spices", text: "Cook {onions} diced onions for 5–6 mins until softened, scraping up browned fond. Stir in {garlic_gran} garlic granules, {sweet_paprika} smoked sweet paprika, {hot_paprika} hot smoked paprika, {cumin} cumin, {oregano} oregano, and {puree} tomato purée; cook 60 seconds until fragrant." },
+          { title: "Deglaze & Layer", text: "Pour in {stock} chicken stock and scrape the bottom completely clean to avoid a Burn warning. Return chicken, chorizo, and resting juices, nestling them down. Pour {chickpeas} drained chickpeas, {tomatoes} chopped tomatoes, and {bay} bay leaves ON TOP—do NOT stir tomatoes down to the bottom. Verify contents sit below the 2/3 MAX line." },
+          { title: "Pressure Cook", text: "Lock lid, set valve to Sealing, and cook on High Pressure for 8 mins (boneless thighs) OR 11 mins (bone-in thighs)." },
+          { title: "Natural Release & Finish", text: "Allow a 10-minute NPR, then vent remaining steam. Discard bay leaves. Select Sauté (Low) for 3–4 mins to thicken (mash a spoonful of chickpeas against the pot wall for body). Stir in {spinach} spinach and {vinegar} vinegar until wilted, then adjust salt and pepper to taste." }
         ],
-        notes: "Mash a spoonful of chickpeas into the broth to thicken it naturally."
+        notes: "Layering chopped tomatoes on top prevents thick pulp from scorching on the element. If using dried chickpeas instead of tinned, pre-cook 220 g separately first because tomato acidity keeps dried skins tough. At 0.5x in a 6-quart cooker, stock floors at 250 ml so the pot comes to pressure safely. Serve with crusty sourdough, buttered new potatoes, or plain rice."
+      },
+      {
+        id: "chicken-leg-stew-white-wine",
+        title: "Pressure Cooker Chicken Leg Stew (White Wine Braise)",
+        subtitle: "50/50 dry white wine & chicken stock (400 ml total) with lardons & off-heat Dijon finish",
+        type: "pressure",
+        badge: "Pressure Cooker",
+        specs: ["Yield: 6–8", "Prep: 20m", "High Pressure: 13m", "Release: 10m NPR", "Finish: 2–3m Sauté"],
+        sixQuartMax: 1,
+        sixQuartNote: "At 1x, 2 kg chicken legs + 600 g potatoes + veg + 400 ml liquid sits close to the 2/3 MAX line in a 6-quart pot (~3.4 L). Do not double in a single 6-quart batch.",
+        ingredients: [
+          { key: "chicken", amount: 2, unit: "kg", name: "Chicken legs, jointed into drumsticks & thighs (drumstick skin removed)" },
+          { key: "bacon", amount: 150, unit: "g", name: "Smoked bacon lardons (or pancetta, diced)" },
+          { key: "onions", amount: 275, unit: "g", name: "Yellow onions, thick wedges (250–300 g; 6ths or 8ths)" },
+          { key: "carrots", amount: 4, unit: "medium", name: "Carrots, 3–4 cm chunks" },
+          { key: "celery", amount: 3, unit: "ribs", name: "Celery, 2–3 cm pieces" },
+          { key: "potatoes", amount: 600, unit: "g", name: "Firm potatoes (Charlotte or Maris Piper), 4–5 cm chunks" },
+          { key: "garlic", amount: 4, unit: "cloves", name: "Garlic, thinly sliced" },
+          { key: "wine", amount: 200, unit: "ml", name: "Dry white wine (Sauvignon Blanc, Pinot Grigio, or dry Chardonnay)", pressureLiquid: true, minAmount: 125 },
+          { key: "stock", amount: 200, unit: "ml", name: "Rich chicken stock", pressureLiquid: true, minAmount: 125 },
+          { key: "thyme", amount: 3, unit: "sprigs", name: "Fresh thyme (3–4 sprigs)" },
+          { key: "bay", amount: 2, unit: "whole", name: "Dried bay leaves" },
+          { key: "dijon", amount: 1, unit: "tsp", name: "Dijon mustard (stirred in off the heat)" },
+          { key: "cornflour", amount: 2, unit: "tbsp", name: "Cornflour (mixed with equal cold water, optional slurry)" },
+          { key: "seasoning", amount: 1, unit: "tsp", name: "Fine sea salt & freshly cracked black pepper (to taste)" }
+        ],
+        steps: [
+          { title: "Crisp Bacon & Sear Chicken", text: "Set Sauté (High). Fry {bacon} bacon lardons 3–4 mins until crisp and rendered; scoop out and set aside. Season {chicken} jointed chicken generously with salt and pepper. Brown in 2–3 batches (3–4 mins per side) in the rendered fat, then remove to a plate." },
+          { title: "Sauté Aromatics", text: "Add {onions} onion wedges, {carrots} carrots, and {celery} celery; sauté 3–4 mins until onions take on slight colour. Add {garlic} sliced garlic and cook 1 min until fragrant." },
+          { title: "Deglaze with White Wine & Flash Off Alcohol", text: "Pour in {wine} dry white wine and scrape up all caramelised fond from the pot bottom. Simmer uncovered for 2–3 mins (just 1–2 mins at 0.5x) to flash off raw alcohol while concentrating fruitiness." },
+          { title: "Assemble & Pressure Cook", text: "Cancel Sauté. Pour in {stock} rich chicken stock. Return the chicken and bacon, distributing evenly. Rest {potatoes} potato chunks, {thyme} thyme sprigs, and {bay} bay leaves on top to steam gently. Lock lid, set valve to Sealing, and cook on High Pressure for 13 mins." },
+          { title: "Natural Release & Finish", text: "Allow a 10-minute NPR, then quick-release remaining steam. Discard bay leaves and thyme stems. Stir in {dijon} Dijon mustard OFF the heat to brighten and emulsify the sauce. For a thicker gravy, select Sauté (Medium), stir in the {cornflour} cornflour slurry (with equal cold water), and simmer 2–3 mins until glossy." }
+        ],
+        notes: "Holding total liquid at 400 ml (200 ml dry white wine + 200 ml stock) keeps the sauce concentrated under sealed pressure without turning watery. At 0.5x in a 6-quart pot, both liquids floor at 125 ml each (250 ml total) so the pot reaches pressure cleanly."
+      },
+      {
+        id: "korean-gochujang-bean-stew",
+        title: "Korean Gochujang & Sesame Chicken & Bean Stew",
+        subtitle: "Calibrated fermented umami braise (no potatoes) with skinless bone-in chicken thighs",
+        type: "pressure",
+        badge: "Pressure Cooker",
+        specs: ["Prep: 15m", "High Pressure: 12m", "Release: 10m NPR", "Base: 1.1 kg chicken"],
+        sixQuartMax: 2,
+        sixQuartTightAt: 2,
+        sixQuartNote: "At 2x (2.2 kg chicken + 8 tins beans + veg + 375 ml stock), a 6-quart pot fills very close to the 2/3 MAX line—skip the optional pepper/courgette (or drop 1–2 tins of beans) if contents near the line.",
+        ingredients: [
+          { key: "chicken", amount: 1.1, unit: "kg", name: "Skinless, bone-in chicken thighs (2.2 kg at 2x)" },
+          { key: "stock", amount: 300, unit: "ml", name: "Rich chicken stock (low-sodium recommended)", pressureLiquid: true, minAmount: 250 },
+          { key: "gochujang", amount: 4.5, unit: "tbsp", name: "Gochujang paste (sauce base)" },
+          { key: "gochujang_mar", amount: 1, unit: "tsp", name: "Gochujang paste (chicken marinade)" },
+          { key: "doenjang", amount: 1, unit: "tbsp", name: "Doenjang (or white/red miso paste)" },
+          { key: "gochugaru", amount: 1, unit: "tbsp", name: "Gochugaru (Korean chilli flakes)" },
+          { key: "soy", amount: 3, unit: "tbsp", name: "Soy sauce (sauce base—pressure-calibrated)", pressureLiquid: true },
+          { key: "soy_mar", amount: 1, unit: "tbsp", name: "Soy sauce (chicken marinade—pressure-calibrated)", pressureLiquid: true },
+          { key: "garlic", amount: 6, unit: "cloves", name: "Garlic, minced" },
+          { key: "ginger", amount: 1.5, unit: "tbsp", name: "Fresh ginger, grated" },
+          { key: "onion", amount: 1, unit: "large", name: "Onion, sliced or diced" },
+          { key: "carrots", amount: 2, unit: "medium", name: "Carrots, chunky rounds" },
+          { key: "pepper_veg", amount: 1, unit: "medium", name: "Red bell pepper or courgette, chopped (optional)" },
+          { key: "scallions", amount: 1, unit: "bunch", name: "Spring onions, sliced (off-heat garnish)" },
+          { key: "chickpeas", amount: 2, unit: "cans", name: "Chickpeas (400 g each), drained" },
+          { key: "butter_beans", amount: 1, unit: "can", name: "Butter or cannellini beans (400 g), drained" },
+          { key: "kidney_beans", amount: 1, unit: "can", name: "Kidney or black beans (400 g), drained" },
+          { key: "rice_vinegar", amount: 1.5, unit: "tbsp", name: "Rice vinegar (off-heat finish)" },
+          { key: "sesame_oil", amount: 2, unit: "tsp", name: "Toasted sesame oil (off-heat finish)" }
+        ],
+        steps: [
+          { title: "Marinate & Sear Chicken (6m)", text: "Toss {chicken} skinless, bone-in chicken thighs with {soy_mar} soy sauce and {gochujang_mar} gochujang. Sear on Sauté (High) for 6 mins until browned to build a Maillard fond." },
+          { title: "Soften Veg & Bloom Pastes", text: "Add {onion} onion and {carrots} carrots; sauté 3–4 mins until slightly softened. Add {garlic} minced garlic, {ginger} grated ginger, {gochujang} gochujang, {doenjang} doenjang, and {gochugaru} gochugaru. Stir 2 mins until deeply fragrant." },
+          { title: "Pressure Cook (12m)", text: "Deglaze thoroughly with {stock} chicken stock and {soy} soy sauce, scraping all fond off the base. Nest the chicken down and add {chickpeas} chickpeas, {butter_beans} butter/cannellini beans, {kidney_beans} kidney/black beans, and optional {pepper_veg} bell pepper/courgette on top (avoid pushing thick gochujang flat against the bare bottom). High Pressure for 12 mins with a 10-minute NPR." },
+          { title: "Bright Off-Heat Finish", text: "Once depressurised, taste before adding extra salt/soy (mash a spoonful of butter beans against the pot wall if you want thicker body). Stir in {rice_vinegar} rice vinegar, {sesame_oil} toasted sesame oil, and {scallions} sliced spring onions OFF the heat to restore crisp acidity and freshness." }
+        ],
+        notes: "Liquid & salt calibration (tuned from real 6-quart cooking, overriding the doc's older 600 ml / 4 tbsp draft): Stock starts at 300 ml (floors at 250 ml at 0.5x so sugary gochujang won't scorch) and caps at 375 ml at 2x so the stew stays rich instead of soupy. Soy sauce is capped at 1.15x–1.25x in both sauce and marinade so concentrated liquid doesn't oversalt. Doenjang swaps: 1 tbsp white/red miso paste, OR 1 tsp Marmite + 1 tsp tomato purée, OR 1 crumbled stock cube. Gochugaru swaps: 2 tsp sweet/smoked paprika + ½–1 tsp chilli flakes, OR 2 tsp Kashmiri chilli + ¼ tsp cayenne, OR +1 extra tbsp gochujang."
       },
       {
         id: "char-siu-pork-pc",
         title: "Pressure Cooker Braised Char Siu Pork",
-        subtitle: "Sweet, savoury Cantonese BBQ pork belly or shoulder",
+        subtitle: "Sweet, savoury Cantonese BBQ pork belly or shoulder with reduced sticky glaze (HTML bonus)",
         type: "pressure",
         badge: "Pressure Cooker",
-        specs: ["Prep: 10m", "High Pressure: 35m", "Natural Release: 10m"],
+        specs: ["Prep: 10m", "High Pressure: 35m", "Release: 10m NPR", "Glaze: 5–8m Sauté"],
+        sixQuartMax: 2,
+        sixQuartNote: "At 2x (2 kg pork), reduce the sauce in a wide sauté pass after removing meat so the glaze thickens quickly without scorching honey.",
         ingredients: [
-          { amount: 1, unit: "kg", name: "Pork shoulder or belly, large chunks" },
-          { amount: 3, unit: "tbsp", name: "Hoisin sauce" },
-          { amount: 2, unit: "tbsp", name: "Honey" },
-          { amount: 3, unit: "tbsp", name: "Soy sauce" },
-          { amount: 1, unit: "tsp", name: "Chinese five-spice powder" },
-          { amount: 200, unit: "ml", name: "Chicken stock or water", pressureLiquid: true }
+          { key: "pork", amount: 1, unit: "kg", name: "Pork shoulder or belly, large chunks" },
+          { key: "oil", amount: 1, unit: "tbsp", name: "Neutral cooking oil (optional, for searing)" },
+          { key: "hoisin", amount: 3, unit: "tbsp", name: "Hoisin sauce" },
+          { key: "honey", amount: 2, unit: "tbsp", name: "Honey" },
+          { key: "soy", amount: 3, unit: "tbsp", name: "Soy sauce", pressureLiquid: true },
+          { key: "fivespice", amount: 1, unit: "tsp", name: "Chinese five-spice powder" },
+          { key: "garlic", amount: 3, unit: "cloves", name: "Garlic, minced" },
+          { key: "ginger", amount: 1, unit: "tbsp", name: "Fresh ginger, grated" },
+          { key: "stock", amount: 200, unit: "ml", name: "Chicken stock or water", pressureLiquid: true, minAmount: 200 }
         ],
         steps: [
-          { title: "Marinate & Pressure Cook", text: "Toss 1 kg pork with 3 tbsp hoisin, 2 tbsp honey, 3 tbsp soy sauce, and 1 tsp five-spice. Add 200ml stock/water and cook High Pressure for 35 minutes." },
-          { title: "Glaze", text: "Reduce the cooking liquid on Sauté (High) until thick and sticky, then toss the pork back in." }
+          { title: "Marinate Pork", text: "Toss {pork} pork with {hoisin} hoisin sauce, {honey} honey, {soy} soy sauce, {fivespice} five-spice powder, {garlic} minced garlic, and {ginger} grated ginger. Rest 30 mins (or chill up to 4 hrs)." },
+          { title: "Optional Sear & Deglaze", text: "Shake excess sugary glaze off the pork and reserve. If searing, heat {oil} oil on Sauté (High) and brown pork quickly (2–3 mins per side), then remove. Deglaze the pot thoroughly with {stock} chicken stock or water, scraping up all browned bits." },
+          { title: "Pressure Cook", text: "Return the pork and reserved marinade. Lock lid, set valve to Sealing, and cook on High Pressure for 35 mins with a 10-minute NPR." },
+          { title: "Reduce & Glaze", text: "Lift pork onto a plate and skim excess fat off the liquid. Simmer the sauce uncovered on Sauté (High) for 5–8 mins until thick and sticky, watching closely so the honey doesn't burn, then toss the pork back in to coat." }
         ],
-        notes: "Keep added stock capped at 2x so the glaze reduces in minutes."
+        notes: "Not in the main Google Doc (kept from your HTML cookbook). Stock holds at a 200 ml floor at 0.5x (alongside ~50 ml sauce ingredients) so your 6-quart pot reaches pressure cleanly, and caps at 250 ml at 2x so the glaze reduces fast."
       },
       {
         id: "soya-bhuna-pc",
-        title: "Pressure Cooker Soya Bhuna Masala",
-        subtitle: "Rich, dry-spiced tomato & onion curry with soya chunks",
+        title: "Dhaba-Style Soya Bhuna Masala",
+        subtitle: "Ghee-seared soya chunks pressure-braised in caramelised red onion, tomato & kasuri methi gravy",
         type: "pressure",
         badge: "Pressure Cooker",
-        specs: ["Prep: 10m", "High Pressure: 8m", "Natural Release: 10m"],
+        specs: ["Yield: 4", "Prep: 15m", "High Pressure: 6m", "Release: 10m NPR", "Finish: 2–3m Sauté"],
+        sixQuartMax: 2,
+        sixQuartNote: "Pre-boiled & squeezed soya chunks absorb liquid cleanly—2x (400 g dry chunks) fits safely below the 2/3 MAX line in a 6-quart cooker.",
         ingredients: [
-          { amount: 200, unit: "g", name: "Dry soya chunks, soaked & squeezed" },
-          { amount: 1, unit: "can", name: "Chopped tomatoes (400g)" },
-          { amount: 250, unit: "ml", name: "Water or veg stock", pressureLiquid: true },
-          { amount: 2, unit: "tbsp", name: "Curry powder or garam masala" },
-          { amount: 1, unit: "tbsp", name: "Ginger-garlic paste" },
-          { amount: 1, unit: "tsp", name: "Turmeric" }
+          { key: "chunks", amount: 200, unit: "g", name: "Dry soya chunks" },
+          { key: "boil_spices", amount: 1, unit: "set", name: "Boiling-water aromatics: 1.5 L water + 1 tsp salt, 1 black cardamom, 1 bay leaf", fixed: true },
+          { key: "ghee", amount: 3, unit: "tbsp", name: "Ghee, divided (⅓ for searing chunks, ⅔ for sauce base)" },
+          { key: "cumin_seed", amount: 1, unit: "tsp", name: "Cumin seeds" },
+          { key: "cinnamon", amount: 1, unit: "whole", name: "Cinnamon stick (5 cm)" },
+          { key: "cardamom", amount: 4, unit: "pods", name: "Green cardamom pods" },
+          { key: "cloves", amount: 4, unit: "whole", name: "Whole cloves" },
+          { key: "onions", amount: 400, unit: "g", name: "Red onions (3 large), very finely diced" },
+          { key: "gg_paste", amount: 2, unit: "tbsp", name: "Ginger-garlic paste" },
+          { key: "chillies", amount: 2, unit: "whole", name: "Green bird's-eye chillies, slit" },
+          { key: "coriander_pwd", amount: 1.5, unit: "tbsp", name: "Ground coriander" },
+          { key: "cumin_pwd", amount: 1, unit: "tsp", name: "Cumin powder" },
+          { key: "kashmiri", amount: 1.5, unit: "tsp", name: "Kashmiri chilli powder (divided: ⅓ searing, ⅔ sauce)" },
+          { key: "turmeric", amount: 1, unit: "tsp", name: "Turmeric powder (divided: ½ searing, ½ sauce)" },
+          { key: "tomato", amount: 200, unit: "g", name: "Passata (or 3 medium ripe tomatoes, puréed smooth)" },
+          { key: "yoghurt", amount: 4, unit: "tbsp", name: "Plain natural whole-milk yoghurt (whisked smooth at room temp)" },
+          { key: "stock", amount: 200, unit: "ml", name: "Rich vegetable or chicken stock", pressureLiquid: true, minAmount: 150 },
+          { key: "salt", amount: 1, unit: "tsp", name: "Fine sea salt (plus a pinch for searing)" },
+          { key: "kasuri", amount: 1, unit: "tbsp", name: "Kasuri methi (dried fenugreek leaves), crushed" },
+          { key: "garam", amount: 1, unit: "tsp", name: "Garam masala" },
+          { key: "fresh_coriander", amount: 2, unit: "tbsp", name: "Fresh coriander, chopped (garnish)" }
         ],
         steps: [
-          { title: "Bloom Masala", text: "Cook 1 tbsp ginger-garlic paste, 2 tbsp curry powder, and 1 tsp turmeric with the tomatoes for 4 minutes." },
-          { title: "Pressure Cook", text: "Add 200g soaked soya chunks and 250ml water/stock. High Pressure for 8 minutes, 10-minute Natural Release." }
+          { title: "Purge Chunks & Sear", text: "Boil {chunks} dry soya chunks in enough salted water (1.5 L at 1x) with the black cardamom and bay leaf for 5–6 mins. Drain, rinse under cold water, and squeeze firmly by hand to expel bitter water. Heat a third of the {ghee} ghee (1 tbsp at 1x) on Sauté (High). Fry chunks with a third of the {kashmiri} Kashmiri chilli, half of the {turmeric} turmeric, and a pinch of salt for 4–5 mins until golden. Remove." },
+          { title: "Caramelise & Bloom", text: "Add the remaining ghee to the pot. Sizzle {cumin_seed} cumin seeds, {cinnamon} cinnamon stick, {cardamom} green cardamom pods, and {cloves} cloves for 30 seconds. Add {onions} finely diced red onions and {salt} fine sea salt; cook on Sauté (Medium) 8–10 mins until deeply brown. Stir in {gg_paste} ginger-garlic paste and {chillies} slit chillies for 1 min, then {coriander_pwd} ground coriander, {cumin_pwd} cumin powder, and remaining Kashmiri chilli and turmeric for 30 seconds." },
+          { title: "Sauce Base", text: "Add {tomato} passata/puréed tomatoes and cook 3–4 mins until oil separates. Turn pot OFF and pause 60–90 seconds so it drops off a rolling boil, then whisk in {yoghurt} room-temp yoghurt 1 tbsp at a time to prevent curdling. Pour in {stock} stock and scrape the base completely clean." },
+          { title: "Pressure Cook & Bhuna Finish", text: "Fold in the seared soya chunks. Cook on High Pressure for 6 mins, followed by a 10-minute NPR. Open lid, select Sauté (Low), and stir in {kasuri} crushed kasuri methi and {garam} garam masala. Simmer 2–3 mins until gravy clings tightly. Garnish with {fresh_coriander} chopped fresh coriander." }
         ],
-        notes: "Squeeze soaked soya chunks thoroughly before cooking so they absorb the spiced bhuna gravy."
+        notes: "Searing chunks in ghee seals pores for a meaty, chewy bite instead of a spongy texture, while kasuri methi delivers authentic restaurant-style sotolon aroma. At 0.5x in a 6-quart pot, stock floors at 150 ml (alongside 100 g passata = ~250 ml moisture) so pressure builds safely without drying out. Serve with warm garlic butter naan or tandoori roti."
       },
       {
-        id: "korean-gochujang-bean-stew",
-        title: "Korean Gochujang & Sesame Chicken, Bean & Potato Stew",
-        subtitle: "Bold fermented umami braise with skinless bone-in chicken thighs — 6-Quart 2x safe",
-        type: "pressure",
-        badge: "Pressure Cooker",
-        specs: ["Prep: 15m", "High Pressure: 12m", "Base: 1.1 kg chicken"],
+        id: "rice-and-peas-stovetop",
+        title: "Authentic Jamaican Rice and Peas (Stovetop — 350g Rice)",
+        subtitle: "Coconut-infused rice & kidney beans adapted for stovetop evaporation with ground spices",
+        type: "stovetop",
+        badge: "Stovetop",
+        specs: ["Yield: 2–4", "Prep: 10m", "Simmer: 18–20m", "Steam Rest: 10m"],
         ingredients: [
-          { amount: 1.1, unit: "kg", name: "Skinless, bone-in chicken thighs (2.2 kg at 2x)" },
-          { amount: 600, unit: "ml", name: "Rich chicken stock", pressureLiquid: true },
-          { amount: 4.5, unit: "tbsp", name: "Gochujang paste (plus 1 tsp for chicken marinade)" },
-          { amount: 1, unit: "tbsp", name: "Doenjang (or white/red miso paste)" },
-          { amount: 1, unit: "tbsp", name: "Gochugaru (Korean chilli flakes)" },
-          { amount: 4, unit: "tbsp", name: "Soy sauce (plus 1 tbsp for chicken marinade)" },
-          { amount: 6, unit: "cloves", name: "Garlic, minced" },
-          { amount: 1.5, unit: "tbsp", name: "Fresh ginger, grated" },
-          { amount: 1, unit: "large", name: "Onion, sliced or diced" },
-          { amount: 2, unit: "medium", name: "Carrots, chunky rounds" },
-          { amount: 1, unit: "medium", name: "Red bell pepper or courgette, chopped (optional)" },
-          { amount: 1, unit: "bunch", name: "Spring onions, sliced (off-heat garnish)" },
-          { amount: 2, unit: "can", name: "Chickpeas (400g), drained" },
-          { amount: 1, unit: "can", name: "Butter or cannellini beans (400g), drained" },
-          { amount: 1, unit: "can", name: "Kidney or black beans (400g), drained" },
-          { amount: 300, unit: "g", name: "Potatoes, cubed (optional)" },
-          { amount: 1.5, unit: "tbsp", name: "Rice vinegar (off-heat finish)" },
-          { amount: 2, unit: "tsp", name: "Toasted sesame oil (off-heat finish)" }
+          { key: "rice", amount: 350, unit: "g", name: "Long-grain rice, rinsed well until water runs mostly clear" },
+          { key: "coco", amount: 400, unit: "ml", name: "Full-fat coconut milk (1 standard tin)" },
+          { key: "water", amount: 245, unit: "ml", name: "Water + reserved kidney bean liquid combined (230–255 ml range at 1x)" },
+          { key: "beans", amount: 1, unit: "can", name: "Red kidney beans (400 g), drained (liquid reserved above)" },
+          { key: "allspice", amount: 0.75, unit: "tsp", name: "Ground allspice (pimento)" },
+          { key: "thyme", amount: 1, unit: "tsp", name: "Dried thyme" },
+          { key: "garlic_gran", amount: 0.5, unit: "tsp", name: "Garlic granules (or garlic powder)" },
+          { key: "ginger", amount: 0.5, unit: "tsp", name: "Ground ginger" },
+          { key: "onion_pwd", amount: 0.5, unit: "tsp", name: "Onion powder" },
+          { key: "salt", amount: 0.75, unit: "tsp", name: "Fine sea salt (to taste, ½–1 tsp)" },
+          { key: "pepper", amount: 0.5, unit: "tsp", name: "Ground black pepper (¼–½ tsp)" },
+          { key: "scotch_pwd", amount: 0.25, unit: "tsp", name: "Scotch bonnet chilli powder or flakes (¼–½ tsp; or 1 whole uncut pepper, optional)" },
+          { key: "butter", amount: 1, unit: "tbsp", name: "Unsalted butter or coconut oil (optional, for richness)" }
         ],
         steps: [
-          { title: "Marinate & Sear Chicken (6m)", text: "Toss 1.1 kg skinless, bone-in chicken thighs with 1 tbsp soy sauce and 1 tsp gochujang. Sear on Sauté (High) for 6 minutes until browned to build a Maillard fond." },
-          { title: "Soften Veg & Bloom Pastes", text: "Add the onion and carrots and sauté for 3–4 minutes until slightly softened. Add 6 cloves garlic, 1.5 tbsp ginger, 4.5 tbsp gochujang, 1 tbsp doenjang, and 1 tbsp gochugaru. Stir for 2 minutes until deeply fragrant." },
-          { title: "Pressure Cook (12m)", text: "Deglaze with 600ml chicken stock and 4 tbsp soy sauce. Add 2 cans chickpeas, 1 can butter beans, 1 can kidney beans, optional pepper/courgette, and optional 300g potatoes. High Pressure for 12 minutes with a 10-minute Natural Release." },
-          { title: "Bright Off-Heat Finish", text: "Once depressurised, stir in 1.5 tbsp rice vinegar, 2 tsp toasted sesame oil, and the sliced spring onions off the heat to restore crisp acidity and freshness." }
+          { title: "Rinse Rice & Measure Liquid", text: "Rinse {rice} long-grain rice thoroughly in cold water until mostly clear, then drain well. Drain {beans} kidney beans into a measuring jug and top up with water to reach {water} combined liquid (230–255 ml range at 1x). Set drained beans aside." },
+          { title: "Build the Seasoned Base", text: "Pour {coco} coconut milk and the {water} bean liquid/water mix into a heavy-bottomed saucepan with a tight-fitting lid. Whisk in {allspice} ground allspice, {thyme} dried thyme, {garlic_gran} garlic granules, {ginger} ground ginger, {onion_pwd} onion powder, {salt} fine sea salt, {pepper} black pepper, and optional {scotch_pwd} chilli powder (or float a whole uncut Scotch bonnet pepper on top)." },
+          { title: "Bring to a Gentle Boil", text: "Place over medium-high heat and bring the liquid to a gentle boil so the ground spices hydrate and infuse evenly." },
+          { title: "Add Rice & Drained Kidney Beans", text: "Stir in the rinsed rice and the drained red kidney beans (plus optional {butter} butter or coconut oil). Give everything one careful stir so the rice and beans are evenly distributed. Adding the beans right before dropping the heat lets them warm through and absorb the coconut-allspice flavour without turning mushy in a rolling boil." },
+          { title: "Cover & Simmer Low", text: "Immediately turn the heat down to the lowest setting, cover tightly with the lid, and simmer undisturbed for 18–20 mins until the liquid is absorbed and the rice is tender. Do not lift the lid or stir during simmering." },
+          { title: "Steam Rest (Off Heat)", text: "Turn off the heat and leave the pot covered for 10 mins so the residual steam finishes setting the grains evenly." },
+          { title: "Fluff & Serve", text: "Remove the lid (and discard the whole Scotch bonnet pepper without bursting it, if used). Gently fluff the rice and beans from the bottom up with a fork to avoid splitting the bean skins." }
         ],
-        notes: "6-Quart 2x safe: Dropping beans to 4 tins (8 tins at 2x), keeping veg moderate (1 onion, 2 carrots, optional 1 pepper/courgette), and marking potatoes optional (300g) keeps a full 2.2 kg chicken batch safely below the 2/3 MAX line. Doenjang swaps: 1 tbsp white/red miso paste, OR 1 tsp Marmite + 1 tsp tomato purée, OR 1 crumbled stock cube. Gochugaru swaps: 2 tsp sweet/smoked paprika + ½–1 tsp crushed red chilli flakes, OR 2 tsp Kashmiri chilli + ¼ tsp cayenne, OR +1 extra tbsp gochujang."
+        notes: "Using ground allspice, garlic granules, ginger, and onion powder disperses flavour evenly throughout the grains without scorching or raw garlic sharpness. Keeping the tin liquid inside the 230–255 ml total ensures the right stovetop hydration ratio while using one full 400 ml tin of coconut milk."
+      },
+      {
+        id: "marinade-greek-lemon",
+        title: "Greek Lemon, Garlic & Oregano Marinade (1.1 kg Pack)",
+        subtitle: "Bright, savoury & herb-encrusted emulsion — 5 hour acid ceiling",
+        type: "marinade",
+        badge: "Marinade",
+        specs: ["Marinate: 2–4h", "Acid Ceiling: 5h max", "Roast: 200°C Fan", "Base: 1.1 kg chicken"],
+        ingredients: [
+          { key: "chicken", amount: 1.1, unit: "kg", name: "Bone-in, skin-on chicken (4 whole legs OR 6–7 thighs; 2.2 kg at 2x)" },
+          { key: "oil", amount: 60, unit: "ml", name: "Extra virgin olive oil (4 tbsp)" },
+          { key: "lemon", amount: 2.5, unit: "tbsp", name: "Lemon juice (fresh or bottled)" },
+          { key: "garlic", amount: 5, unit: "cloves", name: "Garlic, crushed" },
+          { key: "oregano", amount: 1.5, unit: "tbsp", name: "Dried oregano" },
+          { key: "coriander", amount: 1, unit: "tsp", name: "Ground coriander" },
+          { key: "paprika", amount: 1, unit: "tsp", name: "Paprika" },
+          { key: "salt", amount: 1.5, unit: "tsp", name: "Coarse salt" },
+          { key: "pepper", amount: 1, unit: "tsp", name: "Black pepper" }
+        ],
+        steps: [
+          { title: "Emulsify", text: "Whisk {oil} olive oil, {lemon} lemon juice, {garlic} crushed garlic, {oregano} dried oregano, {coriander} coriander, {paprika} paprika, {salt} coarse salt, and {pepper} black pepper vigorously into an opaque emulsion." },
+          { title: "Apply & Marinate", text: "Prep {chicken} chicken (slash legs 2–3× to the bone; snip curled thigh skin flaps). Rub marinade deeply into diagonal slashes and under skin pockets. Chill 2–4 hours (5 hours maximum so acid does not turn skin mushy)." },
+          { title: "Rack Prep & Roast", text: "Pull skin taut over the meat before placing skin-side up on an elevated wire rack over a foil-lined sheet. Roast at 200°C Fan for 35–40 mins (thighs) or 40–45 mins (legs) to 77°C–82°C internal. Rest 5 mins uncovered." }
+        ],
+        notes: "Whisking free citric acid into lipids creates an emulsion that suspends fat-soluble oregano oils directly against the meat. Pair with Greek horiatiki salad, roast potatoes, or tzatziki."
+      },
+      {
+        id: "marinade-jerk",
+        title: "Jamaican Jerk Seasoning Paste (1.1 kg Pack)",
+        subtitle: "Smoky, fiery allspice, Scotch bonnet & thyme paste — smooth evenly for char control",
+        type: "marinade",
+        badge: "Marinade",
+        specs: ["Marinate: 4–12h", "Best: Overnight", "Roast: 200°C Fan", "Base: 1.1 kg chicken"],
+        ingredients: [
+          { key: "chicken", amount: 1.1, unit: "kg", name: "Bone-in, skin-on chicken (4 whole legs OR 6–7 thighs; 2.2 kg at 2x)" },
+          { key: "scallions", amount: 3, unit: "whole", name: "Spring onions, roughly chopped" },
+          { key: "scotch", amount: 1, unit: "whole", name: "Scotch bonnet chillies (1–2 per 1.1 kg; deseed for milder heat)" },
+          { key: "garlic", amount: 4, unit: "cloves", name: "Garlic" },
+          { key: "ginger", amount: 15, unit: "g", name: "Fresh ginger" },
+          { key: "dark_soy", amount: 2, unit: "tbsp", name: "Dark soy sauce" },
+          { key: "oil", amount: 1, unit: "tbsp", name: "Neutral cooking oil" },
+          { key: "sugar", amount: 1, unit: "tbsp", name: "Dark brown sugar" },
+          { key: "lime", amount: 1, unit: "whole", name: "Lime (juice of)" },
+          { key: "allspice", amount: 1, unit: "tbsp", name: "Ground allspice (pimento)" },
+          { key: "thyme", amount: 1, unit: "tsp", name: "Dried thyme" },
+          { key: "salt", amount: 1, unit: "tsp", name: "Fine salt" }
+        ],
+        steps: [
+          { title: "Blitz Paste", text: "Blend {scallions} spring onions, {scotch} Scotch bonnet chillies (add a second for full authentic fire), {garlic} cloves garlic, {ginger} fresh ginger, {dark_soy} dark soy, {oil} oil, {sugar} dark brown sugar, juice of {lime} lime(s), {allspice} ground allspice, {thyme} dried thyme, and {salt} salt in a food processor into a thick, fragrant paste." },
+          { title: "Apply & Smooth", text: "Prep {chicken} chicken (slash legs to the bone; snip curled thigh skin flaps). Slather generously across meat, working under skin pockets. Spread the top layer smooth with no thick clumps so brown sugar won't scorch under convection heat." },
+          { title: "Marinate & Roast", text: "Chill 4–12 hours (overnight for best result). Roast skin-side up on an elevated wire rack over a foil-lined sheet at 200°C Fan for 35–40 mins (thighs) or 40–45 mins (legs) to 77°C–82°C internal. Rest 5 mins uncovered." }
+        ],
+        notes: "Eugenol from allspice mimics wood-fire smoking, while dark brown sugar accelerates Maillard browning. Pairs directly with either Stovetop or Pressure Cooker Rice and Peas."
+      },
+      {
+        id: "marinade-honey-mustard",
+        title: "Smoky Honey Mustard & Garlic Marinade (1.1 kg Pack)",
+        subtitle: "Sticky amber-lacquered glaze — mandatory reserve 2 tbsp rule before coating",
+        type: "marinade",
+        badge: "Marinade",
+        specs: ["Marinate: 2–6h", "Glaze: Final 8m", "Roast: 200°C Fan", "Base: 1.1 kg chicken"],
+        ingredients: [
+          { key: "chicken", amount: 1.1, unit: "kg", name: "Bone-in, skin-on chicken (4 whole legs OR 6–7 thighs; 2.2 kg at 2x)" },
+          { key: "wholegrain", amount: 2, unit: "tbsp", name: "Wholegrain mustard" },
+          { key: "dijon", amount: 1, unit: "tbsp", name: "Smooth Dijon mustard" },
+          { key: "honey", amount: 2.5, unit: "tbsp", name: "Runny honey" },
+          { key: "oil", amount: 2, unit: "tbsp", name: "Olive oil" },
+          { key: "vinegar", amount: 1, unit: "tbsp", name: "Apple cider vinegar" },
+          { key: "garlic", amount: 4, unit: "cloves", name: "Garlic, minced" },
+          { key: "paprika", amount: 1.5, unit: "tsp", name: "Smoked paprika" },
+          { key: "salt", amount: 1.5, unit: "tsp", name: "Coarse salt" },
+          { key: "pepper", amount: 1, unit: "tsp", name: "Black pepper" },
+          { key: "reserve", amount: 2, unit: "tbsp", name: "Clean marinade set aside for glazing (pulled from mixed batch above)", fixed: false }
+        ],
+        steps: [
+          { title: "Combine & Reserve (Mandatory)", text: "Whisk {wholegrain} wholegrain mustard, {dijon} Dijon, {honey} runny honey, {oil} olive oil, {vinegar} apple cider vinegar, {garlic} minced garlic, {paprika} smoked paprika, {salt} salt, and {pepper} pepper until smooth. Immediately set aside {reserve} clean marinade in a small cup for glazing." },
+          { title: "Coat & Marinate", text: "Prep {chicken} chicken (slash legs 2–3× to the bone; snip curled thigh skin flaps). Coat in the remaining marinade and chill 2–6 hours." },
+          { title: "Roast & Glaze", text: "Roast skin-side up on an elevated wire rack over a foil-lined sheet at 200°C Fan. At minute 32 (thighs) or 35 (legs), brush the reserved glaze generously over the skin and bake 6–8 mins until bubbly and 77°C–82°C internal. Rest 5 mins uncovered." }
+        ],
+        notes: "Mustards provide natural mucilage emulsifiers keeping the oil, honey, and cider vinegar bound into an even amber glaze. Never reuse marinade that has touched raw chicken for the final baste."
       },
       {
         id: "marinade-tandoori",
-        title: "Tandoori Chicken Marinade (1.1 kg Pack)",
-        subtitle: "Smoky Kashmiri chilli, yogurt & garam masala — scales to 2.2 kg",
+        title: "Tandoori Spiced Yoghurt Marinade (1.1 kg Pack)",
+        subtitle: "Gentle lactic tenderisation & blistered char spots — wipe excess yoghurt off skin before roasting",
         type: "marinade",
         badge: "Marinade",
-        specs: ["Marinate: 4–24h", "Roast: 200°C", "Base: 1.1 kg chicken"],
+        specs: ["Marinate: 4–16h", "Best: Overnight (Legs)", "Roast: 200°C Fan", "Base: 1.1 kg chicken"],
         ingredients: [
-          { amount: 1.1, unit: "kg", name: "Bone-in, skin-on chicken (2.2 kg at 2x)" },
-          { amount: 150, unit: "g", name: "Greek yogurt" },
-          { amount: 2, unit: "tbsp", name: "Kashmiri chilli powder" },
-          { amount: 1.5, unit: "tbsp", name: "Garam masala" },
-          { amount: 2, unit: "tbsp", name: "Ginger-garlic paste" },
-          { amount: 2, unit: "tbsp", name: "Lemon juice" }
+          { key: "chicken", amount: 1.1, unit: "kg", name: "Bone-in, skin-on chicken (4 whole legs OR 6–7 thighs; 2.2 kg at 2x)" },
+          { key: "yoghurt", amount: 125, unit: "g", name: "Greek yoghurt (120–130 g range)" },
+          { key: "gg_paste", amount: 1.5, unit: "tbsp", name: "Ginger-garlic paste" },
+          { key: "oil", amount: 1, unit: "tbsp", name: "Neutral cooking oil" },
+          { key: "lemon", amount: 0.5, unit: "whole", name: "Lemon (juice of)" },
+          { key: "kashmiri", amount: 1, unit: "tbsp", name: "Kashmiri chilli powder" },
+          { key: "cumin", amount: 1.5, unit: "tsp", name: "Ground cumin" },
+          { key: "coriander", amount: 1.5, unit: "tsp", name: "Ground coriander" },
+          { key: "garam", amount: 1, unit: "tsp", name: "Garam masala" },
+          { key: "turmeric", amount: 0.5, unit: "tsp", name: "Ground turmeric" },
+          { key: "salt", amount: 1.5, unit: "tsp", name: "Fine salt" }
         ],
         steps: [
-          { title: "Mix & Score Chicken", text: "Slash 1.1 kg chicken deeply to the bone. Whisk 150g yogurt, 2 tbsp Kashmiri chilli, 1.5 tbsp garam masala, 2 tbsp ginger-garlic paste, and 2 tbsp lemon juice." },
-          { title: "Marinate & Roast", text: "Coat thoroughly and chill 4–24 hours. Roast at 200°C until charred at the edges." }
+          { title: "Whisk Marinade", text: "Mix {yoghurt} Greek yoghurt, {gg_paste} ginger-garlic paste, {oil} oil, juice of {lemon} lemon(s), {kashmiri} Kashmiri chilli, {cumin} cumin, {coriander} coriander, {garam} garam masala, {turmeric} turmeric, and {salt} salt until completely uniform." },
+          { title: "Apply & Marinate", text: "Prep {chicken} chicken (deep slashes to the bone for legs). Massage yoghurt marinade thoroughly into slashes and skin pockets. Chill 4–16 hours (overnight for whole legs)." },
+          { title: "Wipe Skin & Roast", text: "Right before roasting, lightly swipe thick excess yoghurt off the top skin with your fingers so the skin renders crisp and blistered instead of steaming. Roast skin-side up on an elevated wire rack at 200°C Fan for 35–40 mins (thighs) or 40–45 mins (legs) to 77°C–82°C internal. Rest 5 mins uncovered." }
         ],
-        notes: "Calibrated specifically for your 1.1 kg bone-in chicken packs."
+        notes: "Yoghurt fat dissolves fat-soluble spice pigments, driving flavour deep into scored joints while gentle lactic acid tenderises meat without making it mushy."
+      },
+      {
+        id: "marinade-peri-peri",
+        title: "Portuguese Peri-Peri Marinade (1.1 kg Pack)",
+        subtitle: "Fiery, tart citrus & hydrated garlic granules — 4 hour acid ceiling",
+        type: "marinade",
+        badge: "Marinade",
+        specs: ["Marinate: 1.5–3h", "Acid Ceiling: 4h max", "Roast: 200°C Fan", "Base: 1.1 kg chicken"],
+        ingredients: [
+          { key: "chicken", amount: 1.1, unit: "kg", name: "Bone-in, skin-on chicken (4 whole legs OR 6–7 thighs; 2.2 kg at 2x)" },
+          { key: "oil", amount: 3, unit: "tbsp", name: "Olive oil" },
+          { key: "vinegar", amount: 2, unit: "tbsp", name: "Red wine vinegar" },
+          { key: "lemon", amount: 1, unit: "whole", name: "Lemon (juice & finely grated zest)" },
+          { key: "paprika", amount: 1, unit: "tbsp", name: "Smoked paprika" },
+          { key: "garlic_gran", amount: 1, unit: "tsp", name: "Garlic granules (prevents scorching)" },
+          { key: "chilli", amount: 1, unit: "tsp", name: "Hot chilli powder" },
+          { key: "oregano", amount: 1, unit: "tsp", name: "Dried oregano" },
+          { key: "bay", amount: 1, unit: "whole", name: "Dried bay leaf, bruised/crushed" },
+          { key: "salt", amount: 1.5, unit: "tsp", name: "Coarse salt" },
+          { key: "pepper", amount: 1.5, unit: "tsp", name: "Black pepper" }
+        ],
+        steps: [
+          { title: "Emulsify & Dissolve", text: "Whisk {oil} olive oil, {vinegar} red wine vinegar, juice and zest of {lemon} lemon(s), {paprika} smoked paprika, {garlic_gran} garlic granules, {chilli} hot chilli powder, {oregano} dried oregano, {bay} bruised bay leaf, {salt} coarse salt, and {pepper} black pepper vigorously until the granules dissolve into an emulsified dressing." },
+          { title: "Apply & Marinate", text: "Prep {chicken} chicken (slash deep bone cuts on legs; snip curled thigh skin flaps). Rub marinade deeply into cuts and chill 1.5–3 hours (4 hours maximum acid ceiling)." },
+          { title: "Shake Off & Roast", text: "Shake off excess dripping liquid prior to placing skin-side up on an elevated wire rack over a foil-lined sheet. Roast at 200°C Fan for 35–40 mins (thighs) or 40–45 mins (legs) to 77°C–82°C internal. Rest 5 mins uncovered." }
+        ],
+        notes: "Garlic granules hydrate directly in the emulsified vinegar without raw garlic chunks that scorch into bitter specks at 200°C. Optional boost: whisk in ½ tsp Worcestershire sauce for extra umami backbone."
       },
       {
         id: "marinade-gochujang",
         title: "Korean Gochujang Roast Chicken Marinade (1.1 kg Pack)",
-        subtitle: "Sweet, spicy, sticky traybake glaze — scales to 2.2 kg",
+        subtitle: "Sweet, spicy, sticky traybake glaze — scales cleanly to 2.2 kg (HTML bonus)",
         type: "marinade",
         badge: "Marinade",
-        specs: ["Marinate: 2–12h", "Roast: 190°C", "Base: 1.1 kg chicken"],
+        specs: ["Marinate: 2–12h", "Roast: 190°C Fan", "Base: 1.1 kg chicken"],
         ingredients: [
-          { amount: 1.1, unit: "kg", name: "Bone-in, skin-on chicken (2.2 kg at 2x)" },
-          { amount: 3, unit: "tbsp", name: "Gochujang paste" },
-          { amount: 2, unit: "tbsp", name: "Soy sauce" },
-          { amount: 2, unit: "tbsp", name: "Honey" },
-          { amount: 1, unit: "tbsp", name: "Toasted sesame oil" },
-          { amount: 4, unit: "cloves", name: "Garlic, minced" }
+          { key: "chicken", amount: 1.1, unit: "kg", name: "Bone-in, skin-on chicken (2.2 kg at 2x)" },
+          { key: "gochujang", amount: 3, unit: "tbsp", name: "Gochujang paste" },
+          { key: "soy", amount: 2, unit: "tbsp", name: "Soy sauce" },
+          { key: "honey", amount: 2, unit: "tbsp", name: "Honey" },
+          { key: "sesame", amount: 1, unit: "tbsp", name: "Toasted sesame oil" },
+          { key: "garlic", amount: 4, unit: "cloves", name: "Garlic, minced" }
         ],
         steps: [
-          { title: "Whisk Glaze & Coat", text: "Whisk 3 tbsp gochujang, 2 tbsp soy sauce, 2 tbsp honey, 1 tbsp sesame oil, and 4 cloves garlic. Toss with 1.1 kg chicken." },
-          { title: "Roast", text: "Roast at 190°C for 35–40 minutes, basting halfway." }
+          { title: "Whisk Glaze & Coat", text: "Whisk {gochujang} gochujang, {soy} soy sauce, {honey} honey, {sesame} toasted sesame oil, and {garlic} minced garlic. Prep {chicken} chicken (score legs; snip excess thigh skin), toss thoroughly, and chill 2–12 hours." },
+          { title: "Roast & Rest", text: "Arrange skin-side up on an elevated wire rack over a foil-lined sheet (easy cleanup as honey caramelises). Roast at 190°C Fan for 35–40 mins (40–45 mins for whole legs), basting halfway with pan juices, to 77°C–82°C internal. Rest 5 mins uncovered." }
         ],
-        notes: "Line the tray with foil for easy cleanup as the honey caramelises."
+        notes: "Not in the main Google Doc (kept from your HTML cookbook). Roasted slightly gentler at 190°C Fan because honey and gochujang sugars caramelise rapidly."
       },
       {
-        id: "marinade-jerk",
-        title: "Jamaican Jerk Chicken Marinade (1.1 kg Pack)",
-        subtitle: "Allspice, thyme, soy & Scotch bonnet warmth — scales to 2.2 kg",
-        type: "marinade",
-        badge: "Marinade",
-        specs: ["Marinate: 6–24h", "Roast: 195°C", "Base: 1.1 kg chicken"],
-        ingredients: [
-          { amount: 1.1, unit: "kg", name: "Bone-in, skin-on chicken (2.2 kg at 2x)" },
-          { amount: 2, unit: "tbsp", name: "Ground allspice (pimento)" },
-          { amount: 2, unit: "tbsp", name: "Soy sauce" },
-          { amount: 1, unit: "tbsp", name: "Brown sugar" },
-          { amount: 2, unit: "tsp", name: "Dried thyme" },
-          { amount: 4, unit: "cloves", name: "Garlic, minced" }
-        ],
+        id: "guide-convection-poultry",
+        title: "High-Heat Convection Poultry Roasting Guide",
+        subtitle: "Master roasting protocol for shatteringly crisp skin & gelatinised bone-in dark meat",
+        type: "guide",
+        badge: "Guide",
+        specs: ["200°C Fan / 220°C Conv.", "Core: 77°C–82°C", "Rest: 5 Mins"],
+        ingredients: [],
         steps: [
-          { title: "Coat & Chill", text: "Combine 2 tbsp allspice, 2 tbsp soy sauce, 1 tbsp brown sugar, 2 tsp thyme, and 4 cloves garlic. Rub into 1.1 kg chicken and marinate 6–24 hours." },
-          { title: "Roast", text: "Roast at 195°C for 40 minutes until skin is crisp and deeply spiced." }
+          { title: "Cut Calibration (1.1 kg Batches)", text: "Whole Chicken Legs (4 whole bone-in legs): Slash meat diagonally 2–3 times right down to the bone; roast 40–45 mins. Bone-In Thighs (6–7 thighs): Snip excess skin flaps curling underneath so top skin sits taut (slash bone/underside only if needed); roast 35–40 mins with at least 1.5 cm lateral clearance." },
+          { title: "Elevation Principle", text: "Always arrange meat skin-side up on an elevated wire rack set over a foil-lined baking sheet. Suspending pieces enables 360° airflow and prevents skin from stewing in rendered juices." },
+          { title: "Thermal Sweet Spot", text: "Food safety minimum is 74°C, but bone-in dark poultry hits peak culinary texture at 77°C–82°C (170°F–180°F) measured at the thickest joint, melting tough connective tissue into gelatin while convection blisters the skin." },
+          { title: "Acid Ceilings & Board Resting", text: "Keep high-acid marinades (lemon juice, vinegar) under 4–5 hours max so surface proteins don't denature into mushy, un-crispable skin. Rest 5 mins uncovered on a carving board before serving so juices redistribute without softening the skin." }
         ],
-        notes: "Pairs directly with either the Stovetop or Pressure Cooker Rice and Peas."
+        notes: "Core Pairings: Crisp acidic salads (fennel-citrus slaw, Greek horiatiki), roasted root starches (duck-fat potatoes), and fresh cooling herb sauces (tzatziki, chimichurri)."
+      },
+      {
+        id: "guide-pressure-cooker",
+        title: "Electric & Stovetop Pressure Cooker Guide",
+        subtitle: "The Three Inviolable Laws & 6-Quart scaling calibration rules",
+        type: "guide",
+        badge: "Guide",
+        specs: ["11.5–12.0 psi", "120°C (248°F)", "0% Evaporation"],
+        ingredients: [],
+        steps: [
+          { title: "1. Zero Evaporation Ratio", text: "A sealed cooker loses 0% moisture during cooking. Reduce braising liquids by 25–30% relative to stovetop formulas to avoid watery sauces." },
+          { title: "2. Fond Deglazing", text: "Vigorously scrape every bit of caramelised protein fond stuck to the bottom of the stainless pot with liquid before sealing to prevent the automated Burn thermal cutoff." },
+          { title: "3. Natural Pressure Release (NPR)", text: "Always allow 10–15 mins of gradual depressurisation for meats and beans. Instant manual venting boils cellular moisture violently, wringing meat fibres dry." },
+          { title: "4. 6-Quart Scaling & Liquid Floors", text: "To reliably build pressure in a 6-quart cooker, thin liquid should never drop below ~250 ml (even at 0.5x!). This app automatically floors stew liquids where needed and caps stew liquids at 1.15x (1.5x batch) / 1.25x (2x batch). Rice is the linear exception (1:1.4). Always keep contents below the 2/3 MAX line (~3.8 L)." }
+        ],
+        notes: "Heavy 2 kg protein base recipes (No-Wine Chicken Leg Stew, White Wine Chicken Leg Stew, Spanish Chorizo & Chickpea Stew) are flagged Max 1x in a 6-quart pot; Jamaican Oxtail caps at 1.5x."
       },
       {
         id: "how-to-use-guide",
         title: "How to Use This Cookbook & Kitchen App",
-        subtitle: "Quick reference for scaling, timers, tabs, and hands-free cooking",
+        subtitle: "Quick reference for per-card scaling, 6-quart rules, ingredient ticks & hands-free cooking",
         type: "guide",
         badge: "Guide",
         specs: ["Offline Ready", "Local Notes", "Zero Alerts"],
         ingredients: [],
         steps: [
-          { title: "Batch Scaling & Pressure-Calibrated Liquids", text: "Use the 0.5x–2x buttons at the top. All chicken recipes start at 1.1 kg (2.2 kg at 2x). Pressure Cooker liquids automatically cap at 1.15x–1.25x so stews never turn watery." },
-          { title: "Cook Tabs & Step Focus Mode", text: "Tap Pin Tab on any card to keep up to 3 recipes pinned at the top while cooking side-by-side. Tap Step Focus for giant, knuckle-friendly full-screen steps." },
-          { title: "Shopping List & Personal Tweaks", text: "Tap + Shopping List on any card to add scaled ingredients to your drawer. Use My Kitchen Tweaks on each card to save personal notes in your browser." }
+          { title: "Per-Card Batch Scaling & 6-Quart Protection", text: "Open any recipe card to find the 0.5x–2x Scale buttons above the ingredients. Both ingredient rows and method steps update from the same calculation. Pressure Cooker stews automatically apply 1.15x–1.25x liquid caps above 1x, safe minimum liquid floors at 0.5x, and 6-quart 2/3 MAX fill warnings when a batch gets too large." },
+          { title: "Ingredient Tick Boxes & Cook Tabs", text: "Tick off each ingredient as you gather or prep it—progress saves locally in your browser with a Reset ticks button when ready to cook again. Tap + Pin Tab to keep up to 3 recipes pinned across the top bar." },
+          { title: "Step Focus, Shopping List & Personal Tweaks", text: "Tap Step Focus for giant, knuckle-friendly scaled steps. Tap + Shopping List to copy scaled ingredients straight to your drawer. Use My Kitchen Tweaks on each card to store personal notes locally." }
         ],
-        notes: "Bookmark your GitHub Pages link on your phone's Home Screen for a full-screen native kitchen app experience."
+        notes: "All data saves locally in your browser (localStorage). Save/bookmark your HTML copy for offline kitchen access."
       }
     ];
 
@@ -421,18 +715,79 @@
     let currentMultiplier = 1;
     let pinnedTabs = JSON.parse(localStorage.getItem("cookbook_tabs") || "[]");
     let shoppingList = JSON.parse(localStorage.getItem("cookbook_shopping") || "[]");
+    let checkedIngredients = JSON.parse(localStorage.getItem("cookbook_checked_ings") || "{}");
     let activeRecipeId = null;
     let activeFocus = { recipe: null, index: 0 };
     let timerInterval = null;
     let wakeLock = null;
 
-    function formatScaledAmount(amount, mult, isPressureLiquid) {
-      let factor = mult;
-      if (isPressureLiquid && mult > 1) {
-        factor = mult === 1.5 ? 1.15 : mult === 2 ? 1.25 : mult;
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function getScaledIngredient(ing, mult, isPressureCooker) {
+      if (ing.fixed) {
+        return { val: ing.amount, formatted: Number(ing.amount.toFixed(2)).toString(), isCalibrated: false, isFloored: false };
       }
-      const val = amount * factor;
-      return Number(val.toFixed(2)).toString();
+      let factor = mult;
+      let isCalibrated = false;
+      let isFloored = false;
+      if (isPressureCooker && ing.pressureLiquid && mult > 1) {
+        factor = mult === 1.5 ? 1.15 : mult === 2 ? 1.25 : mult;
+        isCalibrated = true;
+      }
+      let val = ing.amount * factor;
+      if (isPressureCooker && ing.minAmount && val < ing.minAmount) {
+        val = ing.minAmount;
+        isFloored = true;
+      }
+      if ((ing.unit === "ml" || ing.unit === "g") && val >= 100 && !ing.exact) {
+        val = Math.round(val / 5) * 5;
+      } else {
+        val = Number(val.toFixed(2));
+      }
+      return { val, formatted: val.toString(), isCalibrated, isFloored };
+    }
+
+    function formatScaledAmount(amount, mult, isPressureLiquid, unit, minAmount) {
+      return getScaledIngredient({ amount, unit: unit || "", pressureLiquid: isPressureLiquid, minAmount }, mult, !!isPressureLiquid).formatted;
+    }
+
+    function formatTokenUnit(val, formatted, unit) {
+      if (!unit || unit === "whole" || unit === "large" || unit === "medium" || unit === "set") {
+        return formatted;
+      }
+      const lower = unit.toLowerCase();
+      if (lower === "bunch") return val === 1 ? "1 bunch" : `${formatted} bunches`;
+      const singularMap = { cans: "can", cloves: "clove", sprigs: "sprig", ribs: "rib", pods: "pod", tins: "tin" };
+      const pluralMap = { can: "cans", clove: "cloves", sprig: "sprigs", rib: "ribs", pod: "pods", tin: "tins" };
+      if (val === 1 && singularMap[lower]) return `${formatted} ${singularMap[lower]}`;
+      if (val !== 1 && pluralMap[lower]) return `${formatted} ${pluralMap[lower]}`;
+      return `${formatted} ${unit}`;
+    }
+
+    function formatStepText(recipe, text, mult) {
+      if (!text) return "";
+      if (text.includes("{") && text.includes("}")) {
+        return text.replace(/\{([a-z0-9_]+)\}/gi, (match, key) => {
+          if (key === "total_liquid") {
+            const total = recipe.ingredients
+              .filter(i => i.isLiquidTotal)
+              .reduce((sum, i) => sum + getScaledIngredient(i, mult, recipe.type === "pressure").val, 0);
+            const rounded = total >= 100 ? Math.round(total / 5) * 5 : Number(total.toFixed(2));
+            return `${rounded} ml`;
+          }
+          const ing = recipe.ingredients.find(i => i.key === key);
+          if (!ing) return match;
+          const scaled = getScaledIngredient(ing, mult, recipe.type === "pressure");
+          return formatTokenUnit(scaled.val, scaled.formatted, ing.unit);
+        });
+      }
+      return scaleStepText(text, mult, recipe.type === "pressure");
     }
 
     function scaleStepText(text, mult, isPressureCooker) {
@@ -443,7 +798,7 @@
         const lowerUnit = unit.toLowerCase();
         if (lowerUnit === "g" && num === 400) return match;
         const isLiquid = isPressureCooker && lowerUnit === "ml";
-        const scaled = formatScaledAmount(num, mult, isLiquid);
+        const scaled = formatScaledAmount(num, mult, isLiquid, lowerUnit);
         const hasSpace = /\d\s+/.test(match);
         return hasSpace ? `${scaled} ${unit}` : `${scaled}${unit}`;
       });
@@ -496,13 +851,14 @@
       renderCards();
     }
 
-    function addToShoppingList(id) {
+    function addToShoppingList(id, btnEl) {
       const recipe = recipes.find(r => r.id === id);
       if (!recipe) return;
       recipe.ingredients.forEach(ing => {
-        const scaled = formatScaledAmount(ing.amount, currentMultiplier, recipe.type === "pressure" && ing.pressureLiquid);
+        const scaled = getScaledIngredient(ing, currentMultiplier, recipe.type === "pressure");
+        const tag = scaled.isFloored ? " [6Q min]" : scaled.isCalibrated ? " [Pressure-cal]" : "";
         shoppingList.push({
-          text: `${scaled} ${ing.unit} ${ing.name}`,
+          text: `${scaled.formatted} ${ing.unit} ${ing.name}${tag}`,
           recipe: recipe.title,
           checked: false
         });
@@ -510,6 +866,11 @@
       localStorage.setItem("cookbook_shopping", JSON.stringify(shoppingList));
       updateShoppingBadge();
       renderShoppingList();
+      if (btnEl) {
+        const prev = btnEl.textContent;
+        btnEl.textContent = "Added!";
+        setTimeout(() => { btnEl.textContent = prev; }, 1200);
+      }
     }
 
     function updateShoppingBadge() {
@@ -526,8 +887,8 @@
         <label class="flex items-start gap-3 p-2.5 rounded-xl bg-slate-950 border border-slate-800 cursor-pointer">
           <input type="checkbox" ${item.checked ? "checked" : ""} onchange="toggleShoppingCheck(${idx})" class="mt-1 accent-amber-500" />
           <div class="text-xs">
-            <div class="${item.checked ? "line-through text-slate-500" : "text-slate-100 font-medium"}">${item.text}</div>
-            <div class="text-[10px] text-slate-500">${item.recipe}</div>
+            <div class="${item.checked ? "line-through text-slate-500" : "text-slate-100 font-medium"}">${escapeHtml(item.text)}</div>
+            <div class="text-[10px] text-slate-500">${escapeHtml(item.recipe)}</div>
           </div>
         </label>
       `).join("");
@@ -554,13 +915,39 @@
       document.getElementById("focusRecipeTitle").textContent = recipe.title;
       document.getElementById("focusStepCounter").textContent = `Step ${index + 1} of ${recipe.steps.length} (${currentMultiplier}x)`;
       document.getElementById("focusStepHeading").textContent = step.title;
-      document.getElementById("focusStepBody").textContent = scaleStepText(step.text, currentMultiplier, recipe.type === "pressure");
+      document.getElementById("focusStepBody").textContent = formatStepText(recipe, step.text, currentMultiplier);
       document.getElementById("focusPrevBtn").disabled = index === 0;
       document.getElementById("focusNextBtn").disabled = index === recipe.steps.length - 1;
     }
 
     function saveNote(id, value) {
       localStorage.setItem(`cookbook_note_${id}`, value);
+    }
+
+    function toggleIngredientCheck(recipeId, idx) {
+      const key = `${recipeId}_${idx}`;
+      if (checkedIngredients[key]) {
+        delete checkedIngredients[key];
+      } else {
+        checkedIngredients[key] = true;
+      }
+      localStorage.setItem("cookbook_checked_ings", JSON.stringify(checkedIngredients));
+      renderCards();
+    }
+
+    function clearIngredientChecks(recipeId) {
+      Object.keys(checkedIngredients).forEach(key => {
+        if (key.startsWith(`${recipeId}_`)) {
+          delete checkedIngredients[key];
+        }
+      });
+      localStorage.setItem("cookbook_checked_ings", JSON.stringify(checkedIngredients));
+      renderCards();
+    }
+
+    function setMultiplier(mult) {
+      currentMultiplier = parseFloat(mult);
+      renderCards();
     }
 
     function renderCards() {
@@ -584,6 +971,12 @@
         const isPinned = pinnedTabs.includes(recipe.id);
         const isExpanded = activeRecipeId === recipe.id;
         const savedNote = localStorage.getItem(`cookbook_note_${recipe.id}`) || "";
+        const isPressure = recipe.type === "pressure";
+        const hasFloored = isPressure && recipe.ingredients.some(ing => getScaledIngredient(ing, currentMultiplier, true).isFloored);
+        const overSixQuart = isPressure && recipe.sixQuartMax && currentMultiplier > recipe.sixQuartMax;
+        const tightSixQuart = isPressure && recipe.sixQuartTightAt && currentMultiplier >= recipe.sixQuartTightAt && !overSixQuart;
+        const customScaleNote = recipe.scaleNotes && recipe.scaleNotes[String(currentMultiplier)];
+
         return `
           <article id="card-${recipe.id}" class="bg-slate-900 border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-xl transition hover:border-slate-700">
             <div ${isExpanded ? "" : `onclick="openCard('${recipe.id}')"`} class="flex flex-wrap items-start justify-between gap-3 ${isExpanded ? "" : "cursor-pointer select-none"}">
@@ -607,7 +1000,7 @@
                   ${isPinned ? "Pinned" : "+ Pin Tab"}
                 </button>
                 <button onclick="openStepFocus('${recipe.id}')" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-white border border-slate-700">Step Focus</button>
-                ${recipe.ingredients.length ? `<button onclick="addToShoppingList('${recipe.id}')" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-400 border border-emerald-500/30">+ Shopping List</button>` : ""}
+                ${recipe.ingredients.length ? `<button onclick="addToShoppingList('${recipe.id}', this)" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-400 border border-emerald-500/30">+ Shopping List</button>` : ""}
               </div>
             </div>
 
@@ -620,17 +1013,58 @@
             <div class="${isExpanded ? "block mt-5 pt-5 border-t border-slate-800/80 space-y-5" : "hidden"}">
             ${recipe.ingredients.length ? `
               <div class="space-y-2.5">
-                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Ingredients (${currentMultiplier}x Batch)</h3>
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Ingredients (${currentMultiplier}x Batch)</h3>
+                    ${recipe.ingredients.some((_, idx) => checkedIngredients[`${recipe.id}_${idx}`]) ? `
+                      <button onclick="clearIngredientChecks('${recipe.id}')" class="text-[11px] font-semibold text-rose-400 hover:text-rose-300 no-print">Reset ticks</button>
+                    ` : ""}
+                  </div>
+                  <div class="flex items-center gap-1 bg-slate-950 p-1 rounded-xl border border-slate-800 no-print">
+                    <span class="text-[11px] font-semibold text-slate-400 px-2">Scale:</span>
+                    ${[0.5, 1, 1.5, 2].map(m => `
+                      <button onclick="setMultiplier(${m})" class="px-2.5 py-1 rounded-lg text-xs ${currentMultiplier === m ? "font-bold bg-amber-500 text-slate-950" : "font-semibold text-slate-300 hover:bg-slate-800"}">${m}x</button>
+                    `).join("")}
+                  </div>
+                </div>
+
+                ${overSixQuart ? `
+                  <div class="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-xs text-rose-200 leading-relaxed">
+                    <strong class="text-rose-400">6-Quart Capacity Warning:</strong> ${recipe.sixQuartNote}
+                  </div>
+                ` : tightSixQuart ? `
+                  <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs text-amber-200 leading-relaxed">
+                    <strong class="text-amber-400">6-Quart Tight Fit (${currentMultiplier}x):</strong> ${recipe.sixQuartNote}
+                  </div>
+                ` : ""}
+
+                ${customScaleNote ? `
+                  <div class="p-3 rounded-xl bg-sky-500/10 border border-sky-500/30 text-xs text-sky-200 leading-relaxed">
+                    ${customScaleNote}
+                  </div>
+                ` : hasFloored ? `
+                  <div class="p-3 rounded-xl bg-sky-500/10 border border-sky-500/30 text-xs text-sky-200 leading-relaxed">
+                    <strong class="text-sky-400">6-Quart Minimum Liquid Floor:</strong> Braising liquids are held at a safe minimum (marked <em>6Q min</em>) so the cooker pressurises reliably without triggering a Burn warning.
+                  </div>
+                ` : ""}
+
                 <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                  ${recipe.ingredients.map(ing => {
-                    const isCalibrated = recipe.type === "pressure" && ing.pressureLiquid && currentMultiplier > 1;
-                    const scaled = formatScaledAmount(ing.amount, currentMultiplier, recipe.type === "pressure" && ing.pressureLiquid);
+                  ${recipe.ingredients.map((ing, idx) => {
+                    const isChecked = !!checkedIngredients[`${recipe.id}_${idx}`];
+                    const scaled = getScaledIngredient(ing, currentMultiplier, isPressure);
+                    const badgeLabel = scaled.isFloored ? "6Q min" : scaled.isCalibrated ? "Pressure-cal" : "";
+                    const badgeClass = scaled.isFloored ? "bg-sky-500/20 text-sky-300" : "bg-sky-500/15 text-sky-300";
                     return `
-                      <li class="flex items-start justify-between gap-2 p-2.5 rounded-xl bg-slate-950 border border-slate-800/80 text-xs sm:text-sm">
-                        <span class="text-slate-200">${ing.name}</span>
-                        <span class="shrink-0 font-mono font-bold ${isCalibrated ? "text-sky-400" : "text-amber-400"}">
-                          ${scaled} ${ing.unit}${isCalibrated ? ' <span class="text-[10px] font-sans ml-1 px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-300">Pressure-cal</span>' : ""}
-                        </span>
+                      <li>
+                        <label class="flex items-start justify-between gap-2 p-2.5 rounded-xl bg-slate-950 border ${isChecked ? "border-emerald-500/30 opacity-60" : "border-slate-800/80 hover:border-slate-700"} text-xs sm:text-sm cursor-pointer transition select-none">
+                          <span class="flex items-start gap-2.5">
+                            <input type="checkbox" ${isChecked ? "checked" : ""} onchange="toggleIngredientCheck('${recipe.id}', ${idx})" class="mt-0.5 w-4 h-4 rounded accent-amber-500 shrink-0 cursor-pointer" />
+                            <span class="${isChecked ? "line-through text-slate-500" : "text-slate-200"}">${ing.name}</span>
+                          </span>
+                          <span class="shrink-0 font-mono font-bold text-right ${isChecked ? "line-through text-slate-500" : (scaled.isCalibrated || scaled.isFloored) ? "text-sky-400" : "text-amber-400"}">
+                            ${scaled.formatted} ${ing.unit}${badgeLabel ? ` <span class="text-[10px] font-sans ml-1 px-1.5 py-0.5 rounded ${badgeClass}">${badgeLabel}</span>` : ""}
+                          </span>
+                        </label>
                       </li>
                     `;
                   }).join("")}
@@ -648,7 +1082,7 @@
                     </span>
                     <div class="space-y-0.5">
                       <h4 class="text-sm font-bold text-white">${step.title}</h4>
-                      <p class="text-sm text-slate-300 leading-relaxed">${scaleStepText(step.text, currentMultiplier, recipe.type === "pressure")}</p>
+                      <p class="text-sm text-slate-300 leading-relaxed">${formatStepText(recipe, step.text, currentMultiplier)}</p>
                     </div>
                   </li>
                 `).join("")}
@@ -663,7 +1097,7 @@
 
             <div class="space-y-1.5 no-print">
               <label class="text-xs font-semibold text-slate-400">My Kitchen Tweaks (saved locally)</label>
-              <textarea rows="2" oninput="saveNote('${recipe.id}', this.value)" placeholder="Add your personal timing or spice notes..." class="w-full p-2.5 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-200 focus:outline-none focus:border-amber-500">${savedNote}</textarea>
+              <textarea rows="2" oninput="saveNote('${recipe.id}', this.value)" placeholder="Add your personal timing or spice notes..." class="w-full p-2.5 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-200 focus:outline-none focus:border-amber-500">${escapeHtml(savedNote)}</textarea>
             </div>
             </div>
           </article>
@@ -691,17 +1125,6 @@
           b.className = "cat-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700";
         });
         btn.className = "cat-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-500 text-slate-950";
-        renderCards();
-      });
-    });
-
-    document.querySelectorAll(".mult-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        currentMultiplier = parseFloat(btn.dataset.mult);
-        document.querySelectorAll(".mult-btn").forEach(b => {
-          b.className = "mult-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-300 hover:bg-slate-800";
-        });
-        btn.className = "mult-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-500 text-slate-950";
         renderCards();
       });
     });
