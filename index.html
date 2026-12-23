@@ -21,7 +21,7 @@
     <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
       <div>
         <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-white">Master Culinary Cookbook</h1>
-        <p class="text-xs text-slate-400">1.1kg Chicken Calibration &bull; Pressure-Calibrated Liquids &bull; Smart Scaling</p>
+        <p class="text-xs text-slate-400">1.1kg Chicken Calibration &bull; 6-Quart Pressure Scaling &bull; 28&ndash;29cm Stainless Pan &bull; Smart Scaling</p>
       </div>
       <div class="flex items-center gap-2 flex-wrap">
         <button id="toggleWakeLock" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200 transition">
@@ -481,6 +481,9 @@
         type: "stovetop",
         badge: "Stovetop",
         specs: ["Yield: 2–4", "Prep: 10m", "Simmer: 18–20m", "Steam Rest: 10m"],
+        capacityWarn: {
+          "2": "Large batch (700g rice): Use a wide, heavy-bottomed stockpot with a tight lid rather than a standard saucepan."
+        },
         ingredients: [
           { key: "rice", amount: 350, unit: "g", name: "Long-grain rice, rinsed well until water runs mostly clear" },
           { key: "coco", amount: 400, unit: "ml", name: "Full-fat coconut milk (1 standard tin)" },
@@ -506,6 +509,173 @@
           { title: "Fluff & Serve", text: "Remove the lid (and discard the whole Scotch bonnet pepper without bursting it, if used). Gently fluff the rice and beans from the bottom up with a fork to avoid splitting the bean skins." }
         ],
         notes: "Using ground allspice, garlic granules, ginger, and onion powder disperses flavour evenly throughout the grains without scorching or raw garlic sharpness. Keeping the tin liquid inside the 230–255 ml total ensures the right stovetop hydration ratio while using one full 400 ml tin of coconut milk."
+      },
+      {
+        id: "bistro-pork-cider-mustard",
+        title: "Bistro Pork Shoulder Steaks in Cider, Mustard & Butter Bean Sauce",
+        subtitle: "Pan-seared pork shoulder steaks in reduced dry apple cider, mustard emulsion & creamy butter beans",
+        type: "stovetop",
+        badge: "Stovetop",
+        specs: ["Yield: 2–3 Hearty (4 Std)", "Prep: 10m", "Cook: 25–30m", "Pan: 28–29 cm Sauté Pan"],
+        capacityWarn: {
+          "1.5": "Crowded 28–29 cm pan: Sear pork steaks in 2 batches and cap total cider/stock around 1.25x–1.5x or split across two pans.",
+          "2": "Exceeds single 28–29 cm sauté pan: Sear steaks in batches and finish in a wider roasting tray/stockpot or two pans."
+        },
+        ingredients: [
+          { key: "pork", amount: 4, unit: "steaks", name: "Pork shoulder steaks (~750–850 g total), patted dry" },
+          { key: "ghee", amount: 1, unit: "tbsp", name: "Ghee (for searing)" },
+          { key: "salt", amount: 1, unit: "tsp", name: "Fine sea salt" },
+          { key: "pepper", amount: 0.5, unit: "tsp", name: "Freshly cracked black pepper" },
+          { key: "shallots", amount: 2, unit: "medium", name: "Shallots (or 1 large onion, ~150 g), thinly sliced" },
+          { key: "garlic_gran", amount: 1, unit: "tsp", name: "Garlic granules" },
+          { key: "thyme", amount: 1, unit: "tsp", name: "Dried thyme (or 3–4 fresh sprigs)" },
+          { key: "cider", amount: 250, unit: "ml", name: "Dry apple cider (alcohol-free: 350 ml stock + 1.5 tbsp cider vinegar total)" },
+          { key: "stock", amount: 150, unit: "ml", name: "Rich chicken stock" },
+          { key: "beans", amount: 2, unit: "cans", name: "Butter beans or cannellini beans (400 g each), drained & rinsed" },
+          { key: "wg_mustard", amount: 1.5, unit: "tbsp", name: "Wholegrain mustard" },
+          { key: "dijon", amount: 1, unit: "tbsp", name: "Smooth Dijon mustard" },
+          { key: "honey", amount: 1, unit: "tsp", name: "Honey or dark brown sugar (optional, balances dry cider)" },
+          { key: "spinach", amount: 100, unit: "g", name: "Baby spinach (wilted off-heat)" },
+          { key: "butter", amount: 1, unit: "tbsp", name: "Unsalted butter (optional, off-heat gloss)" },
+          { key: "parsley", amount: 1, unit: "handful", name: "Fresh flat-leaf parsley, chopped (optional garnish)" }
+        ],
+        steps: [
+          { title: "Preheat & Hard-Sear Pork", text: "Dry-heat the 28–29 cm stainless pan over medium heat for 2–3 mins until a water droplet dances. Season {pork} pork shoulder steaks with {salt} salt and {pepper} black pepper. Add {ghee} ghee and sear undisturbed for 4–5 mins per side until deeply browned and releasing naturally. Transfer to a warm plate." },
+          { title: "Soften Aromatics & Bloom", text: "Lower heat to medium-low. Add {shallots} shallots to the rendered fat and sauté 4–5 mins until soft and lightly caramelised. Bloom {garlic_gran} garlic granules and {thyme} thyme for 30 seconds until fragrant." },
+          { title: "Deglaze with Cider", text: "Raise heat to medium-high, pour in {cider} dry apple cider, and vigorously scrape up all browned fond from the steel base. Simmer uncovered 3–4 mins to flash off harsh alcohol vapours." },
+          { title: "Simmer Beans & Steaks", text: "Pour in {stock} chicken stock and whisk in {wg_mustard} wholegrain mustard, {dijon} Dijon mustard, and optional {honey} honey/brown sugar. Fold in {beans} drained butter beans. Nestle the pork and resting juices back in a single layer and simmer medium-low 8–10 mins until pork hits 68–71°C internally and gravy coats the beans." },
+          { title: "Wilt & Finish Off-Heat", text: "Remove from heat. Wilt {spinach} baby spinach into the warm sauce, swirl in optional {butter} cold butter for a glossy bistro finish, scatter with {parsley} parsley, and rest 3 mins before serving." }
+        ],
+        notes: "Pork shoulder steaks carry more intramuscular fat than chops, staying juicy through a hard stainless-steel sear. Wholegrain and Dijon mustards naturally emulsify the cider sauce without needing flour."
+      },
+      {
+        id: "smoky-beef-chipotle-rice-skillet",
+        title: "Smoky Beef Mince, Black Bean & Chipotle Rice Skillet",
+        subtitle: "Hard-seared beef mince with chipotle, black beans, tomatoes & fluffy long-grain rice under a glass lid",
+        type: "stovetop",
+        badge: "Stovetop",
+        specs: ["Yield: 3 Hearty (4–5 Std)", "Prep: 10m", "Cook: 30–35m", "Pan: 28–29 cm Sauté Pan"],
+        capacityWarn: {
+          "1.5": "Crowded 28–29 cm pan: Hard-sear beef mince in 2 batches and transfer to a wider stockpot or Dutch oven to simmer rice evenly.",
+          "2": "Exceeds single 28–29 cm sauté pan: Use a large stockpot or split across two pans."
+        },
+        ingredients: [
+          { key: "beef", amount: 750, unit: "g", name: "Beef mince (5%–10% fat ideal; omit ghee if 12%+)" },
+          { key: "ghee", amount: 1, unit: "tbsp", name: "Ghee (omit if using higher-fat mince)" },
+          { key: "salt", amount: 1, unit: "tsp", name: "Fine sea salt (divided)" },
+          { key: "pepper", amount: 0.5, unit: "tsp", name: "Freshly cracked black pepper" },
+          { key: "onion", amount: 1, unit: "large", name: "Yellow onion (~180 g), finely diced" },
+          { key: "bell_pepper", amount: 1, unit: "medium", name: "Red or yellow bell pepper, diced" },
+          { key: "puree", amount: 2, unit: "tbsp", name: "Tomato purée" },
+          { key: "chipotle", amount: 1.5, unit: "tbsp", name: "Chipotle paste (swap: 1 tsp chipotle powder or ½ tsp cayenne + 1 tsp smoked paprika)" },
+          { key: "garlic_gran", amount: 1.5, unit: "tsp", name: "Garlic granules" },
+          { key: "paprika", amount: 1.5, unit: "tsp", name: "Smoked paprika" },
+          { key: "cumin", amount: 1.5, unit: "tsp", name: "Ground cumin" },
+          { key: "oregano", amount: 1, unit: "tsp", name: "Dried oregano" },
+          { key: "rice", amount: 300, unit: "g", name: "Long-grain rice, rinsed well & drained" },
+          { key: "beans", amount: 1, unit: "can", name: "Black beans (400 g), drained & rinsed" },
+          { key: "tomatoes", amount: 1, unit: "can", name: "Chopped tomatoes (400 g)" },
+          { key: "stock", amount: 400, unit: "ml", name: "Rich beef stock (plus optional 30–50 ml hot-water splash safeguard)" },
+          { key: "lime", amount: 1, unit: "whole", name: "Lime (juice, ~2 tbsp, off-heat)" },
+          { key: "scallions", amount: 4, unit: "whole", name: "Spring onions, thinly sliced" },
+          { key: "coriander", amount: 1, unit: "handful", name: "Fresh coriander, chopped (optional)" }
+        ],
+        steps: [
+          { title: "Preheat & Hard-Sear Beef", text: "Dry-heat the pan on medium-high 2–3 mins until a water droplet dances. Add {ghee} ghee if using lean mince. Press {beef} beef mince into one flat layer with half the {salt} salt and {pepper} black pepper. Leave undisturbed 4–5 mins until a dark crust forms, then flip/break apart 2–3 mins more. Ladle off excess fat if more than ~1 tbsp remains." },
+          { title: "Soften Veg & Bloom Spices", text: "Lower heat to medium. Sauté {onion} onion and {bell_pepper} bell pepper 4–5 mins until softened. Stir in {puree} tomato purée, {chipotle} chipotle paste, {garlic_gran} garlic granules, {paprika} smoked paprika, {cumin} cumin, {oregano} oregano, and remaining salt; cook 60–90 seconds until aromatic." },
+          { title: "Toast Rice & Deglaze", text: "Stir in {rice} rinsed rice for 60 seconds to coat in spiced fat. Pour in {stock} beef stock, scraping up every browned bit from the base. Stir in {tomatoes} chopped tomatoes and {beans} drained black beans. Bring to a gentle boil." },
+          { title: "Cover & Simmer Low", text: "Drop heat immediately to the lowest setting, cover tightly with the glass lid, and simmer undisturbed 18–20 mins. Peek through the glass rather than lifting the lid; if looking dry around min 16–18, splash in 30–50 ml hot water and re-cover." },
+          { title: "Steam Rest & Bright Finish", text: "Switch off heat and rest covered 8–10 mins. Remove lid, stir in juice of {lime} lime, scatter with {scallions} spring onions and optional {coriander} coriander, and fluff gently with a fork." }
+        ],
+        notes: "400 ml stock + 400 g chopped tomatoes gives ~625 ml effective liquid for 300 g rice (~1:2.1), calibrated for wide 28–29 cm glass-lid evaporation."
+      },
+      {
+        id: "cajun-chicken-sausage-jambalaya",
+        title: "Cajun Chicken, Smoked Sausage & Pepper Jambalaya",
+        subtitle: "Layered stainless-steel sear with smoky sausage, spiced chicken thighs, holy trinity & fluffy rice",
+        type: "stovetop",
+        badge: "Stovetop",
+        specs: ["Yield: 3–4 Hearty (4–5 Std)", "Prep: 15m", "Cook: 35–40m", "Pan: 28–29 cm Sauté Pan"],
+        capacityWarn: {
+          "1.5": "Crowded 28–29 cm pan: Sear sausage & chicken in batches, then move to a wider stockpot or Dutch oven for simmering the rice.",
+          "2": "Exceeds single 28–29 cm sauté pan: Use a large stockpot or split across two pans."
+        },
+        ingredients: [
+          { key: "sausage", amount: 250, unit: "g", name: "Smoked sausage (kielbasa, kabanos, Mattessons, or andouille), 1 cm coins" },
+          { key: "chicken", amount: 625, unit: "g", name: "Boneless skinless chicken thighs (600–650 g), 3 cm chunks" },
+          { key: "ghee", amount: 1, unit: "tbsp", name: "Ghee or neutral oil (if pan is dry after rendering sausage)" },
+          { key: "onion", amount: 1, unit: "medium", name: "Yellow onion (~150 g), diced" },
+          { key: "celery", amount: 2, unit: "ribs", name: "Celery, finely sliced" },
+          { key: "peppers", amount: 2, unit: "whole", name: "Bell peppers (1 red + 1 green), diced" },
+          { key: "paprika", amount: 2, unit: "tsp", name: "Smoked paprika (divided)" },
+          { key: "garlic_gran", amount: 1.5, unit: "tsp", name: "Garlic granules (divided)" },
+          { key: "onion_pow", amount: 1, unit: "tsp", name: "Onion powder" },
+          { key: "thyme", amount: 1, unit: "tsp", name: "Dried thyme" },
+          { key: "oregano", amount: 1, unit: "tsp", name: "Dried oregano" },
+          { key: "cayenne", amount: 0.5, unit: "tsp", name: "Cayenne pepper (or ¼–½ tsp crushed chilli flakes)" },
+          { key: "salt", amount: 1, unit: "tsp", name: "Fine sea salt (divided)" },
+          { key: "pepper", amount: 0.5, unit: "tsp", name: "Freshly cracked black pepper" },
+          { key: "puree", amount: 1, unit: "tbsp", name: "Tomato purée" },
+          { key: "worc", amount: 1, unit: "tsp", name: "Worcestershire sauce" },
+          { key: "bay", amount: 2, unit: "whole", name: "Dried bay leaves" },
+          { key: "rice", amount: 300, unit: "g", name: "Long-grain rice, rinsed well & drained" },
+          { key: "tomatoes", amount: 1, unit: "can", name: "Chopped tomatoes (400 g)" },
+          { key: "stock", amount: 400, unit: "ml", name: "Rich chicken stock (plus optional 30–50 ml hot-water splash)" },
+          { key: "scallions", amount: 4, unit: "whole", name: "Spring onions, thinly sliced" },
+          { key: "lemon", amount: 0.5, unit: "whole", name: "Lemon (~1 tbsp juice, off-heat)" },
+          { key: "parsley", amount: 1, unit: "handful", name: "Fresh parsley, chopped (optional)" }
+        ],
+        steps: [
+          { title: "Render Smoked Sausage", text: "Preheat dry pan over medium heat 2–3 mins. Fry {sausage} sliced smoked sausage 4–5 mins until browned at the edges and smoky fat renders. Remove to a plate." },
+          { title: "Season & Sear Chicken", text: "Toss {chicken} cubed chicken thighs with half the {paprika} smoked paprika, half the {garlic_gran} garlic granules, half the {salt} salt, and {pepper} black pepper. Add {ghee} ghee if dry, raise to medium-high, sear undisturbed 3–4 mins, then toss 1–2 mins more. Move to the sausage plate." },
+          { title: "Sauté Trinity & Bloom Spices", text: "Lower heat to medium. Sauté {onion} onion, {celery} celery, and {peppers} bell peppers 5–6 mins until softened. Bloom the remaining paprika, garlic granules, and salt along with {onion_pow} onion powder, {thyme} thyme, {oregano} oregano, {cayenne} cayenne, and {puree} tomato purée for 60 seconds." },
+          { title: "Toast Rice, Deglaze & Combine", text: "Toast {rice} rinsed rice for 60 seconds. Pour in {stock} chicken stock and {worc} Worcestershire sauce, scraping every browned bit from the bottom. Stir in {tomatoes} chopped tomatoes, return browned sausage, chicken, and resting juices, tuck in {bay} bay leaves, and bring to a gentle boil." },
+          { title: "Cover & Simmer Low", text: "Drop heat to lowest setting, cover with the glass lid, and simmer undisturbed 18–20 mins until tender and absorbed (peek through the glass; add 30–50 ml hot water if drying out early)." },
+          { title: "Steam Rest & Serve", text: "Switch off heat and rest covered 8–10 mins. Discard bay leaves, squeeze over {lemon} lemon juice, scatter with {scallions} spring onions and optional {parsley} parsley, and fluff gently with a fork." }
+        ],
+        notes: "Using individual pantry spices gives exact salt and cayenne control compared with shop-bought Cajun blends."
+      },
+      {
+        id: "black-pepper-ginger-beef-udon",
+        title: "Black Pepper, Ginger & Mushroom Beef Udon",
+        subtitle: "Fast tri-ply seared steak strips, browned mushrooms, pak choi & glossy pepper-soy udon noodles",
+        type: "stovetop",
+        badge: "Stovetop",
+        specs: ["Yield: 3 Hearty (4 Std)", "Prep: 15m", "Cook: 12–15m", "Pan: 28–29 cm Sauté Pan"],
+        capacityWarn: {
+          "1.5": "Crowded 28–29 cm pan: Stir-fry beef, mushrooms, and noodles in 2 quick batches so mushrooms brown cleanly without steaming.",
+          "2": "Exceeds single 28–29 cm sauté pan: Split into 2 full batches."
+        },
+        ingredients: [
+          { key: "beef", amount: 650, unit: "g", name: "Beef steak (rump, sirloin, or flank/bavette), thinly sliced 5 mm against the grain (swap: lean beef mince)" },
+          { key: "soy_mar", amount: 1, unit: "tbsp", name: "Light soy sauce (for beef marinade)" },
+          { key: "udon", amount: 600, unit: "g", name: "Fresh/vacuum-packed udon noodles (3×200 g or 4×150 g packs)" },
+          { key: "ghee", amount: 2, unit: "tbsp", name: "Ghee or neutral high-smoke-point oil (1.5–2 tbsp, divided)" },
+          { key: "mushrooms", amount: 250, unit: "g", name: "Chestnut or shiitake mushrooms, thickly sliced" },
+          { key: "onion", amount: 1, unit: "medium", name: "Yellow onion (or 2 large shallots), thinly sliced" },
+          { key: "bell_pepper", amount: 1, unit: "large", name: "Red bell pepper, thinly sliced" },
+          { key: "pak_choi", amount: 2, unit: "heads", name: "Pak choi (~200 g), stems & leafy greens chopped separately" },
+          { key: "scallions", amount: 4, unit: "whole", name: "Spring onions, whites & greens separated" },
+          { key: "ginger", amount: 1.5, unit: "tbsp", name: "Fresh ginger, finely grated" },
+          { key: "garlic_gran", amount: 1, unit: "tsp", name: "Garlic granules" },
+          { key: "light_soy", amount: 2, unit: "tbsp", name: "Light soy sauce (glaze)" },
+          { key: "dark_soy", amount: 1, unit: "tbsp", name: "Dark soy sauce (glaze)" },
+          { key: "oyster", amount: 2, unit: "tbsp", name: "Oyster sauce (glaze; swap: 1.5 tbsp Worcestershire + 1 tsp brown sugar)" },
+          { key: "black_pep", amount: 1.5, unit: "tsp", name: "Freshly cracked coarse black pepper (glaze)" },
+          { key: "sugar", amount: 1, unit: "tsp", name: "Dark brown sugar or honey (glaze)" },
+          { key: "stock", amount: 120, unit: "ml", name: "Rich beef stock or hot water (glaze)" },
+          { key: "rice_vin", amount: 1, unit: "tbsp", name: "Rice vinegar or lime juice (off-heat)" },
+          { key: "sesame_oil", amount: 1.5, unit: "tsp", name: "Toasted sesame oil (off-heat)" },
+          { key: "seeds", amount: 1, unit: "tbsp", name: "Toasted sesame seeds (optional garnish)" }
+        ],
+        steps: [
+          { title: "Prep Beef, Glaze & Udon", text: "Toss {beef} sliced beef with {soy_mar} light soy sauce and rest 10 mins (chilling steak 15–20 mins in the freezer makes thin slicing easier). Whisk glaze ({light_soy} light soy, {dark_soy} dark soy, {oyster} oyster sauce, {black_pep} coarse black pepper, {sugar} brown sugar, and {stock} beef stock) in a jug. Soak {udon} udon in boiled kettle water for 60 seconds to loosen strands, then drain well." },
+          { title: "Preheat & Flash-Sear Beef", text: "Dry-heat pan on medium-high 2–3 mins until a water droplet dances. Swirl in half the {ghee} ghee/oil. Flash-sear beef in a single uncrowded layer (2 quick batches if needed) for 60–90 seconds per side until browned at edges; transfer to a plate." },
+          { title: "Brown Mushrooms & Veg", text: "Add remaining ghee/oil if dry. Brown {mushrooms} mushrooms undisturbed 3–4 mins until golden. Stir-fry {onion} onion, {bell_pepper} bell pepper, {pak_choi} pak choi stems, and spring onion whites 2–3 mins until crisp-tender. Stir in {ginger} grated ginger and {garlic_gran} garlic granules for 30 seconds." },
+          { title: "Deglaze & Glaze Udon", text: "Pour in the whisked Black Pepper Glaze, scraping up every browned bit off the steel base. Toss drained udon noodles for 2–3 mins on medium-high until sauce clings as a glossy lacquer." },
+          { title: "Finish Off-Heat", text: "Remove from heat. Fold in seared beef (plus resting juices) and pak choi leaves for ~60 seconds until just wilted. Finish with {rice_vin} rice vinegar, {sesame_oil} toasted sesame oil, spring onion greens, and optional {seeds} toasted sesame seeds." }
+        ],
+        notes: "Skipping cornflour in the beef marinade keeps bare stainless steel clean. Coarsely cracked pepper delivers citrus-wood bite vs fine table pepper."
       },
       {
         id: "marinade-greek-lemon",
@@ -693,6 +863,22 @@
           { title: "4. 6-Quart Scaling & Liquid Floors", text: "To reliably build pressure in a 6-quart cooker, thin liquid should never drop below ~250 ml (even at 0.5x!). This app automatically floors stew liquids where needed and caps stew liquids at 1.15x (1.5x batch) / 1.25x (2x batch). Rice is the linear exception (1:1.4). Always keep contents below the 2/3 MAX line (~3.8 L)." }
         ],
         notes: "Heavy 2 kg protein base recipes (No-Wine Chicken Leg Stew, White Wine Chicken Leg Stew, Spanish Chorizo & Chickpea Stew) are flagged Max 1x in a 6-quart pot; Jamaican Oxtail caps at 1.5x."
+      },
+      {
+        id: "guide-stovetop-saute",
+        title: "Stovetop Stainless Steel Sauté Pan Protocol (28–29 cm)",
+        subtitle: "Heat, searing & glass-lid moisture rules for a 51 × 34 × 10 cm, 2.86 kg tri-ply uncoated pan",
+        type: "guide",
+        badge: "Guide",
+        specs: ["28–29 cm Tri-Ply", "2.86 kg Base", "Glass Lid Control"],
+        ingredients: [],
+        steps: [
+          { title: "1. Preheat & Leidenfrost Check", text: "Heat the dry pan over medium heat for about 2–3 mins until a flick of water beads up and dances across the surface instead of sputtering off immediately." },
+          { title: "2. Fat & High-Heat Searing", text: "Swirl in ghee or a high-smoke-point neutral oil. Pat meat dry, lay it in a single layer with breathing room (~750 g–1 kg per batch), and leave undisturbed 2–4 mins until it releases naturally with a browned crust." },
+          { title: "3. Fond Deglazing", text: "Soften aromatics in the residual fat, then pour in cider, stock, or sauce liquid and scrape up every browned bit from the steel base with a wooden spoon before covering." },
+          { title: "4. Glass-Lid Moisture Control & Scaling Ceiling", text: "Because a glass lid fits snugly without sealing under pressure, stovetop rice dishes need a higher hydration ratio (~1:1.8–1:2.1) than a pressure cooker (1:1.4). Peek visually through the glass instead of lifting the lid mid-simmer. For 1.5x or 2x batches, sear in batches and move rice/stews to a wider stockpot or split across two pans." }
+        ],
+        notes: "Uncoated 304 stainless steel builds far deeper fond than non-stick coatings—letting meat release naturally before flipping prevents tearing."
       },
       {
         id: "how-to-use-guide",
@@ -976,6 +1162,7 @@
         const overSixQuart = isPressure && recipe.sixQuartMax && currentMultiplier > recipe.sixQuartMax;
         const tightSixQuart = isPressure && recipe.sixQuartTightAt && currentMultiplier >= recipe.sixQuartTightAt && !overSixQuart;
         const customScaleNote = recipe.scaleNotes && recipe.scaleNotes[String(currentMultiplier)];
+        const capacityWarnText = recipe.capacityWarn && recipe.capacityWarn[String(currentMultiplier)];
 
         return `
           <article id="card-${recipe.id}" class="bg-slate-900 border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-xl transition hover:border-slate-700">
@@ -1035,6 +1222,10 @@
                 ` : tightSixQuart ? `
                   <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs text-amber-200 leading-relaxed">
                     <strong class="text-amber-400">6-Quart Tight Fit (${currentMultiplier}x):</strong> ${recipe.sixQuartNote}
+                  </div>
+                ` : capacityWarnText ? `
+                  <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs text-amber-200 leading-relaxed">
+                    <strong class="text-amber-400">Pan Capacity (${currentMultiplier}x):</strong> ${capacityWarnText}
                   </div>
                 ` : ""}
 
